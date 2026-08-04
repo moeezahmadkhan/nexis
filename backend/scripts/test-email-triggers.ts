@@ -34,7 +34,7 @@ async function main(overrideTrigger?: string) {
           toEmail: targetEmail,
           founderName: 'Moeez Ahmad',
           coFounderName: 'Hamid Khan',
-          startupName: 'Silmaril AI',
+          startupName: 'Nexis AI',
           signupUrl: 'http://localhost:8080/signup',
         });
         break;

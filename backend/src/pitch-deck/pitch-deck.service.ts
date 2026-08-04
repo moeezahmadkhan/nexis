@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { BRAND } from '../common/brand';
 import NodeFormData from 'form-data';
 import { Injectable, BadRequestException, BadGatewayException, ForbiddenException, Logger, NotFoundException, ConflictException, InternalServerErrorException, ServiceUnavailableException, Inject, forwardRef } from '@nestjs/common';
 import { ConnectionsService } from '../connections/connections.service';
@@ -1335,7 +1336,7 @@ export class PitchDeckService {
         throw new ConflictException({
           code: 'FOUNDER_ALREADY_HAS_DEAL',
           message:
-            'You are already associated with another startup. Managing multiple startups is not supported yet. Please reach out to the support team (info@silmaril.cc) for any assistance.',
+            `You are already associated with another startup. Managing multiple startups is not supported yet. Please reach out to the support team (${BRAND.supportEmail}) for any assistance.`,
           associations: existing.rows.map(r => ({
             startup_id: r.startup_id,
             startup_name: r.startup.name,

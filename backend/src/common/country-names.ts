@@ -1,6 +1,6 @@
 // Auto-generated mirror of frontend/src/lib/country_codes.ts (codeToName).
 // If you change a name here, change it there too — they MUST stay in sync so
-// the AngelSchool sheet and the Silmaril UI display the same country labels.
+// the AngelSchool sheet and the Nexis UI display the same country labels.
 //
 // Regenerate with: see backend/scripts/sync-country-names.ts (or by hand).
 

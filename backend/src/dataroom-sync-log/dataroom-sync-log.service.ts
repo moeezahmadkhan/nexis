@@ -2,6 +2,7 @@
 import { Injectable, Logger, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between } from 'typeorm';
+import { BRAND } from '../common/brand';
 import { Cron, CronExpression } from '@nestjs/schedule';
 
 import { Startup } from '../startup/entities/startup.entity';
@@ -377,7 +378,7 @@ export class DataroomSyncLogService {
       const serviceAccountEmail = await this.drive.getServiceAccountEmail();
       const message = serviceAccountEmail
         ? `We could not read the folder. Share it with this account as Viewer: ${serviceAccountEmail}`
-        : 'We could not read the folder. Share it with your Silmaril Drive service account (Viewer). See docs or contact support for the correct email.';
+        : `We could not read the folder. Share it with your ${BRAND.name} Drive service account (Viewer). See docs or contact support for the correct email.`;
       return {
         status: 'no_read' as AccessStatus,
         message,

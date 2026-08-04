@@ -61,7 +61,7 @@ export class StatsController {
 
   /**
    * POST /stats/import-ai-scoring
-   * Imports composite scores from the AI Scoring Database Google Sheet and updates Silmaril deal AI scores.
+   * Imports composite scores from the AI Scoring Database Google Sheet and updates Nexis deal AI scores.
    */
   @Post('import-ai-scoring')
 //   @Roles(UserRole.ADMIN)
