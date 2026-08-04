@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { dealService } from "@/services/dealService";
 import { AlertTriangle, Send } from "lucide-react";
+import { BRAND } from "@/config/brand";
 
 type Founder = { id: number; firstName: string; lastName: string; email?: string };
 
@@ -62,9 +63,9 @@ export default function ThirdPartyInviteDialog({
   const pendingAcceptMailto = useMemo(() => {
     const to = email.trim();
     if (!to) return null;
-    const subject = encodeURIComponent("Please accept your Silmaril founder invite");
+    const subject = encodeURIComponent(`Please accept your ${BRAND.name} founder invite`);
     const body = encodeURIComponent(
-      "Hi,\n\nYou already have a pending founder invite on Silmaril. Please open your invite email and accept it to continue verification.\n\nIf you cannot find it, please check Spam/Promotions as well.\n"
+      `Hi,\n\nYou already have a pending founder invite on ${BRAND.name}. Please open your invite email and accept it to continue verification.\n\nIf you cannot find it, please check Spam/Promotions as well.\n`
     );
     return `mailto:${to}?subject=${subject}&body=${body}`;
   }, [email]);

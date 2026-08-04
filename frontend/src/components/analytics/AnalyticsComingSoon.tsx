@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { BRAND } from '@/config/brand';
 
 export const AnalyticsComingSoon = () => {
   return (
@@ -24,13 +25,13 @@ export const AnalyticsComingSoon = () => {
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-zinc-900">What would you like to see here?</h2>
           <p className="text-zinc-500">
-            We're designing the analytics experience for Silmaril and would love your feedback or ideas.
+            We're designing the analytics experience for {BRAND.name} and would love your feedback or ideas.
           </p>
         </div>
         
         <Button 
           className="bg-[#234F3E] hover:bg-[#2d6450] text-white px-8 h-12 rounded-lg gap-2"
-          onClick={() => window.location.href = 'mailto:info@silmaril.cc'}
+          onClick={() => window.location.href = `mailto:${BRAND.supportEmail}`}
         >
           <Mail className="h-5 w-5" />
           Email us your ideas

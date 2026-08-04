@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { dealService } from "@/services/dealService";
 import { toast } from "sonner";
+import { BRAND } from "@/config/brand";
 
 const getDriveFolderIdFromUrl = (url?: string | null) => {
   if (!url) return null;
@@ -139,7 +140,7 @@ export const DataroomPanel: React.FC<DataroomPanelProps> = ({
         toast.warning(
           res.serviceAccountEmail
             ? `Share the folder with this account (Viewer): ${res.serviceAccountEmail}`
-            : (res.message ?? "We can't read that folder. Share it with the Silmaril Drive service account (Viewer).")
+            : (res.message ?? `We can't read that folder. Share it with the ${BRAND.name} Drive service account (Viewer).`)
         );
       } else if (res.status === "invalid_url") {
         setStartupAccess("invalid_url");
@@ -365,7 +366,7 @@ export const DataroomPanel: React.FC<DataroomPanelProps> = ({
       {isOwnerView && (
         <Card>
           <CardHeader>
-            <CardTitle>Sync your dataroom with Silmaril</CardTitle>
+            <CardTitle>Sync your dataroom with {BRAND.name}</CardTitle>
             <div className="text-sm text-muted-foreground flex flex-wrap items-center gap-2">
               {startupDealRoom ? (
                 <>
@@ -378,7 +379,7 @@ export const DataroomPanel: React.FC<DataroomPanelProps> = ({
                 <>
                   {accessBadge}
                   <span className="text-muted-foreground">
-                    Already have your own dataroom? Add the link here and we’ll sync daily to your private Silmaril drive. This helps investors with a smooth due diligence process.
+                    Already have your own dataroom? Add the link here and we’ll sync daily to your private {BRAND.name} drive. This helps investors with a smooth due diligence process.
                   </span>
                 </>
               )}

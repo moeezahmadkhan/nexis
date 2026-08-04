@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { BRAND } from "@/config/brand";
 import { 
   Loader2, 
   Linkedin, 
@@ -173,7 +174,7 @@ export default function PublicProfile() {
             </CardHeader>
             <CardContent className="px-0">
               <p className="text-muted-foreground leading-relaxed text-lg">
-                {user.user_bio || "No biography provided. This user is a dedicated member of the Silmaril community."}
+                {user.user_bio || `No biography provided. This user is a dedicated member of the ${BRAND.name} community.`}
               </p>
             </CardContent>
           </Card>
@@ -257,7 +258,7 @@ export default function PublicProfile() {
               <div>
                 <h4 className="font-bold text-foreground">Verified Connection</h4>
                 <p className="text-xs text-badge-text mt-1">
-                  You are actively connected with this member on Silmaril.
+                  You are actively connected with this member on {BRAND.name}.
                 </p>
               </div>
             </CardContent>

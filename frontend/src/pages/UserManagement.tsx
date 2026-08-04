@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { BRAND } from "@/config/brand"
 import { 
   Users, 
   Search, 
@@ -29,12 +30,12 @@ const mockUsers = [
   {
     id: "1",
     name: "Admin User", 
-    email: "admin@Silmaril.com",
+    email: "admin@nexis.com",
     role: "admin",
     joinedAt: "2024-01-01",
     lastActive: "2024-01-25",
     status: "active",
-    company: "Silmaril",
+    company: BRAND.name,
     deals: 0
   },
   {

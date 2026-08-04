@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { BRAND } from "@/config/brand"
 import { 
   Search, 
   BookOpen, 
@@ -28,7 +29,7 @@ const HelpDocs = () => {
   const helpArticles = [
     {
       id: 1,
-      title: "Getting Started with Silmaril",
+      title: `Getting Started with ${BRAND.name}`,
       description: "Learn the basics of creating your first deal room and uploading pitch decks",
       category: "Getting Started",
       type: "article",
@@ -148,7 +149,7 @@ const HelpDocs = () => {
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold text-foreground">Help Center</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Find answers, get support, and learn how to make the most of Silmaril
+          Find answers, get support, and learn how to make the most of {BRAND.name}
         </p>
         
         {/* Search */}
@@ -392,7 +393,7 @@ const HelpDocs = () => {
             </Button>
             <Button variant="outline">
               <Mail className="mr-2 h-4 w-4" />
-              support@Silmaril.com
+              {BRAND.supportEmail}
             </Button>
           </div>
         </CardContent>

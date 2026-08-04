@@ -31,6 +31,7 @@ import {
   EMPLOYEE_RANGE_OPTIONS, emptyField, deepClone, Classification, CompanyInfo, StartupInfo, FundingHistory, TeamMemberField,
   RoundFields, emptyFundingHistory, newId, verify, Metric, normalize, ROUND_LABEL, MetricsTableEditor
 } from "@/components/Editors";
+import { BRAND } from "@/config/brand";
 import {
   DEAL_SCORE_STATUS,
   type DealScoreStatusDtoFE,
@@ -1189,7 +1190,7 @@ const NewDeal = () => {
         title = "Invite queued";
         desc = "Parsing continues. We'll email the founder once the deck is ready.";
       } else if (res.status === "automatically_accepted") {
-        title = "Founder already on Silmaril";
+        title = `Founder already on ${BRAND.name}`;
         desc = "This founder already has an account. They have been linked to this deck and notified via email.";
       }
 
@@ -1753,7 +1754,7 @@ const NewDeal = () => {
                   ? <>You already have a deal on the platform. Manage your existing deal instead.</>
                   : <>You have a pending invite to verify a pitch deck.</>
                 }
-                {' '}If this is unexpected, contact <a className="underline" href="mailto:info@silmaril.cc">info@silmaril.cc</a>.
+                {' '}If this is unexpected, contact <a className="underline" href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>.
               </div>
 
               {!!founderGuard.deals?.length && (

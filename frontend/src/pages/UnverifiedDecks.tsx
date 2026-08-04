@@ -44,6 +44,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Eye, Send, Trash2, RefreshCw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { BRAND } from "@/config/brand";
 
 // --- Small helpers (no dependency)
 // relative time like "12m ago", fallback to locale date/time
@@ -175,7 +176,7 @@ const UnverifiedDecks = () => {
           });
         } else if (res.status === "automatically_accepted") {
           toast({
-            title: "Founder already on Silmaril",
+            title: `Founder already on ${BRAND.name}`,
             description:
               "This founder already has an account. They have been linked to this deck and notified via email.",
           });
