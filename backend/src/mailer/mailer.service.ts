@@ -4,6 +4,8 @@ import * as nodemailer from 'nodemailer';
 import escapeHtml from 'escape-html';
 import { signEmailConnectionToken } from '../connections/email-connection-token.util';
 import { ConnectionIntent, formatIntent } from '../connections/connection.enums';
+import { BRAND, buildFrom } from '../common/brand';
+import { EMAIL_THEME, emailHeader, emailFooter, plainTextFooter } from './email-theme';
 
 const esc = (v?: string) => escapeHtml((v ?? '').toString().trim());
 
@@ -58,10 +60,8 @@ export class MailerService {
       // Fail fast so we don't send a “your startup” email ever again
       throw new Error("sendFounderInvite: startupName is required but missing/empty");
     }
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const esc = (s: any) =>
       String(s ?? "")
@@ -73,7 +73,7 @@ export class MailerService {
     const safeStartup = esc(startupTrim);
     const safeSignup = esc(signupUrl);
 
-    const subject = `An investor has nominated ${safeStartup} to join Silmaril`;
+    const subject = `An investor has nominated ${safeStartup} to join ${BRAND.name}`;
 
     const preheader = `Founder verification requested — create your account, verify ${safeStartup}, and invite investors.`;
 
@@ -83,7 +83,7 @@ export class MailerService {
       "",
       `Founder verification requested`,
       "",
-      `An investor is using Silmaril for due diligence on ${startupTrim}. We’ve created your deal page and just need a few details.`,
+      `An investor is using ${BRAND.name} for due diligence on ${startupTrim}. We’ve created your deal page and just need a few details.`,
       "",
       "What happens next:",
       "1) Create your account: Use the button/link below.",
@@ -93,8 +93,7 @@ export class MailerService {
       `Claim your profile: ${signupUrl}`,
       "",
       `Need help? ${SUPPORT_EMAIL}`,
-      WEBSITE_URL,
-      "Silmaril • Structured startup deals for faster diligence",
+      ...plainTextFooter(),
     ].join("\n");
 
     // HTML (no deck line, uses startup name everywhere)
@@ -102,23 +101,23 @@ export class MailerService {
 <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
   ${esc(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
               Founder verification requested
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-              An investor is using Silmaril for due diligence on
-              <strong style="color:#0E301C;">${safeStartup}</strong>.
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+              An investor is using ${BRAND.name} for due diligence on
+              <strong style="color:${EMAIL_THEME.heading};">${safeStartup}</strong>.
               We’ve created your deal page and just need a few details.
             </p>
           </td>
@@ -126,18 +125,18 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 0;" align="left">
             <a href="${safeSignup}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Claim ${safeStartup} profile
             </a>
           </td>
         </tr>
         <tr>
           <td style="padding:20px 28px 4px;" align="left">
-            <h3 style="margin:0 0 6px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;color:#0E301C;">
+            <h3 style="margin:0 0 6px;font-family:${EMAIL_THEME.fontStack};font-size:14px;color:${EMAIL_THEME.heading};">
               What happens next
             </h3>
-            <ol style="margin:0 0 0 18px;padding:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:13px;color:#475467;line-height:1.7;">
+            <ol style="margin:0 0 0 18px;padding:0;font-family:${EMAIL_THEME.fontStack};font-size:13px;color:${EMAIL_THEME.bodySubtle};line-height:1.7;">
               <li><strong>Create your account.</strong> Use the button above.</li>
               <li><strong>Verify details.</strong> Confirm your startup profile so you’re represented accurately.</li>
               <li><strong>Invite investors.</strong> Once verified, we’ll notify this investor. If you approve, we’ll also invite other investors to check out <strong>${safeStartup}</strong>.</li>
@@ -146,23 +145,23 @@ export class MailerService {
         </tr>
         <tr>
           <td style="padding:18px 28px 24px;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
               If you didn’t expect this email, you can ignore it. For help, contact
-              <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+              <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
       </table>
 
-      <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-        <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+      <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+        ${emailFooter()}
       </div>
     </td>
   </tr>
 </table>`;
 
     await this.transporter.sendMail({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -187,10 +186,8 @@ export class MailerService {
       sectorName,
       dashboardUrl = `${process.env.FRONTEND_URL}/deals`,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const fName = esc(founderFirstName);
     const sName = esc(startupName);
@@ -219,22 +216,22 @@ export class MailerService {
   <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
     ${esc(preheader)}
   </div>
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
     <tr>
       <td align="center">
-        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
           <tr>
             <td style="padding:24px 28px 12px;" align="left">
-              <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+              ${emailHeader()}
             </td>
           </tr>
           <tr>
             <td style="padding:0 28px 8px;" align="left">
-              <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+              <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
                 Sector suggestion approved
               </h1>
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-                We approved your suggested sector <strong style="color:#0E301C;">${secName}</strong> and assigned it to <strong style="color:#0E301C;">${sName}</strong>.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+                We approved your suggested sector <strong style="color:${EMAIL_THEME.heading};">${secName}</strong> and assigned it to <strong style="color:${EMAIL_THEME.heading};">${sName}</strong>.
                 Please review your deal to confirm everything looks right.
               </p>
             </td>
@@ -242,30 +239,30 @@ export class MailerService {
           <tr>
             <td style="padding:14px 28px 0;" align="left">
               <a href="${cta}"
-                 style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                        font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+                 style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                        font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
                 Review your deal →
               </a>
             </td>
           </tr>
           <tr>
             <td style="padding:18px 28px 24px;" align="left">
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-                Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+                Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
               </p>
             </td>
           </tr>
         </table>
 
-        <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-          <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+        <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+          ${emailFooter()}
         </div>
       </td>
     </tr>
   </table>`;
 
     await this.transporter.sendMail({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -291,10 +288,8 @@ export class MailerService {
       reason,
       helpUrl,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const fName = esc(founderFirstName);
     const sName = esc(startupName);
@@ -324,45 +319,45 @@ export class MailerService {
   <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
     ${esc(preheader)}
   </div>
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
     <tr>
       <td align="center">
-        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
           <tr>
             <td style="padding:24px 28px 12px;" align="left">
-              <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+              ${emailHeader()}
             </td>
           </tr>
           <tr>
             <td style="padding:0 28px 8px;" align="left">
-              <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+              <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
                 Sector suggestion not approved
               </h1>
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-                Your suggested sector <strong style="color:#0E301C;">${sugName}</strong> for
-                <strong style="color:#0E301C;">${sName}</strong> wasn’t approved at this time.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+                Your suggested sector <strong style="color:${EMAIL_THEME.heading};">${sugName}</strong> for
+                <strong style="color:${EMAIL_THEME.heading};">${sName}</strong> wasn’t approved at this time.
                 ${why ? `Reason:&nbsp;<em>${why}</em>` : ''}
               </p>
             </td>
           </tr>
           <tr>
             <td style="padding:18px 28px 24px;" align="left">
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-                Have questions? <a href="${contactHref}" style="color:#0E301C;text-decoration:underline;">Get in touch</a>.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+                Have questions? <a href="${contactHref}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">Get in touch</a>.
               </p>
             </td>
           </tr>
         </table>
 
-        <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-          <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+        <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+          ${emailFooter()}
         </div>
       </td>
     </tr>
   </table>`;
 
     await this.transporter.sendMail({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -396,10 +391,8 @@ export class MailerService {
       driveUrl,
       dashboardUrl = `${process.env.FRONTEND_URL}/deal/${encodeURIComponent(dealId)}`,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const sName = esc(startupName);
     const rName = esc(requesterName);
@@ -433,25 +426,25 @@ export class MailerService {
 <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
   ${esc(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
               Congratulations! An investor wants to learn more about ${sName}
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-              <strong style="color:#0E301C;">${rName}</strong>, a
-              <strong style="color:#0E301C;">${invType}</strong>
-              (${esc(rRole)}, <a href="mailto:${rEmail}" style="color:#0E301C;text-decoration:underline;">${rEmail}</a>)
-              is requesting access to <strong style="color:#0E301C;">${sName}</strong>’s dataroom.
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+              <strong style="color:${EMAIL_THEME.heading};">${rName}</strong>, a
+              <strong style="color:${EMAIL_THEME.heading};">${invType}</strong>
+              (${esc(rRole)}, <a href="mailto:${rEmail}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${rEmail}</a>)
+              is requesting access to <strong style="color:${EMAIL_THEME.heading};">${sName}</strong>’s dataroom.
             </p>
           </td>
         </tr>
@@ -460,8 +453,8 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 0;" align="left">
             <a href="${drive}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Open your drive
             </a>
           </td>
@@ -469,8 +462,8 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 0;" align="left">
             <a href="${cta}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               View the deal
             </a>
           </td>
@@ -478,10 +471,10 @@ export class MailerService {
 
         <tr>
           <td style="padding:20px 28px 4px;" align="left">
-            <h3 style="margin:0 0 6px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;color:#0E301C;">
+            <h3 style="margin:0 0 6px;font-family:${EMAIL_THEME.fontStack};font-size:14px;color:${EMAIL_THEME.heading};">
               Important
             </h3>
-            <ul style="margin:0 0 0 18px;padding:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:13px;color:#475467;line-height:1.7;">
+            <ul style="margin:0 0 0 18px;padding:0;font-family:${EMAIL_THEME.fontStack};font-size:13px;color:${EMAIL_THEME.bodySubtle};line-height:1.7;">
               <li><strong>Grant VIEW-ONLY access</strong> to prevent accidental edits or deletions.</li>
               <li>Share access with: <strong>${rEmail}</strong></li>
               <li>If the folder is link-restricted, add their email directly.</li>
@@ -491,22 +484,22 @@ export class MailerService {
 
         <tr>
           <td style="padding:18px 28px 24px;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
       </table>
 
-      <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-        <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+      <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+        ${emailFooter()}
       </div>
     </td>
   </tr>
 </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: founderEmail,
       subject,
       html,
@@ -532,10 +525,8 @@ export class MailerService {
       note,
       signupUrl = `${process.env.FRONTEND_URL}/deal/${encodeURIComponent(dealId)}`,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const safeInviter = esc(inviterName);
     const safeRole = esc(inviterRole);          // NEW
@@ -544,7 +535,7 @@ export class MailerService {
     const safeNote = note ? esc(note) : null;
 
     // NEW SUBJECT + PREHEADER per your copy
-    const subject = `You’re invited to “${safeStartup}” on Silmaril`;
+    const subject = `You’re invited to “${safeStartup}” on ${BRAND.name}`;
     const preheader = `${safeStartup} might be your next Startup deal.`;
 
     const plainText = [
@@ -564,54 +555,54 @@ export class MailerService {
   <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
     ${esc(preheader)}
   </div>
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
     <tr>
       <td align="center">
-        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
           <tr>
             <td style="padding:24px 28px 12px;" align="left">
-              <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+              ${emailHeader()}
             </td>
           </tr>
           <tr>
             <td style="padding:0 28px 8px;" align="left">
-              <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+              <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
                 ${safeStartup} might be your next Startup deal
               </h1>
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-                <strong style="color:#0E301C;">${safeRole} ${safeInviter}</strong> thought you might be interested to learn
-                <strong style="color:#0E301C;">${safeStartup}</strong>. Learn more on their deal page.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+                <strong style="color:${EMAIL_THEME.heading};">${safeRole} ${safeInviter}</strong> thought you might be interested to learn
+                <strong style="color:${EMAIL_THEME.heading};">${safeStartup}</strong>. Learn more on their deal page.
               </p>
-              ${safeNote ? `<p style="margin:8px 0 0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:13px;color:#475467;">“${safeNote}”</p>` : ''}
+              ${safeNote ? `<p style="margin:8px 0 0;font-family:${EMAIL_THEME.fontStack};font-size:13px;color:${EMAIL_THEME.bodySubtle};">“${safeNote}”</p>` : ''}
             </td>
           </tr>
           <tr>
             <td style="padding:14px 28px 0;" align="left">
               <a href="${cta}"
-                 style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                        font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+                 style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                        font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
                 Open the deal →
               </a>
             </td>
           </tr>
           <tr>
             <td style="padding:18px 28px 24px;" align="left">
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-                Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+              <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+                Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
               </p>
             </td>
           </tr>
         </table>
 
-        <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-          <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+        <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+          ${emailFooter()}
         </div>
       </td>
     </tr>
   </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -620,19 +611,18 @@ export class MailerService {
   }
 
   async sendPasswordResetEmail(toEmail: string, resetUrl: string) {
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const safeResetUrl = esc(resetUrl);
 
-    const subject = `Reset your Silmaril password`;
-    const preheader = `You requested a password reset for your Silmaril account.`;
+    const subject = `Reset your ${BRAND.name} password`;
+    const preheader = `You requested a password reset for your ${BRAND.name} account.`;
 
     const plainText = [
       subject,
       '',
-      `You requested a password reset for your Silmaril account.`,
+      `You requested a password reset for your ${BRAND.name} account.`,
       '',
       `Click the link below to set a new password. This link will expire in 1 hour.`,
       '',
@@ -641,27 +631,26 @@ export class MailerService {
       `If you didn't request this, you can safely ignore this email.`,
       '',
       `Need help? ${SUPPORT_EMAIL}`,
-      WEBSITE_URL,
-      "Silmaril • Structured startup deals for faster diligence",
+      ...plainTextFooter(),
     ].join("\n");
 
     const html = `
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
               Reset your password
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-              You requested a password reset for your Silmaril account.
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+              You requested a password reset for your ${BRAND.name} account.
               Click the button below to set a new password. This link will expire in 1 hour.
             </p>
           </td>
@@ -669,30 +658,30 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 24px;" align="left">
             <a href="${safeResetUrl}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Reset Password
             </a>
           </td>
         </tr>
         <tr>
-          <td style="padding:18px 28px 24px;border-top:1px solid #E6E8EC;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
+          <td style="padding:18px 28px 24px;border-top:1px solid ${EMAIL_THEME.cardBorder};" align="left">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
               If you didn’t expect this email, you can safely ignore it. For help, contact
-              <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+              <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
       </table>
-      <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-        <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+      <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+        ${emailFooter()}
       </div>
     </td>
   </tr>
 </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -715,7 +704,7 @@ export class MailerService {
       <p>Hi ${founderName},</p>
       <p>We’ve received your pitch deck for <strong>${startupName}</strong>. To make your deal live and visible to investors, please verify your submission details.</p>
       <p>
-        <a href="${ctaUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Verify Now</a>
+        <a href="${ctaUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Verify Now</a>
       </p>
       <p>If you don't take action, your deck will remain hidden.</p>
     `;
@@ -765,7 +754,7 @@ export class MailerService {
         <li>Add a dataroom if you haven't already.</li>
       </ul>
       <p>
-        <a href="${dealUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">View Live Deal</a>
+        <a href="${dealUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">View Live Deal</a>
       </p>
     `;
 
@@ -792,7 +781,7 @@ export class MailerService {
         "${suggestedText}"
       </blockquote>
       <p>
-        <a href="${inviteUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Invite Investors</a>
+        <a href="${inviteUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Invite Investors</a>
       </p>
     `;
 
@@ -837,9 +826,9 @@ export class MailerService {
       <h1>New Investor Interest</h1>
       <p>Hi ${founderName},</p>
       <p>Good news! <strong>${investorName}</strong> just ${actionText}.</p>
-      <p>This is a great signal. You can use Silmaril to send them a connection request and start the conversation.</p>
+      <p>This is a great signal. You can use ${BRAND.name} to send them a connection request and start the conversation.</p>
       <p>
-        <a href="${ctaUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Build connection</a>
+        <a href="${ctaUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Build connection</a>
       </p>
     `;
 
@@ -861,7 +850,7 @@ export class MailerService {
       <p>We noticed you haven't added a data room yet. Deals with data rooms get <strong>3x more engagement</strong>.</p>
       <p>Upload your pitch deck, financial models, and other due diligence docs to build trust with investors.</p>
       <p>
-        <a href="${uploadUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Upload Documents</a>
+        <a href="${uploadUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Upload Documents</a>
       </p>
     `;
 
@@ -885,10 +874,10 @@ export class MailerService {
       <p>Our AI analysis has updated your deal score based on recent data.</p>
       <p style="font-size:18px;">
         Old Score: <strong>${oldScore}</strong> &rarr; New Score: <strong>${newScore}</strong> 
-        <span style="color:${delta > 0 ? '#16A34A' : '#DC2626'}">(${sign}${delta})</span>
+        <span style="color:${delta > 0 ? '${EMAIL_THEME.button}' : '#DC2626'}">(${sign}${delta})</span>
       </p>
       <p>
-        <a href="${analyticsUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">View Analytics</a>
+        <a href="${analyticsUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">View Analytics</a>
       </p>
     `;
 
@@ -920,7 +909,7 @@ export class MailerService {
         "${requestNote}"
       </blockquote>
       <p>
-        <a href="${connectionsUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Respond Now</a>
+        <a href="${connectionsUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Respond Now</a>
       </p>
     `;
 
@@ -941,7 +930,7 @@ export class MailerService {
       <p>Hi ${investorName},</p>
       <p><strong>${founderName}</strong> has accepted your request. You can now connect.</p>
       <p>
-        <a href="${connectionsUrl}" style="background:#16A34A;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Open Connection</a>
+        <a href="${connectionsUrl}" style="background:${EMAIL_THEME.button};color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block;">Open Connection</a>
       </p>
     `;
 
@@ -966,25 +955,23 @@ export class MailerService {
       startupName,
       signupUrl = `${process.env.FRONTEND_URL}/signup`,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const safeFounder = esc(founderName);
     const safeCoFounder = esc(coFounderName);
     const safeStartup = esc(startupName);
     const cta = esc(signupUrl);
 
-    const subject = `${safeFounder} invited you to join ${safeStartup} on Silmaril`;
-    const preheader = `Join your team on Silmaril and manage your startup's deal page.`;
+    const subject = `${safeFounder} invited you to join ${safeStartup} on ${BRAND.name}`;
+    const preheader = `Join your team on ${BRAND.name} and manage your startup's deal page.`;
 
     const plainText = [
       subject,
       '',
       `Hi ${coFounderName},`,
       '',
-      `${founderName} has invited you to join the ${startupName} team on Silmaril.`,
+      `${founderName} has invited you to join the ${startupName} team on ${BRAND.name}.`,
       '',
       `Join your team: ${signupUrl}`,
       '',
@@ -996,25 +983,25 @@ export class MailerService {
 <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
   ${esc(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
-              Join ${safeStartup} on Silmaril
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
+              Join ${safeStartup} on ${BRAND.name}
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
               Hi ${safeCoFounder},
             </p>
-            <p style="margin:8px 0 0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-              <strong>${safeFounder}</strong> has invited you to join the <strong>${safeStartup}</strong> team on Silmaril.
+            <p style="margin:8px 0 0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+              <strong>${safeFounder}</strong> has invited you to join the <strong>${safeStartup}</strong> team on ${BRAND.name}.
               By joining, you'll be able to view your startup's deal page, analytics, and manage investor connections.
             </p>
           </td>
@@ -1022,30 +1009,30 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 24px;" align="left">
             <a href="${cta}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Join your team
             </a>
           </td>
         </tr>
         <tr>
-          <td style="padding:18px 28px 24px;border-top:1px solid #E6E8EC;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+          <td style="padding:18px 28px 24px;border-top:1px solid ${EMAIL_THEME.cardBorder};" align="left">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
       </table>
 
-      <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-        <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+      <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+        ${emailFooter()}
       </div>
     </td>
   </tr>
 </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -1067,25 +1054,23 @@ export class MailerService {
       startupName,
       loginUrl = `${process.env.FRONTEND_URL}/login`,
     } = opts;
-
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     const safeFounder = esc(founderName);
     const safeCoFounder = esc(coFounderName);
     const safeStartup = esc(startupName);
     const cta = esc(loginUrl);
 
-    const subject = `You've been added to ${safeStartup} team on Silmaril`;
-    const preheader = `Manage your new startup's deal page on Silmaril.`;
+    const subject = `You've been added to ${safeStartup} team on ${BRAND.name}`;
+    const preheader = `Manage your new startup's deal page on ${BRAND.name}.`;
 
     const plainText = [
       subject,
       '',
       `Hi ${coFounderName},`,
       '',
-      `${founderName} has added you to the ${startupName} team on Silmaril.`,
+      `${founderName} has added you to the ${startupName} team on ${BRAND.name}.`,
       '',
       `Since you already have an account, you can log in to view the deal page: ${loginUrl}`,
       '',
@@ -1097,25 +1082,25 @@ export class MailerService {
 <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
   ${esc(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:22px;line-height:1.3;color:#0E301C;">
-              You're part of ${safeStartup} on Silmaril
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:22px;line-height:1.3;color:${EMAIL_THEME.heading};">
+              You're part of ${safeStartup} on ${BRAND.name}
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
               Hi ${safeCoFounder},
             </p>
-            <p style="margin:8px 0 0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
-              <strong>${safeFounder}</strong> has added you to the <strong>${safeStartup}</strong> team on Silmaril.
+            <p style="margin:8px 0 0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
+              <strong>${safeFounder}</strong> has added you to the <strong>${safeStartup}</strong> team on ${BRAND.name}.
               Since you already have an account, you can simply log in to view the deal page, check analytics, and manage investor connections.
             </p>
           </td>
@@ -1123,30 +1108,30 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 24px;" align="left">
             <a href="${cta}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Go to Login
             </a>
           </td>
         </tr>
         <tr>
-          <td style="padding:18px 28px 24px;border-top:1px solid #E6E8EC;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
-              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+          <td style="padding:18px 28px 24px;border-top:1px solid ${EMAIL_THEME.cardBorder};" align="left">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
+              Questions? Contact <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
       </table>
 
-      <div style="font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#98A2B3;margin-top:12px;">
-        <a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+      <div style="font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.footer};margin-top:12px;">
+        ${emailFooter()}
       </div>
     </td>
   </tr>
 </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,
@@ -1161,9 +1146,8 @@ export class MailerService {
     startupName: string,
     investorDealId: string,
   ) {
-    const LOGO_URL = process.env.APP_LOGO_URL;
-    const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL;
-    const WEBSITE_URL = process.env.FRONTEND_URL;
+    const SUPPORT_EMAIL = BRAND.supportEmail;
+    const WEBSITE_URL = BRAND.websiteUrl;
 
     // Direct link to the deals page
     const approveUrl = `${WEBSITE_URL}/deals?approveAnalytics=${investorDealId}`;
@@ -1188,24 +1172,24 @@ export class MailerService {
 <div style="display:none;max-height:0;overflow:hidden;color:transparent;opacity:0;">
   ${esc(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F9F9F3;padding:24px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${EMAIL_THEME.pageBg};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background:#ffffff;border-radius:14px;border:1px solid #E6E8EC;">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background:#ffffff;border-radius:14px;border:1px solid ${EMAIL_THEME.cardBorder};">
         <tr>
           <td style="padding:24px 28px 12px;" align="left">
-            <img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+            ${emailHeader()}
           </td>
         </tr>
         <tr>
           <td style="padding:0 28px 8px;" align="left">
-            <h1 style="margin:0 0 8px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:20px;line-height:1.3;color:#0E301C;">
+            <h1 style="margin:0 0 8px;font-family:${EMAIL_THEME.fontStack};font-size:20px;line-height:1.3;color:${EMAIL_THEME.heading};">
               Analytics access requested
             </h1>
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.7;color:#344054;">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:14px;line-height:1.7;color:${EMAIL_THEME.body};">
               Hi ${esc(founderName)},<br><br>
-              <strong style="color:#0E301C;">${esc(investorName)}</strong> is moving forward with 
-              <strong style="color:#0E301C;">${esc(startupName)}</strong> and is now requesting access 
+              <strong style="color:${EMAIL_THEME.heading};">${esc(investorName)}</strong> is moving forward with 
+              <strong style="color:${EMAIL_THEME.heading};">${esc(startupName)}</strong> and is now requesting access 
               to your deal's analytics.
             </p>
           </td>
@@ -1213,17 +1197,17 @@ export class MailerService {
         <tr>
           <td style="padding:14px 28px 24px;" align="left">
             <a href="${approveUrl}"
-               style="display:inline-block;background:#16A34A;color:#ffffff;text-decoration:none;font-weight:600;
-                      font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;padding:12px 18px;border-radius:10px;">
+               style="display:inline-block;background:${EMAIL_THEME.button};color:#ffffff;text-decoration:none;font-weight:600;
+                      font-family:${EMAIL_THEME.fontStack};font-size:14px;padding:12px 18px;border-radius:10px;">
               Approve Access
             </a>
           </td>
         </tr>
         <tr>
-          <td style="padding:18px 28px 24px;border-top:1px solid #E6E8EC;" align="left">
-            <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.6;">
+          <td style="padding:18px 28px 24px;border-top:1px solid ${EMAIL_THEME.cardBorder};" align="left">
+            <p style="margin:0;font-family:${EMAIL_THEME.fontStack};font-size:12px;color:${EMAIL_THEME.bodyMuted};line-height:1.6;">
               If you have any questions, please contact
-              <a href="mailto:${SUPPORT_EMAIL}" style="color:#0E301C;text-decoration:underline;">${SUPPORT_EMAIL}</a>.
+              <a href="mailto:${SUPPORT_EMAIL}" style="color:${EMAIL_THEME.heading};text-decoration:underline;">${SUPPORT_EMAIL}</a>.
             </p>
           </td>
         </tr>
@@ -1233,7 +1217,7 @@ export class MailerService {
 </table>`;
 
     await this.sendWithFallback({
-      from: `"Silmaril" <${process.env.MAIL_USER}>`,
+      from: buildFrom(process.env.MAIL_USER),
       to: toEmail,
       subject,
       html,

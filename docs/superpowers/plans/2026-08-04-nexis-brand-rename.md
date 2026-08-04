@@ -165,7 +165,7 @@ The nine HTML email templates in `mailer.service.ts` each repeat the same palett
 **Interfaces:**
 - Consumes: `BRAND` from `backend/src/common/brand.ts` (Task 1).
 - Produces:
-  - `export const EMAIL_THEME` with readonly keys `pageBg`, `cardBg`, `cardBorder`, `heading`, `body`, `bodyMuted`, `footer`, `button`, `buttonText`, `fontStack`, `cardRadius`.
+  - `export const EMAIL_THEME` with readonly keys `pageBg`, `cardBg`, `cardBorder`, `heading`, `body`, `bodySubtle`, `bodyMuted`, `footer`, `button`, `buttonText`, `fontStack`, `cardRadius`.
   - `export function emailHeader(): string`
   - `export function emailFooter(): string`
   - `export function plainTextFooter(): string[]`
@@ -185,6 +185,7 @@ describe('EMAIL_THEME', () => {
     expect(EMAIL_THEME.cardBorder).toBe('#E6E8EC');
     expect(EMAIL_THEME.heading).toBe('#0E301C');
     expect(EMAIL_THEME.body).toBe('#344054');
+    expect(EMAIL_THEME.bodySubtle).toBe('#475467');
     expect(EMAIL_THEME.bodyMuted).toBe('#667085');
     expect(EMAIL_THEME.footer).toBe('#98A2B3');
     expect(EMAIL_THEME.button).toBe('#16A34A');
@@ -263,6 +264,7 @@ export const EMAIL_THEME = {
   cardBorder: '#E6E8EC',
   heading: '#0E301C',
   body: '#344054',
+  bodySubtle: '#475467',
   bodyMuted: '#667085',
   footer: '#98A2B3',
   button: '#16A34A',
@@ -523,12 +525,21 @@ Within the nine templates, replace each literal with its theme key:
 | `#E6E8EC` | `${EMAIL_THEME.cardBorder}` |
 | `#0E301C` | `${EMAIL_THEME.heading}` |
 | `#344054` | `${EMAIL_THEME.body}` |
+| `#475467` | `${EMAIL_THEME.bodySubtle}` |
 | `#667085` | `${EMAIL_THEME.bodyMuted}` |
 | `#98A2B3` | `${EMAIL_THEME.footer}` |
 | `#16A34A` | `${EMAIL_THEME.button}` |
 | `Inter,Segoe UI,Arial,sans-serif` | `${EMAIL_THEME.fontStack}` |
 
-Leave `#ffffff` and `#475467` as literals — `#ffffff` appears in contexts other than the card background, and `#475467` appears once and has no theme key.
+Occurrence counts to expect, so you can confirm you caught them all:
+`#F9F9F3` 9, `#E6E8EC` 13, `#0E301C` 33, `#344054` 11, `#475467` 3,
+`#667085` 9, `#98A2B3` 16, `#16A34A` 18.
+
+Leave `#ffffff` (18 occurrences) as a literal. It appears both as the card
+background and as button text, and collapsing both to one key would assert a
+relationship the design does not have. Substituting it is optional; if you do,
+use `${EMAIL_THEME.cardBg}` only on card backgrounds and
+`${EMAIL_THEME.buttonText}` only on button text.
 
 - [ ] **Step 9: Run the tests to verify they pass**
 

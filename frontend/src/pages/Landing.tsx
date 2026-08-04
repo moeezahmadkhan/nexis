@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Upload, Shield, Zap } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useAuth } from "@/contexts/AuthContext"
+import { BRAND } from "@/config/brand"
 
 type Persona = "founder" | "investor"
 
@@ -14,7 +15,7 @@ const Landing = () => {
 
   // L1 (positioning line)
   const identityLine =
-    "Silmaril helps founders & investors 10x connections, find winning startups and get deals done."
+    `${BRAND.name} helps founders & investors 10x connections, find winning startups and get deals done.`
 
   // Exact copy from the screenshot
   const copy = {
@@ -29,7 +30,7 @@ const Landing = () => {
       headline:
         "The single platform for limitless dealflow, automated deal screening & completing your next deal.",
       sub:
-        "Curated dealflow from Silmaril (or bring your own pipeline). Our AI synthesizes every deal so you can focus on being a great investor.",
+        `Curated dealflow from ${BRAND.name} (or bring your own pipeline). Our AI synthesizes every deal so you can focus on being a great investor.`,
       ctaPrimary: { label: "Find your next deal", to: "/signup?role=investor" },
     },
   } as const
@@ -50,7 +51,7 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
             <div className="flex items-center">
-              <h1 className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">Silmaril</h1>
+              <h1 className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">{BRAND.name}</h1>
             </div>
             <div className="flex items-center space-x-4">
               {user ? (
@@ -144,7 +145,7 @@ const Landing = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-foreground mb-6">Built for founders and investors</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Whether you’re fundraising or looking for your next deal, Silmaril gets you to faster outcomes.
+              Whether you’re fundraising or looking for your next deal, {BRAND.name} gets you to faster outcomes.
             </p>
           </div>
 
@@ -236,7 +237,7 @@ const Landing = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl font-bold text-foreground mb-6">Ready to get started?</h2>
           <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-            Join startups and investors using Silmaril to move faster together.
+            Join startups and investors using {BRAND.name} to move faster together.
           </p>
           <Link to={primaryTo}>
             <Button size="lg" className="h-12 text-base font-medium px-8">
@@ -251,7 +252,7 @@ const Landing = () => {
       <footer className="border-t border-border bg-card py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center text-muted-foreground">
-            <p>&copy; 2025 Silmaril. All rights reserved.</p>
+            <p>&copy; 2025 {BRAND.name}. All rights reserved.</p>
           </div>
         </div>
       </footer>

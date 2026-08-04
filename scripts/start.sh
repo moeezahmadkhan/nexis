@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Silmaril Startup Script
+# Nexis Startup Script
 # This script starts the backend and frontend development servers.
 
 set -e

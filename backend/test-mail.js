@@ -10,9 +10,9 @@ async function test() {
 
   try {
     const info = await transporter.sendMail({
-      from: `"Silmaril Test" <${process.env.MAIL_USER}>`,
+      from: `"Nexis Test" <${process.env.MAIL_USER}>`,
       to: 'moeezfounder@gmail.com',
-      subject: 'Test Email from Silmaril',
+      subject: 'Test Email from Nexis',
       text: 'This is a test email to verify SMTP settings.',
     });
     console.log('Email sent successfully:', info.messageId);

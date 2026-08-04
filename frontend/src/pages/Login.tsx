@@ -8,6 +8,7 @@ import { useNavigate, Link, useSearchParams } from "react-router-dom"
 import { Loader2, ArrowLeft, Eye, EyeOff } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { authService } from "@/services/authService"
+import { BRAND } from "@/config/brand"
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
 
@@ -119,7 +120,7 @@ const Login = () => {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
-          <CardDescription>Sign in to your Silmaril account</CardDescription>
+          <CardDescription>Sign in to your {BRAND.name} account</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

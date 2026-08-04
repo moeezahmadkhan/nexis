@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
+import { BRAND } from "@/config/brand";
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
@@ -98,7 +99,7 @@ export default function BuildConnectionFromEmailPage() {
                 <CardTitle>Connection request sent</CardTitle>
               </div>
               <CardDescription>
-                We’ve sent a connection request in Silmaril. You can manage it from your Connections page.
+                We’ve sent a connection request in {BRAND.name}. You can manage it from your Connections page.
               </CardDescription>
             </>
           )}

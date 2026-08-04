@@ -4,6 +4,7 @@ import { AppModule } from './app.module';
 import * as express from 'express';
 import { join } from 'path';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { BRAND } from './common/brand';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -44,7 +45,7 @@ async function bootstrap() {
     });
   } else {
     const config = new DocumentBuilder()
-      .setTitle('Silmaril API')
+      .setTitle(`${BRAND.name} API`)
       .setDescription('API for sectors, sub-sectors, and classification tools')
       .setVersion('1.0.0')
       .addBearerAuth()

@@ -11,6 +11,7 @@ import { investorDealService } from "@/services/investorDealService";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
+import { BRAND } from "@/config/brand";
 
 const STEPS = [
   "Analyzing your preferences...",
@@ -69,7 +70,7 @@ const Onboarding = () => {
 
       setIsDone(true);
       toast({
-        title: "Welcome to Silmaril!",
+        title: `Welcome to ${BRAND.name}!`,
         description: "Your personalized deal feed is ready.",
       });
     } catch (e: any) {
@@ -95,7 +96,7 @@ const Onboarding = () => {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold">Welcome to Silmaril</h1>
+          <h1 className="text-3xl font-bold">Welcome to {BRAND.name}</h1>
           <p className="text-muted-foreground mt-2">
             We’re getting your personalized deal feed ready
           </p>

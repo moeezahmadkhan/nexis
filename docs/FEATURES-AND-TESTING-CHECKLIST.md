@@ -1,4 +1,4 @@
-# Silmaril – Features and Testing Checklist
+# Nexis – Features and Testing Checklist
 
 This document lists features (from the README and codebase) and what you need for **proper testing** of each.
 
@@ -56,7 +56,7 @@ This document lists features (from the README and codebase) and what you need fo
 | Feature | What it does | How to test | Notes |
 |--------|----------------|-------------|--------|
 | **Dataroom inline preview** | Embed or link to dataroom | Deal detail → Dataroom tab | Backend: `GET /api/deal/:dealId/dataroom/access`. If no dataroom URL configured, returns `has_access: false` (no 400). |
-| **Sync dataroom with Silmaril** | Founder sets Drive folder URL | Dataroom tab → “Sync your dataroom” → paste Drive folder URL → Save | Backend + Drive API; needs **Google credentials** (e.g. service account or OAuth) and Drive folder ID. |
+| **Sync dataroom with Nexis** | Founder sets Drive folder URL | Dataroom tab → “Sync your dataroom” → paste Drive folder URL → Save | Backend + Drive API; needs **Google credentials** (e.g. service account or OAuth) and Drive folder ID. |
 | **Request dataroom access** | Investor requests access | Dataroom tab → “Request access” | Backend: `POST /api/deal/:dealId/dataroom/request-access`; may send email to founder. |
 
 **For proper testing:**  

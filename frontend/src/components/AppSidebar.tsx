@@ -29,6 +29,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
+import { BRAND } from "@/config/brand"
 import { dealService } from "@/services/dealService"
 import { getUnverifiedForFounder } from "@/services/pitchDeckService"
 import { useHasUnreadConnections } from "@/hooks/useHasUnreadConnections"
@@ -238,11 +239,11 @@ export function AppSidebar() {
       onClick={() => navigate("/")}
       className="w-8 h-8 rounded-lg flex items-center justify-center mx-auto"
       aria-label="Go to landing page"
-      title="Silmaril"
+      title={BRAND.name}
     >
       <img
-        src="/logo1.png"
-        alt="Silmaril"
+        src={BRAND.logoMark}
+        alt={BRAND.name}
         className="h-5 w-auto"
         loading="eager"
         decoding="async"
@@ -256,9 +257,9 @@ export function AppSidebar() {
         className="text-sm font-semibold tracking-[0.22em] uppercase text-foreground/80 hover:text-foreground transition-colors text-left"
         aria-label="Go to landing page"
       >
-        Silmaril
+        {BRAND.name}
       </button>
-      <p className="text-[10px] text-muted-foreground leading-tight">Portfolio Management</p>
+      <p className="text-[10px] text-muted-foreground leading-tight">{BRAND.sidebarSubtitle}</p>
     </>
   )}
 </div>

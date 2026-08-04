@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Silmaril Stop Script
+# Nexis Stop Script
 # This script stops the backend and frontend development servers.
 
-echo "🛑 Stopping Silmaril services..."
+echo "🛑 Stopping Nexis services..."
 
 # Cleanup processes
 pkill -f "nest start" || true

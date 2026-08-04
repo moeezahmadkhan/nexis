@@ -18,6 +18,7 @@ import { REGION_MAP, REGION_OPTIONS } from "@/lib/country_codes";
 import type { SectorOption } from "@/services/dealService"
 import { getUnverifiedForFounder } from "@/services/pitchDeckService";
 import { buildSectorMapFromIds } from "@/lib/sectorMaps";
+import { BRAND } from "@/config/brand";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
 
@@ -762,7 +763,7 @@ const Signup = () => {
       }
 
       // Founders (or others) follow your existing redirect logic
-      toast({ title: "All set!", description: "Welcome to Silmaril" });
+      toast({ title: "All set!", description: `Welcome to ${BRAND.name}` });
       const target = await resolvePostAuthRoute(me, { isFounder: tags.isFounder });
       window.location.href = target;
     } catch (err: any) {
@@ -797,7 +798,7 @@ const Signup = () => {
       <nav className="border-b border-border bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
-            <Link to="/" className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">Silmaril</Link>
+            <Link to="/" className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">{BRAND.name}</Link>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-muted-foreground">Already have an account?</span>
               <Link to="/login">
@@ -811,7 +812,7 @@ const Signup = () => {
       <div className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-foreground mb-4">Join Silmaril</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-4">Join {BRAND.name}</h1>
             <p className="text-lg text-muted-foreground">Create your account and finish setup</p>
           </div>
 
