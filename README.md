@@ -1,6 +1,6 @@
-# Silmaril – AI
+# Nexis – AI
 
-Silmaril is a modular AI platform composed of three main components:
+Nexis is a modular AI platform composed of three main components:
 
 1. **Backend** – A NestJS-based API server handling authentication, data persistence, and integrations.
 2. **Frontend** – A React + TypeScript web interface for user interaction and visualization.
@@ -111,7 +111,7 @@ Then restart the frontend dev server so the new env is picked up.
    ```
    Or from repo root: `./start.sh` (starts backend, mlend, frontend and logs to `mlend/mlend.log`).
 
-The MLend service runs on **port 5000** and powers all AI-related features in Silmaril, including:
+The MLend service runs on **port 5000** and powers all AI-related features in Nexis, including:
 
 1. **Deal Parsing** – Extracting structured information from pitch decks and uploaded documents.  
 2. **Deal Scoring** – Evaluating startups based on thesis fit (sector, stage, region, etc.) using prompt-based AI models.  
@@ -129,6 +129,37 @@ The MLend service runs on **port 5000** and powers all AI-related features in Si
 After a successful login, users are redirected to the **Deals** page (`/deals`) by default. You can still access other areas such as unverified decks from the sidebar navigation.
 
 Ensure all services reference the correct API URLs in their `.env` configurations to enable proper communication.
+
+---
+
+## Branding configuration
+
+Product branding lives in two modules:
+
+- `frontend/src/config/brand.ts`
+- `backend/src/common/brand.ts`
+
+Change the product name in those two files and nowhere else. Nothing in the
+UI, the transactional emails, or the API docs hardcodes it.
+
+Support address and website URL are read from the environment and fall back to
+the current values, because no Nexis domain is owned yet:
+
+| Variable | Side | Falls back to |
+|---|---|---|
+| `VITE_SUPPORT_EMAIL` | frontend | `info@silmaril.cc` |
+| `VITE_WEBSITE_URL` | frontend | `https://silmaril.cc` |
+| `SUPPORT_EMAIL` | backend | `info@silmaril.cc` |
+| `FRONTEND_URL` | backend | `https://silmaril.cc` |
+| `APP_LOGO_URL` | backend | `''` (logo in transactional emails) |
+
+Both modules resolve their environment values once, at load. That is correct
+for the running app, whose environment is set before boot, but it means tests
+must set the environment before requiring the module.
+
+Infrastructure identifiers — the GCP project, Cloud Run service names, the
+database name, and the `DEALX_*` environment variables — still carry the old
+names. Renaming those is a separate, later phase.
 
 ---
 
