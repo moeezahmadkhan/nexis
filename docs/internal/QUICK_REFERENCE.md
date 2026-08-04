@@ -27,10 +27,10 @@ OPENAI_API_KEY=sk-your-actual-api-key-here
 ```
 
 ### 2️⃣ Verify PostgreSQL Database
-Check if `dealx_dev` database exists. If not, create it:
+Check if `nexis_db_dev` database exists. If not, create it:
 ```bash
 # Option A: Using psql (if postgresql-client installed)
-psql -h localhost -U postgres -c "CREATE DATABASE dealx_dev;"
+psql -h localhost -U postgres -c "CREATE DATABASE nexis_db_dev;"
 
 # Option B: If that fails, the migration will attempt to create tables
 cd backend/ && npm run migration:run
@@ -88,7 +88,7 @@ After all three services start, verify:
 
 ## 📁 File Structure Overview
 ```
-dealx-ai/
+nexis-ai/
 ├── backend/
 │   ├── .env                    ← Added with DATABASE_URL, etc
 │   ├── src/

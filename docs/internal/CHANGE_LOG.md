@@ -52,7 +52,7 @@ Successfully created and configured all environment files for the Silmaril AI pr
 ```
 ✓ NODE_ENV=development
 ✓ PORT=8000
-✓ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/dealx_dev
+✓ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/nexis_db_dev
 ✓ MLEND_URL=http://localhost:5000
 ✓ FRONTEND_URL=http://localhost:8080
 ✓ File storage paths configured
@@ -89,7 +89,7 @@ Successfully created and configured all environment files for the Silmaril AI pr
 ### ⚠️ Manual Actions Required
 - [ ] Add OpenAI API key to `mlend/.env`
 - [ ] Verify PostgreSQL is running and accessible
-- [ ] Create `dealx_dev` database if it doesn't exist
+- [ ] Create `nexis_db_dev` database if it doesn't exist
 - [ ] Verify Node.js v23 is available via nvm
 - [ ] Verify conda environment with Python dependencies exists
 

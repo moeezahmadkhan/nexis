@@ -122,7 +122,7 @@ We use `localhost` in serverless/local dev; on the VM, the backend runs in a con
 
 **First-time / common errors:**
 - **“.env not found” / “DB_PASSWORD not set”** → Create `.env` **on the VM** in `/opt/silmaril` (not only on your laptop). Put only `DB_PASSWORD=...` and `GOOGLE_CLIENT_ID=...` in it. Save in nano with Ctrl+O, Enter, Ctrl+X.
-- **Migration fails with “ECONNREFUSED 127.0.0.1:5432”** → Backend is still using `localhost` for the DB. Fix: (1) In **prod.env** set `DATABASE_URL=postgresql://dealx_user:PASSWORD@db:5432/dealx_db`. (2) In **docker-compose.yml** the backend service has an override: `DATABASE_URL: postgresql://dealx_user:${DB_PASSWORD}@db:5432/dealx_db` so the container always uses `db` as host.
+- **Migration fails with “ECONNREFUSED 127.0.0.1:5432”** → Backend is still using `localhost` for the DB. Fix: (1) In **prod.env** set `DATABASE_URL=postgresql://nexis_user:PASSWORD@db:5432/nexis_db_dev`. (2) In **docker-compose.yml** the backend service has an override: `DATABASE_URL: postgresql://nexis_user:${DB_PASSWORD}@db:5432/nexis_db_dev` so the container always uses `db` as host.
 - **ML_API_URL or API_PUBLIC_URL wrong** → `ML_API_URL` is for **backend → mlend** (use `http://mlend:5000`). `API_PUBLIC_URL` is the **public** API URL (use `https://silmaril.cc/api`). Don’t mix them up.
 - **Editing on laptop/Cloud Shell only** → Files must exist **on the VM** in `/opt/silmaril`. Create or edit them via SSH (e.g. `nano prod.env`, `nano .env`).
 
@@ -151,7 +151,7 @@ We use `localhost` in serverless/local dev; on the VM, the backend runs in a con
 **Why:** The database must have the right tables and optional seed data before the app can work. Migrations run inside the backend container so they use the same DB URL as the running app (host `db`).
 
 **First-time / common errors:**
-- **“ECONNREFUSED 127.0.0.1:5432”** → Backend is still using localhost. Fix: set `DATABASE_URL` in **prod.env** to use host **`db`**, and/or use the **docker-compose** override `DATABASE_URL: postgresql://dealx_user:${DB_PASSWORD}@db:5432/dealx_db` for the backend service, then re-run the migration.
+- **“ECONNREFUSED 127.0.0.1:5432”** → Backend is still using localhost. Fix: set `DATABASE_URL` in **prod.env** to use host **`db`**, and/or use the **docker-compose** override `DATABASE_URL: postgresql://nexis_user:${DB_PASSWORD}@db:5432/nexis_db_dev` for the backend service, then re-run the migration.
 - **“relation already exists” or migration errors** → DB might have been partially migrated. You may need to fix the DB or run a specific migration; check backend migration scripts and logs.
 - **Backend/.env in image** → Backend’s `.dockerignore` should include `.env` so the image doesn’t bundle a local `.env` that overrides `prod.env`.
 

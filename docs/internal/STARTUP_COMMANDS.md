@@ -27,7 +27,7 @@
 **Command** (Copy and paste this entire block):
 
 ```bash
-cd /home/moeez/Documents/DealX/DealX-Investor/dealx-ai/mlend && \
+cd /home/moeez/Documents/Nexis/Nexis-Investor/nexis-ai/mlend && \
 conda activate mlend_env && \
 echo "Installing dependencies..." && \
 pip install -r requirements.txt && \
@@ -54,7 +54,7 @@ INFO:     Application startup complete
 **Command** (Copy and paste this entire block):
 
 ```bash
-cd /home/moeez/Documents/DealX/DealX-Investor/dealx-ai/backend && \
+cd /home/moeez/Documents/Nexis/Nexis-Investor/nexis-ai/backend && \
 nvm use 23 && \
 echo "Installing npm packages..." && \
 npm install && \
@@ -86,7 +86,7 @@ npm run start:dev
 **Command** (Copy and paste this entire block):
 
 ```bash
-cd /home/moeez/Documents/DealX/DealX-Investor/dealx-ai/frontend && \
+cd /home/moeez/Documents/Nexis/Nexis-Investor/nexis-ai/frontend && \
 nvm use 23 && \
 echo "Installing npm packages..." && \
 npm install && \

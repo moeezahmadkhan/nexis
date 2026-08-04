@@ -46,16 +46,16 @@ nvm use 20
 ### 1. Backend
 
 **Database (PostgreSQL)**  
-The backend uses `DATABASE_URL` in `backend/.env` (e.g. `postgresql://dealx_user:dealx_password@localhost:5432/dealx_db`). If you see *password authentication failed for user "dealx_user"*, create the user and database (as a superuser, e.g. `postgres`):
+The backend uses `DATABASE_URL` in `backend/.env` (e.g. `postgresql://nexis_user:nexis_password@localhost:5432/nexis_db_dev`). If you see *password authentication failed for user "nexis_user"*, create the user and database (as a superuser, e.g. `postgres`):
 
 ```bash
-sudo -u postgres psql -c "CREATE USER dealx_user WITH PASSWORD 'dealx_password';"
-sudo -u postgres psql -c "CREATE DATABASE dealx_db OWNER dealx_user;"
-sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE dealx_db TO dealx_user;"
-sudo -u postgres psql -d dealx_db -c "GRANT ALL ON SCHEMA public TO dealx_user;"
+sudo -u postgres psql -c "CREATE USER nexis_user WITH PASSWORD 'nexis_password';"
+sudo -u postgres psql -c "CREATE DATABASE nexis_db_dev OWNER nexis_user;"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE nexis_db_dev TO nexis_user;"
+sudo -u postgres psql -d nexis_db_dev -c "GRANT ALL ON SCHEMA public TO nexis_user;"
 ```
 
-Alternatively, set `DATABASE_URL` to an existing Postgres user/database (e.g. `postgresql://postgres:postgres@localhost:5432/dealx_dev`).
+Alternatively, set `DATABASE_URL` to an existing Postgres user/database (e.g. `postgresql://postgres:postgres@localhost:5432/nexis_db_dev`).
 
 1. Ensure Node.js 20+ is active (e.g. `nvm use 20` or use the system Node if installed via NodeSource).
 
@@ -158,7 +158,7 @@ for the running app, whose environment is set before boot, but it means tests
 must set the environment before requiring the module.
 
 Infrastructure identifiers — the GCP project, Cloud Run service names, the
-database name, and the `DEALX_*` environment variables — still carry the old
+database name, and the `NEXIS_*` environment variables — still carry the old
 names. Renaming those is a separate, later phase.
 
 ---

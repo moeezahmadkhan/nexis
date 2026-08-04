@@ -54,7 +54,7 @@ sudo systemctl restart postgresql
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'YourNewPassword';"
 ```
 
-Use a real password; you’ll need it for `psql -U postgres` and for creating `dealx_user` in the next step.
+Use a real password; you’ll need it for `psql -U postgres` and for creating `nexis_user` in the next step.
 
 ## 5. Restore `pg_hba.conf` (re-enable password auth)
 
@@ -78,17 +78,17 @@ sudo systemctl restart postgresql
 
 ```bash
 export PGPASSWORD='YourNewPassword'
-psql -h localhost -U postgres -c "CREATE USER dealx_user WITH PASSWORD 'dealx_password';"
-psql -h localhost -U postgres -c "CREATE DATABASE dealx_db OWNER dealx_user;"
-psql -h localhost -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE dealx_db TO dealx_user;"
-psql -h localhost -U postgres -d dealx_db -c "GRANT ALL ON SCHEMA public TO dealx_user;"
+psql -h localhost -U postgres -c "CREATE USER nexis_user WITH PASSWORD 'nexis_password';"
+psql -h localhost -U postgres -c "CREATE DATABASE nexis_db_dev OWNER nexis_user;"
+psql -h localhost -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE nexis_db_dev TO nexis_user;"
+psql -h localhost -U postgres -d nexis_db_dev -c "GRANT ALL ON SCHEMA public TO nexis_user;"
 unset PGPASSWORD
 ```
 
-If `dealx_user` or `dealx_db` already exist, you can skip those lines or reset the user password:
+If `nexis_user` or `nexis_db_dev` already exist, you can skip those lines or reset the user password:
 
 ```bash
-psql -h localhost -U postgres -c "ALTER USER dealx_user WITH PASSWORD 'dealx_password';"
+psql -h localhost -U postgres -c "ALTER USER nexis_user WITH PASSWORD 'nexis_password';"
 ```
 
-After this, the backend’s `DATABASE_URL=postgresql://dealx_user:dealx_password@localhost:5432/dealx_db` should work.
+After this, the backend’s `DATABASE_URL=postgresql://nexis_user:nexis_password@localhost:5432/nexis_db_dev` should work.

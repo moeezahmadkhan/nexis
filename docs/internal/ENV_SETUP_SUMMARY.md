@@ -12,7 +12,7 @@
 **Key Configuration**:
 - NODE_ENV: development
 - PORT: 8000
-- DATABASE_URL: postgresql://postgres:postgres@localhost:5432/dealx_dev
+- DATABASE_URL: postgresql://postgres:postgres@localhost:5432/nexis_db_dev
 - MLEND_URL: http://localhost:5000
 - FRONTEND_URL: http://localhost:8080
 
@@ -71,7 +71,7 @@ npm run migration:run
 If the database doesn't exist, you may need to manually create it:
 ```bash
 # PostgreSQL admin command (requires postgres user access)
-createdb dealx_dev
+createdb nexis_db_dev
 ```
 
 Or update the DATABASE_URL in `backend/.env` to use an existing database.
@@ -83,7 +83,7 @@ Test the connection before running migrations:
 apt-get install postgresql-client-common postgresql-client
 
 # Test connection
-psql -h localhost -U postgres -d dealx_dev
+psql -h localhost -U postgres -d nexis_db_dev
 ```
 
 ---

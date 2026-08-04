@@ -76,6 +76,23 @@ describe('MailerService branding', () => {
     expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('silmaril');
   });
 
+  it('names Nexis, not the older DealX brand, in the deck verification email', async () => {
+    await service.sendPitchDeckUploadedVerification('founder@example.com', 'Dana', 'Acme');
+    expect(sent[0].subject).toBe('Verify your pitch deck to go live on Nexis');
+    expect(JSON.stringify(sent[0])).not.toContain('DealX');
+  });
+
+  it('names Nexis, not the older DealX brand, in the deal-live email', async () => {
+    await service.sendDealLive('founder@example.com', 'Dana', 'Acme', 'deal-1');
+    expect(sent[0].subject).toBe('🚀 Your startup is now live on Nexis');
+    expect(JSON.stringify(sent[0])).not.toContain('DealX');
+  });
+
+  it('names Nexis, not the older DealX brand, in the invite-investors reminder', async () => {
+    await service.sendInviteInvestorsReminder('founder@example.com', 'Dana', 'deal-1');
+    expect(JSON.stringify(sent[0])).not.toContain('DealX');
+  });
+
   it('renders the configured support address rather than a hardcoded one', async () => {
     await founderInvite();
     const blob = JSON.stringify(sent[0]);

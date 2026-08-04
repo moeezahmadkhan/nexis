@@ -1,7 +1,7 @@
 # 🔒 Backup & Change Tracking System
 
 **Created**: January 19, 2026 15:20:30  
-**Location**: `/home/moeez/Documents/DealX/DealX-Investor/dealx-ai`
+**Location**: `/home/moeez/Documents/Nexis/Nexis-Investor/nexis-ai`
 
 ---
 

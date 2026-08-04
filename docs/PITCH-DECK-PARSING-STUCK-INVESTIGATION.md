@@ -128,7 +128,7 @@ After fixing env (and optionally re-triggering), have the user refresh and try a
 If you have the deck id or can identify the upload (e.g. by startup name “Wodandgo” or file name “WODANDGO_Deck_English.pdf”):
 
 ```bash
-docker compose exec db psql -U dealx_user -d dealx_db -c "
+docker compose exec db psql -U nexis_user -d nexis_db_dev -c "
   SELECT id, file_name, status, parsed_data_json IS NOT NULL AS has_parsed, error_message, created_at
   FROM pitch_decks
   WHERE file_name ILIKE '%wodandgo%' OR file_name ILIKE '%WODANDGO%'

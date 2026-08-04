@@ -695,7 +695,7 @@ export class MailerService {
 
   // 1. Pitch Deck Uploaded -> Verification needed
   async sendPitchDeckUploadedVerification(toEmail: string, founderName: string, startupName: string) {
-    const subject = `Verify your pitch deck to go live on DealX`;
+    const subject = `Verify your pitch deck to go live on ${BRAND.name}`;
     // const preheader = `We've received your deck for ${startupName}. Verify it now to get listed.`;
     const ctaUrl = `${process.env.FRONTEND_URL}/deals`; // or specific verification link
 
@@ -739,13 +739,13 @@ export class MailerService {
 
   // 2. Deal is Live
   async sendDealLive(toEmail: string, founderName: string, startupName: string, dealId: string) {
-    const subject = `🚀 Your startup is now live on DealX`;
+    const subject = `🚀 Your startup is now live on ${BRAND.name}`;
     const dealUrl = `${process.env.FRONTEND_URL}/deal/${dealId}`;
     
     const html = `
       <h1>Your deal is live!</h1>
       <p>Hi ${founderName},</p>
-      <p>Great news! <strong>${startupName}</strong> is now live on DealX.</p>
+      <p>Great news! <strong>${startupName}</strong> is now live on ${BRAND.name}.</p>
       <p>Investors can now discover and view your deal.</p>
       <p><strong>Next Steps:</strong></p>
       <ul>
@@ -770,7 +770,7 @@ export class MailerService {
     const subject = `Invite investors to your live deal`;
     const inviteUrl = `${process.env.FRONTEND_URL}/deal/${dealId}?action=invite`;
     // Suggested text could be passed or hardcoded here
-    const suggestedText = "I've just listed my startup on DealX. Check out our deal page here: [Link]";
+    const suggestedText = `I've just listed my startup on ${BRAND.name}. Check out our deal page here: [Link]`;
 
     const html = `
       <h1>Boost your deal visibility</h1>

@@ -1,6 +1,6 @@
-# DealX Codebase: File-by-File Reference
+# Nexis Codebase: File-by-File Reference
 
-This document provides a detailed breakdown of every significant file in the DealX project.
+This document provides a detailed breakdown of every significant file in the Nexis project.
 
 ---
 

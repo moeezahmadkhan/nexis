@@ -5,14 +5,14 @@
 
 DATE: January 19, 2026
 BRANCH: investor_flow
-WORKSPACE: /home/moeez/Documents/DealX/DealX-Investor/dealx-ai
+WORKSPACE: /home/moeez/Documents/Nexis/Nexis-Investor/nexis-ai
 
 ═══════════════════════════════════════════════════════════════════════════
 
 ✅ WHAT WAS DONE
 
 1. ✓ Created backend/.env (655 bytes)
-   • PostgreSQL connection: postgresql://postgres:postgres@localhost:5432/dealx_dev
+   • PostgreSQL connection: postgresql://postgres:postgres@localhost:5432/nexis_db_dev
    • Backend port: 8000
    • MLEND_URL: http://localhost:5000
 

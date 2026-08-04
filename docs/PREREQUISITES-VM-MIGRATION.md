@@ -65,7 +65,7 @@ You will put these into a **production env file** on the VM (see migration doc s
 ### 3.1 Database (if using Postgres in Docker on the VM)
 
 - [ ] Decide: **Postgres in Docker** on the VM (simplest) or **existing Cloud SQL** (use Cloud SQL Proxy container).
-- [ ] If Docker Postgres: choose a strong **DB password** for `dealx_user` (e.g. `openssl rand -base64 24`).
+- [ ] If Docker Postgres: choose a strong **DB password** for `nexis_user` (e.g. `openssl rand -base64 24`).
 
 ### 3.2 Application secrets
 
@@ -81,8 +81,8 @@ Have these values available (from current Silmaril setup or create new):
 | `GOOGLE_CLIENT_ID` | [Google Cloud Console → APIs & Credentials](https://console.cloud.google.com/apis/credentials) (OAuth 2.0 Client ID) |
 | `GOOGLE_CLIENT_SECRET` | Same OAuth client |
 | `GOOGLE_SA_CLIENT_EMAIL` | Service account email (Drive/Sheets access) |
-| `DEALX_SHARED_DRIVE_ID`, `DEALX_DROOMS_ROOT_FOLDER_ID` | From Google Drive folder URLs |
-| `DEALX_BACKUP_*`, `PROD_MAIN_GOOGLE_SHEET_ID`, `PROD_BACKUP_GOOGLE_SHEET_ID` | From your existing config / Drive and Sheets URLs |
+| `NEXIS_SHARED_DRIVE_ID`, `NEXIS_DROOMS_ROOT_FOLDER_ID` | From Google Drive folder URLs |
+| `NEXIS_BACKUP_*`, `PROD_MAIN_GOOGLE_SHEET_ID`, `PROD_BACKUP_GOOGLE_SHEET_ID` | From your existing config / Drive and Sheets URLs |
 
 ### 3.3 GCS bucket (optional)
 

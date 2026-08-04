@@ -101,10 +101,10 @@ On the VM:
 sudo mkdir -p /opt/silmaril
 sudo chown $USER:$USER /opt/silmaril
 cd /opt/silmaril
-git clone https://github.com/moeezahmadkhan/dealx-private.git .
+git clone https://github.com/moeezahmadkhan/nexis-private.git .
 ```
 
-If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@github.com/moeezahmadkhan/dealx-private.git`, or set up a deploy key and clone via SSH. Ensure the clone contains the `backend`, `frontend`, and `mlend` directories and their Dockerfiles.
+If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@github.com/moeezahmadkhan/nexis-private.git`, or set up a deploy key and clone via SSH. Ensure the clone contains the `backend`, `frontend`, and `mlend` directories and their Dockerfiles.
 
 ---
 
@@ -161,7 +161,7 @@ docker compose build backend
 docker compose run --rm -e PORT=8000 backend npm run migrate-and-seed:prod
 ```
 
-Use the same `env_file` as in your `docker-compose.yml` so the backend sees `DATABASE_URL`. If the command fails, check that `db` is up and that `prod.env` has the correct `DATABASE_URL` (e.g. `postgresql://dealx_user:YOUR_DB_PASSWORD@db:5432/dealx`).
+Use the same `env_file` as in your `docker-compose.yml` so the backend sees `DATABASE_URL`. If the command fails, check that `db` is up and that `prod.env` has the correct `DATABASE_URL` (e.g. `postgresql://nexis_user:YOUR_DB_PASSWORD@db:5432/nexis`).
 
 ---
 
