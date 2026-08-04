@@ -67,8 +67,8 @@ const statusBadge = (state?: string) => {
   if (!state) return <Badge variant="secondary">pending</Badge>;
   const s = state.toLowerCase();
   if (s === "delivered") return <Badge className="bg-badge-bg text-badge-text border border-badge-text/20">delivered</Badge>;
-  if (s === "bounced") return <Badge className="bg-red-100 text-red-900">bounced</Badge>;
-  if (s === "deferred") return <Badge className="bg-amber-100 text-amber-900">deferred</Badge>;
+  if (s === "bounced") return <Badge className="bg-destructive-bg text-destructive">bounced</Badge>;
+  if (s === "deferred") return <Badge className="bg-amber-bg text-amber">deferred</Badge>;
   return <Badge variant="secondary">{s}</Badge>;
 };
 
@@ -343,7 +343,7 @@ const UnverifiedDecks = () => {
           {loading ? (
             <div className="py-10 text-center">Loading…</div>
           ) : error ? (
-            <div className="py-10 text-center text-red-600">{error}</div>
+            <div className="py-10 text-center text-destructive">{error}</div>
           ) : rows.length === 0 ? (
             <div className="py-10 text-center text-muted-foreground">
               No Pending Deals for Verification
@@ -447,7 +447,7 @@ const UnverifiedDecks = () => {
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                              className="text-destructive hover:text-destructive hover:bg-destructive-bg"
                               onClick={() => {
                                 setDeckToDelete(d.deck.id);
                                 setDeleteConfirmOpen(true);
@@ -540,7 +540,7 @@ const UnverifiedDecks = () => {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-red-600 hover:bg-red-700"
+              className="bg-destructive hover:bg-destructive"
               onClick={(e) => {
                 e.preventDefault();
                 onDeleteConfirm();

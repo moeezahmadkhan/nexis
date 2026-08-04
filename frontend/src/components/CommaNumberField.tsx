@@ -83,7 +83,7 @@ export function CommaNumberField({
     <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
       <Label className="text-sm font-medium">
         {label}
-        {required && <span className="text-red-600 ml-0.5">*</span>}
+        {required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
 
       <input

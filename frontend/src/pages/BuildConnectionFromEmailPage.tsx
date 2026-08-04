@@ -95,7 +95,7 @@ export default function BuildConnectionFromEmailPage() {
           {status === "success" && (
             <>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-green-600" />
+                <CheckCircle2 className="h-5 w-5 text-success" />
                 <CardTitle>Connection request sent</CardTitle>
               </div>
               <CardDescription>
@@ -107,7 +107,7 @@ export default function BuildConnectionFromEmailPage() {
           {status === "error" && (
             <>
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-5 w-5 text-amber-600" />
+                <AlertTriangle className="h-5 w-5 text-amber" />
                 <CardTitle>We couldn’t create this connection</CardTitle>
               </div>
               <CardDescription>{error}</CardDescription>

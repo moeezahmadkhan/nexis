@@ -50,7 +50,7 @@ const cellDisabled = "bg-muted/50 opacity-60 cursor-not-allowed";
 
 const AttentionDot = ({ title }: { title: string }) => (
   <span className="absolute -top-1.5 -right-1.5 inline-flex" title={title} aria-label={title}>
-    <span className="h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-gray-950" />
+    <span className="h-2.5 w-2.5 rounded-full bg-destructive ring-2 ring-white dark:ring-gray-950" />
   </span>
 );
 
@@ -767,7 +767,7 @@ const DealDetail = () => {
   if (error || !data) {
     return (
       <div className="max-w-7xl mx-auto p-6 space-y-4">
-        <Card><CardContent className="py-10 text-center text-red-600">{error || "Not found"}</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-destructive">{error || "Not found"}</CardContent></Card>
         <Link to="/deals"><Button variant="outline"><ArrowLeft className="mr-2 h-4 w-4" />Back</Button></Link>
       </div>
     );
@@ -1574,10 +1574,10 @@ const DealDetail = () => {
         <AlertDialogContent className="max-w-md rounded-2xl">
           <AlertDialogHeader>
             <div className="flex items-center gap-2 mb-1">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100">
-                <AlertTriangle className="h-4 w-4 text-amber-600" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-bg">
+                <AlertTriangle className="h-4 w-4 text-amber" />
               </span>
-              <AlertDialogTitle className="text-amber-700 text-lg">Modify Verified Deck?</AlertDialogTitle>
+              <AlertDialogTitle className="text-amber text-lg">Modify Verified Deck?</AlertDialogTitle>
             </div>
             <AlertDialogDescription asChild>
               <div className="text-sm text-muted-foreground space-y-2">
@@ -1593,7 +1593,7 @@ const DealDetail = () => {
           <AlertDialogFooter className="gap-2 sm:gap-2 mt-2">
             <AlertDialogCancel className="flex-1 sm:flex-none">Cancel</AlertDialogCancel>
             <AlertDialogAction
-              className="flex-1 sm:flex-none bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-sm"
+              className="flex-1 sm:flex-none bg-amber hover:bg-amber text-white font-medium shadow-sm"
               onClick={() => {
                 setModifyVerifiedConfirmOpen(false);
                 fileInputRef.current?.click();

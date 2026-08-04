@@ -138,31 +138,31 @@ const UserManagement = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "active":
-        return "bg-green-100 text-green-800 border-green-200"
+        return "bg-success-bg text-success border-success/40"
       case "pending":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200"
+        return "bg-amber-bg text-amber border-amber/40"
       case "inactive":
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return "bg-badge-bg text-badge-text border-border"
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return "bg-badge-bg text-badge-text border-border"
     }
   }
 
   const getRoleColor = (role: string) => {
     switch (role) {
       case "admin":
-        return "bg-red-100 text-red-800 border-red-200"
+        return "bg-destructive-bg text-destructive border-destructive/40"
       case "founder":
       case "cofounder":
-        return "bg-blue-100 text-blue-800 border-blue-200"
+        return "bg-blue-bg text-blue border-blue/40"
       case "angel":
       case "vc":
       case "institutional":
-        return "bg-green-100 text-green-800 border-green-200"
+        return "bg-success-bg text-success border-success/40"
       case "advisor":
-        return "bg-purple-100 text-purple-800 border-purple-200"
+        return "bg-violet-bg text-violet border-violet/40"
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return "bg-badge-bg text-badge-text border-border"
     }
   }
 

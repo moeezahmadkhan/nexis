@@ -906,9 +906,9 @@ export default function CompanySummaryCard({
                             className={cn(
                               "text-[10px]",
                               isCurrentDealEditor(person)
-                                ? "bg-blue-50 text-blue-700 border-blue-200"
-                                : "bg-zinc-50 text-zinc-600 border-zinc-200"
-                                  ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
+                                ? "bg-blue-bg text-blue border-blue/40"
+                                : "bg-muted text-muted-foreground border-border"
+                                  ? "bg-blue/10 text-blue border-blue/40/30"
                                   : "bg-muted/50 text-muted-foreground border-border",
                             )}
                           >

@@ -86,7 +86,7 @@ export const DealScoreBreakdown = ({
   const [dirtyCategories, setDirtyCategories] = useState<Set<CategoryKey>>(new Set());
 
   const BADGE_SET = "h-5 px-2 text-[11px] bg-badge-bg text-badge-text border border-badge-text/20";
-  const BADGE_UNSET = "h-5 px-2 text-[11px] bg-amber-50  text-amber-700  border border-amber-200";
+  const BADGE_UNSET = "h-5 px-2 text-[11px] bg-amber-bg  text-amber  border border-amber/40";
 
   const GUIDING_QUESTIONS: Record<CategoryKey, string> = {
   business: "Is this product/service 10× better than alternatives? Is it a painkiller or a cure?",
@@ -607,8 +607,8 @@ export const DealScoreBreakdown = ({
                                         className={[
                                           "relative rounded-xl transition-colors",
                                           noteEmpty
-                                            ? "bg-amber-50/50 border-2 border-dashed border-amber-300"
-                                            : "bg-white border border-muted/60",
+                                            ? "bg-amber-bg/60 border-2 border-dashed border-warning/50"
+                                            : "bg-card border border-border",
                                           "hover:border-primary/50",
                                           // ring on focus, but wrapper only
                                           "focus-within:ring-2 focus-within:ring-primary/30",
@@ -622,7 +622,7 @@ export const DealScoreBreakdown = ({
                                               <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
                                             </svg>
                                             <span>Your note</span>
-                                            {noteEmpty && <span className="text-amber-700">(optional)</span>}
+                                            {noteEmpty && <span className="text-amber">(optional)</span>}
                                           </div>
                                           <div className="text-[11px] text-muted-foreground">
                                             {note.length}/{MAX_NOTE}

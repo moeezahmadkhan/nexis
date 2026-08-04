@@ -943,8 +943,10 @@ const Signup = () => {
                       {(["founder", "investor", "connector"] as Role[]).map((r) => (
                         <div key={r} className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors ${data.role === r ? "border-primary bg-primary/5" : "border-border"}`}>
                           <RadioGroupItem value={r} id={r} />
-                          <Label htmlFor={r} className="flex-1 cursor-pointer capitalize">
-                            <div className="font-medium">{r}</div>
+                          <Label htmlFor={r} className="flex-1 cursor-pointer">
+                            {/* capitalize belongs on the role name only; on the
+                                whole label it Title Cased the sentence below. */}
+                            <div className="font-medium capitalize">{r}</div>
                             <div className="text-sm text-muted-foreground">
                               {r === "founder" ? "Use our AI to build your deal page and dataroom. Find investors & connect with investors."
                                 : r === "investor" ? "Get curated dealflow. Skip manual review. Use our AI to synthesize and screen deals."

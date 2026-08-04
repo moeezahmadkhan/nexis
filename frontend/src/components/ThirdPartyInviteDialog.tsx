@@ -159,7 +159,7 @@ export default function ThirdPartyInviteDialog({
     const isPending = serverErr.code === "FOUNDER_HAS_PENDING_INVITE";
 
     return (
-      <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-900 text-sm">
+      <div className="rounded-md border border-amber/40 bg-amber-bg p-3 text-amber text-sm">
         <div className="flex items-start gap-2">
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
           <div>
@@ -208,7 +208,7 @@ export default function ThirdPartyInviteDialog({
                 {pendingAcceptMailto ? (
                   <a
                     href={pendingAcceptMailto}
-                    className="inline-flex items-center rounded-md border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium hover:bg-amber-100"
+                    className="inline-flex items-center rounded-md border border-warning/40 bg-card px-3 py-1.5 text-xs font-medium hover:bg-amber-bg"
                   >
                     Ask founder to accept via email
                   </a>
@@ -232,7 +232,7 @@ export default function ThirdPartyInviteDialog({
           <div className="p-6 space-y-5">
             {/* Header */}
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-amber-500" />
+              <AlertTriangle className="h-5 w-5 text-amber" />
               <h3 className="text-lg font-semibold">Founder verification required</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -351,7 +351,7 @@ export default function ThirdPartyInviteDialog({
             )}
 
             {/* Validation error */}
-            {errorText && <div className="text-xs text-red-600">{errorText}</div>}
+            {errorText && <div className="text-xs text-destructive">{errorText}</div>}
 
             {/* Server error (FOUNDER_ALREADY_ASSOCIATED, etc.) */}
             {renderServerError()}

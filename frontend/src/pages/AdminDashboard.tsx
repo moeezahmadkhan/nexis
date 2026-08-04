@@ -50,13 +50,13 @@ const AdminDashboard = () => {
       case "user_signup":
         return <UserCheck className="h-4 w-4 text-tag-text" />
       case "deal_upload":
-        return <FileText className="h-4 w-4 text-blue-600" />
+        return <FileText className="h-4 w-4 text-blue" />
       case "verification":
-        return <AlertTriangle className="h-4 w-4 text-yellow-600" />
+        return <AlertTriangle className="h-4 w-4 text-amber" />
       case "deal_complete":
         return <CheckCircle className="h-4 w-4 text-tag-text" />
       default:
-        return <Clock className="h-4 w-4 text-gray-600" />
+        return <Clock className="h-4 w-4 text-muted-foreground" />
     }
   }
 
@@ -65,11 +65,11 @@ const AdminDashboard = () => {
       case "new":
         return <Badge className="bg-badge-bg text-badge-text border-badge-text/20">New</Badge>
       case "active":
-        return <Badge className="bg-blue-100 text-blue-800 border-blue-200">Active</Badge>
+        return <Badge className="bg-blue-bg text-blue border-blue/40">Active</Badge>
       case "pending":
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">Pending</Badge>
+        return <Badge className="bg-amber-bg text-amber border-amber/40">Pending</Badge>
       case "completed":
-        return <Badge className="bg-gray-100 text-gray-800 border-gray-200">Completed</Badge>
+        return <Badge className="bg-badge-bg text-badge-text border-border">Completed</Badge>
       default:
         return <Badge variant="secondary">{status}</Badge>
     }
@@ -132,7 +132,7 @@ const AdminDashboard = () => {
             <AlertTriangle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">{kpis.pendingVerifications}</div>
+            <div className="text-2xl font-bold text-amber">{kpis.pendingVerifications}</div>
             <p className="text-xs text-muted-foreground">
               Requires attention
             </p>

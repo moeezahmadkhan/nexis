@@ -43,7 +43,7 @@ type Props = {
 // Avatar colours are categorical identity, not theme semantics, so they stay
 // fixed. Each is dark enough for white text in either theme — a theme token
 // would not be, since `primary` is ink in light and cream in dark.
-const AVATAR_BG = ["bg-teal-700", "bg-violet-600", "bg-amber-600"] as const;
+const AVATAR_BG = ["bg-[#3f6b5c]", "bg-[#6d5aa8]", "bg-[#a8703f]"] as const;
 
 const OPEN_POSITION_TITLES = [
   "VP Sales",
@@ -177,7 +177,7 @@ export function FoundingTeamSidebar({
                       {displayName(m.first_name, m.last_name)}
                     </span>
                     {isEditor && (
-                      <ShieldCheck className="h-3.5 w-3.5 text-blue-400 flex-shrink-0" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-blue flex-shrink-0" />
                     )}
                   </div>
 
@@ -193,7 +193,7 @@ export function FoundingTeamSidebar({
                       className={cn(
                         "text-[10px] px-1.5 py-0 h-4",
                         isEditor
-                          ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
+                          ? "bg-blue/10 text-blue border-blue/40/30"
                           : "bg-muted/50 text-muted-foreground border-border",
                       )}
                     >

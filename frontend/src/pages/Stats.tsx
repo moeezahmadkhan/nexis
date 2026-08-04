@@ -275,7 +275,7 @@ const StatsPage = () => {
 
       {error && (
         <Card className="rounded-2xl">
-          <CardContent className="py-10 text-center text-red-600 font-medium">
+          <CardContent className="py-10 text-center text-destructive font-medium">
             {error}
           </CardContent>
         </Card>
