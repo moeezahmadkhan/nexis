@@ -205,7 +205,7 @@ export const DataroomPanel: React.FC<DataroomPanelProps> = ({
   const accessBadge = (() => {
     switch (startupAccess) {
       case "ok":
-        return <Badge className="bg-[#234F3E] text-white">Access OK</Badge>;
+        return <Badge className="bg-primary text-primary-foreground">Access OK</Badge>;
       case "no_read":
         return <Badge variant="destructive">No read access</Badge>;
       case "invalid_url":

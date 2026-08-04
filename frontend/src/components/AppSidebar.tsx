@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 import { BRAND } from "@/config/brand"
+import { ThemeToggle } from "@/components/ThemeToggle"
 import { dealService } from "@/services/dealService"
 import { getUnverifiedForFounder } from "@/services/pitchDeckService"
 import { useHasUnreadConnections } from "@/hooks/useHasUnreadConnections"
@@ -254,12 +255,12 @@ export function AppSidebar() {
     <>
       <button
         onClick={() => navigate("/")}
-        className="text-sm font-semibold tracking-[0.22em] uppercase text-foreground/80 hover:text-foreground transition-colors text-left"
+        className="brand-mark text-2xl leading-none text-foreground hover:text-accent transition-colors text-left"
         aria-label="Go to landing page"
       >
         {BRAND.name}
       </button>
-      <p className="text-[10px] text-muted-foreground leading-tight">{BRAND.sidebarSubtitle}</p>
+      <p className="label-mono text-muted-foreground leading-tight mt-1">{BRAND.sidebarSubtitle}</p>
     </>
   )}
 </div>
@@ -367,13 +368,17 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* Logout */}
+        {/* Theme + Logout */}
         <div
           className={cn(
             "mt-auto border-t border-sidebar-border",
-            isCollapsed ? "p-2 flex justify-center" : "p-6"
+            isCollapsed ? "p-2 flex flex-col items-center gap-2" : "p-6 space-y-3"
           )}
         >
+          <ThemeToggle
+            showLabel={!isCollapsed}
+            className={cn(isCollapsed ? "w-9 justify-center px-0" : "w-full justify-start")}
+          />
           <Button
             variant="ghost"
             className={cn(

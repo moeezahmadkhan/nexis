@@ -37,7 +37,7 @@ export function UserProfileSidebar({ user, deal, onClose, isTeamConnection }: Us
         <div className="flex flex-col items-center text-center">
           <Avatar className="h-20 w-20 mb-4">
             <AvatarImage src={user.avatar_url} />
-            <AvatarFallback className="text-xl bg-[#234F3E] text-white">
+            <AvatarFallback className="text-xl bg-primary text-primary-foreground">
               {user.first_name?.[0]}{user.last_name?.[0]}
             </AvatarFallback>
           </Avatar>

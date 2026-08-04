@@ -9,6 +9,7 @@ import { Loader2, ArrowLeft, Eye, EyeOff } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { authService } from "@/services/authService"
 import { BRAND } from "@/config/brand"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
 
@@ -117,9 +118,13 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl">Welcome Back</CardTitle>
+        <CardHeader className="text-center space-y-2">
+          <div className="brand-mark text-4xl leading-none text-foreground">{BRAND.name}</div>
+          <CardTitle className="text-2xl">Welcome back</CardTitle>
           <CardDescription>Sign in to your {BRAND.name} account</CardDescription>
         </CardHeader>
         <CardContent>

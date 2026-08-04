@@ -5,6 +5,7 @@ import { ArrowRight, Upload, Shield, Zap } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useAuth } from "@/contexts/AuthContext"
 import { BRAND } from "@/config/brand"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 type Persona = "founder" | "investor"
 
@@ -51,9 +52,10 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
             <div className="flex items-center">
-              <h1 className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">{BRAND.name}</h1>
+              <h1 className="brand-mark text-3xl leading-none text-foreground">{BRAND.name}</h1>
             </div>
             <div className="flex items-center space-x-4">
+              <ThemeToggle />
               {user ? (
                 <>
                   <span className="text-sm text-muted-foreground">Hi, {user.first_name}</span>

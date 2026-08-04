@@ -547,7 +547,7 @@ const Profile = () => {
           <CardHeader className="text-center">
             <div className="mx-auto mb-4">
               <div
-                className="w-28 h-28 rounded-full bg-[#234F3E] overflow-hidden flex items-center justify-center relative group cursor-pointer"
+                className="w-28 h-28 rounded-full bg-primary overflow-hidden flex items-center justify-center relative group cursor-pointer"
                 onClick={() => isEditing && fileInputRef.current?.click()}
                 title={isEditing ? "Upload avatar" : undefined}
               >

@@ -798,7 +798,7 @@ const Signup = () => {
       <nav className="border-b border-border bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
-            <Link to="/" className="text-xl font-bold tracking-[0.18em] uppercase text-[#4DB88A]">{BRAND.name}</Link>
+            <Link to="/" className="brand-mark text-3xl leading-none text-foreground hover:text-accent transition-colors">{BRAND.name}</Link>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-muted-foreground">Already have an account?</span>
               <Link to="/login">

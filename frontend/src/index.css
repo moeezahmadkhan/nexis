@@ -2,55 +2,146 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Nexis design system, matched to Pawlyse.
+
+  Ported from /home/moeez/Documents/Pawlyse/frontend/style.css, whose palette
+  is cream / ink / clay with Instrument Serif, Inter Tight and DM Mono. Those
+  values are reproduced exactly in :root below:
+
+    --cream      #f6f2e9      --ink        #1a1815      --clay      #b87149
+    --cream-dim  #ede7d8      --ink-soft   #3a3530      --clay-soft #e0b89c
+    --cream-warm #f0e9d6      --muted      #7a716a      --moss      #4a5a3a
+    --line       #dcd4c2      --line-soft  #e6dec9      --rust      #8a3a1f
+
+  Pawlyse ships light only. Nexis needs both themes, so .dark keeps the same
+  hues and inverts the value scale: ink becomes the ground, cream the text,
+  and clay lifts to stay legible on a dark field.
+
+  Every colour is an HSL triplet consumed through tailwind.config.ts as
+  hsl(var(--token)). Never hardcode a hex in a component.
 */
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --background:              213 30%  6%;
-    --foreground:                0  0% 100%;
+    color-scheme: light;
 
-    --card:                    213 20% 13%;
-    --card-foreground:           0  0% 100%;
+    --background:                  42 42% 94%;  /* cream */
+    --foreground:                  36 11%  9%;  /* ink */
 
-    --popover:                 213 20% 13%;
-    --popover-foreground:        0  0% 100%;
+    --card:                        45 55% 97%;
+    --card-foreground:             36 11%  9%;
 
-    --primary:                 157 39% 22%;  /* #234F3E — forest green fill */
-    --primary-foreground:        0  0% 100%; /* white text on dark green */
+    --popover:                     45 55% 97%;
+    --popover-foreground:          36 11%  9%;
 
-    --secondary:               213 20% 13%;
-    --secondary-foreground:    220  9% 60%;
+    /* Pawlyse buttons are ink-filled with cream text, not a colour accent. */
+    --primary:                     36 11%  9%;  /* ink */
+    --primary-foreground:          42 42% 94%;  /* cream */
 
-    --muted:                   213 21%  9%;
-    --muted-foreground:        220  9% 60%;
+    --secondary:                   43 37% 89%;  /* cream-dim */
+    --secondary-foreground:        30  9% 21%;  /* ink-soft */
 
-    --accent:                  157 39% 22%;
-    --accent-foreground:         0  0% 100%;
+    --muted:                       43 37% 89%;  /* cream-dim */
+    --muted-foreground:            26  7% 45%;  /* muted */
 
-    --border:                  213 20% 16%;  /* #1E2530 — ghost border */
-    --input:                   213 21%  9%;
-    --ring:                    154 43% 51%;  /* #4DB88A — lighter for visible focus rings */
+    --accent:                      22 44% 50%;  /* clay */
+    --accent-foreground:           42 42% 94%;
 
-    --destructive:               0 84% 60%;
-    --destructive-foreground:    0  0% 100%;
+    --border:                      42 27% 81%;  /* line */
+    --input:                       42 27% 81%;
+    --ring:                        22 44% 50%;  /* clay */
+
+    --destructive:                 15 63% 33%;  /* rust */
+    --destructive-foreground:      42 42% 94%;
+
+    --success:                     90 22% 29%;  /* moss */
+    --success-foreground:          42 42% 94%;
+    --warning:                     22 44% 50%;  /* clay */
+    --warning-foreground:          42 42% 94%;
 
     --radius: 0.5rem;
 
-    --sidebar-background:      213 30%  6%;
-    --sidebar-foreground:        0  0% 100%;
-    --sidebar-primary:         157 39% 22%;
-    --sidebar-primary-foreground: 0  0% 100%;
-    --sidebar-accent-foreground: 154 43% 51%;  /* #4DB88A — text accent */
-    --sidebar-border:          213 20% 16%;
-    --sidebar-ring:            154 43% 51%;
+    --sidebar-background:          44 46% 89%;  /* cream-warm */
+    --sidebar-foreground:          36 11%  9%;
+    --sidebar-primary:             36 11%  9%;
+    --sidebar-primary-foreground:  42 42% 94%;
+    --sidebar-accent:              25 52% 75%;  /* clay-soft */
+    --sidebar-accent-foreground:   36 11%  9%;
+    --sidebar-border:              43 37% 85%;  /* line-soft */
+    --sidebar-ring:                22 44% 50%;
 
-    --success:                 142 71% 45%;
-    --success-foreground:        0  0% 100%;
-    --warning:                  38 92% 50%;
-    --warning-foreground:        0  0% 100%;
+    /* Categorical tokens, retuned from cool defaults to the warm palette. */
+    --tag-bg:                      25 55% 90%;
+    --tag-text:                    15 63% 33%;  /* rust */
+    --badge-bg:                    43 37% 89%;
+    --badge-text:                  26  7% 45%;
+    --amber:                       22 44% 50%;  /* clay */
+    --amber-bg:                    30 60% 90%;
+    --blue:                       210 30% 40%;
+    --blue-bg:                    210 30% 90%;
+    --violet:                     280 25% 45%;
+    --violet-bg:                  280 30% 92%;
+    --accent-purple:              280 30% 48%;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --background:                  36 11%  9%;  /* ink */
+    --foreground:                  42 42% 94%;  /* cream */
+
+    --card:                        33 10% 14%;
+    --card-foreground:             42 42% 94%;
+
+    --popover:                     33 10% 15%;
+    --popover-foreground:          42 42% 94%;
+
+    /* Inverted from light: cream fill, ink text. Same high-contrast idea. */
+    --primary:                     42 42% 94%;
+    --primary-foreground:          36 11%  9%;
+
+    --secondary:                   32  9% 18%;
+    --secondary-foreground:        38 12% 72%;
+
+    --muted:                       34 10% 12%;
+    --muted-foreground:            38 12% 62%;
+
+    --accent:                      25 60% 62%;  /* clay, lifted */
+    --accent-foreground:           36 11%  9%;
+
+    --border:                      33 10% 21%;
+    --input:                       33 10% 21%;
+    --ring:                        25 60% 62%;
+
+    --destructive:                 15 70% 55%;
+    --destructive-foreground:      36 11%  9%;
+
+    --success:                     90 25% 55%;
+    --success-foreground:          36 11%  9%;
+    --warning:                     25 60% 62%;
+    --warning-foreground:          36 11%  9%;
+
+    --sidebar-background:          34 12%  7%;
+    --sidebar-foreground:          42 42% 94%;
+    --sidebar-primary:             42 42% 94%;
+    --sidebar-primary-foreground:  36 11%  9%;
+    --sidebar-accent:              22 40% 22%;
+    --sidebar-accent-foreground:   25 60% 70%;
+    --sidebar-border:              33 10% 19%;
+    --sidebar-ring:                25 60% 62%;
+
+    --tag-bg:                      22 40% 20%;
+    --tag-text:                    25 60% 70%;
+    --badge-bg:                    32  9% 18%;
+    --badge-text:                  38 12% 66%;
+    --amber:                       25 60% 62%;
+    --amber-bg:                    25 45% 16%;
+    --blue:                       210 45% 65%;
+    --blue-bg:                    210 35% 18%;
+    --violet:                     280 40% 70%;
+    --violet-bg:                  280 30% 20%;
+    --accent-purple:              280 45% 68%;
   }
 }
 
@@ -61,24 +152,72 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-family: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+    Pawlyse sets headings in Instrument Serif at regular weight, letting the
+    face carry the emphasis instead of bold sans.
+  */
+  h1, h2, h3 {
+    @apply font-display font-normal tracking-tight;
+  }
+
+  /*
+    Diligence work is column comparison: money, percentages and scores read
+    down a table. Lining tabular figures keep digits from shifting width.
+  */
+  th, td, input[type="number"] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
   .soft-card {
-    @apply rounded-2xl border bg-card/40 shadow-sm;
+    @apply rounded-xl border bg-card shadow-sm;
   }
   .soft-sticky-thead {
     /* keep under sidebar while still above rows */
-    @apply sticky top-0 z-[5] bg-muted/40 backdrop-blur supports-[backdrop-filter]:bg-muted/30;
+    @apply sticky top-0 z-[5] bg-muted/70 backdrop-blur supports-[backdrop-filter]:bg-muted/50;
   }
   .soft-input {
-    @apply bg-muted/20 border border-border rounded-xl text-foreground placeholder:text-muted-foreground
-           focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40
+    @apply bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground
+           focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring/50
            transition-colors;
   }
-}
 
+  /*
+    Pawlyse's .btn-mono: a wide-tracked uppercase micro-label in DM Mono.
+    It is the house voice for eyebrows, table headers and section labels.
+  */
+  .label-mono {
+    @apply font-mono uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+  }
+
+  /* Brand wordmark: Instrument Serif italic, as on Pawlyse. */
+  .brand-mark {
+    @apply font-display italic;
+  }
+
+  /* Figures, so standalone metrics align with the ones inside tables. */
+  .figure {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+}
