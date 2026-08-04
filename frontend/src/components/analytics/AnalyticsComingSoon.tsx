@@ -15,16 +15,16 @@ export const AnalyticsComingSoon = () => {
         <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
           Powerful Deal Analytics On Their Way
         </h1>
-        <p className="text-zinc-500 text-lg leading-relaxed">
+        <p className="text-muted-foreground text-lg leading-relaxed">
           We're building a smarter way to bring insights directly to your workspace, 
           connecting investor engagement and performance data in one unified view.
         </p>
       </div>
 
-      <Card className="p-8 max-w-lg w-full bg-zinc-50/50 border-zinc-200 shadow-sm space-y-6">
+      <Card className="p-8 max-w-lg w-full bg-muted/50 border-border shadow-sm space-y-6">
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-zinc-900">What would you like to see here?</h2>
-          <p className="text-zinc-500">
+          <h2 className="text-xl font-bold text-foreground">What would you like to see here?</h2>
+          <p className="text-muted-foreground">
             We're designing the analytics experience for {BRAND.name} and would love your feedback or ideas.
           </p>
         </div>

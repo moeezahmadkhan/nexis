@@ -163,7 +163,7 @@ const UploadPitchDeck = () => {
                       className="cursor-pointer h-12 text-base"
                     />
                     {file && (
-                      <div className="flex items-center justify-center space-x-2 text-sm text-green-600 bg-green-50 p-3 rounded-lg">
+                      <div className="flex items-center justify-center space-x-2 text-sm text-success bg-success-bg p-3 rounded-lg">
                         <CheckCircle2 className="h-5 w-5" />
                         <span className="font-medium">{file.name}</span>
                       </div>
@@ -238,10 +238,10 @@ const UploadPitchDeck = () => {
           <div className="space-y-6">
             {/* Low Confidence Fields - Always Visible */}
             {lowConfidenceFields.length > 0 && (
-              <Card className="border-amber-200 bg-amber-50/50">
+              <Card className="border-amber/40 bg-amber-bg/50">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
-                    <AlertCircle className="h-5 w-5 text-amber-500" />
+                    <AlertCircle className="h-5 w-5 text-amber" />
                     <span>Please Review These Fields</span>
                   </CardTitle>
                   <CardDescription>
@@ -254,7 +254,7 @@ const UploadPitchDeck = () => {
                       <div key={field.id} className="space-y-2">
                         <div className="flex items-center justify-between">
                           <Label htmlFor={field.id} className="font-medium">{field.label}</Label>
-                          <span className="text-xs text-amber-600 font-medium bg-amber-100 px-2 py-1 rounded">
+                          <span className="text-xs text-amber font-medium bg-amber-bg px-2 py-1 rounded">
                             {field.confidence}% confidence
                           </span>
                         </div>
@@ -262,7 +262,7 @@ const UploadPitchDeck = () => {
                           id={field.id}
                           value={field.value}
                           onChange={(e) => handleFieldChange(field.id, e.target.value)}
-                          className="border-amber-200 focus:border-amber-500 bg-white"
+                          className="border-amber/40 focus:border-warning bg-card"
                         />
                       </div>
                     ))}
@@ -273,18 +273,18 @@ const UploadPitchDeck = () => {
 
             {/* High Confidence Fields - Collapsed/Expanded */}
             {highConfidenceFields.length > 0 && (
-              <Card className="border-green-200 bg-green-50/50">
+              <Card className="border-success/40 bg-success-bg/50">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="h-5 w-5 text-green-500" />
+                      <CheckCircle2 className="h-5 w-5 text-success" />
                       <span>Verified Information</span>
                     </div>
                     <Button 
                       variant="outline" 
                       size="sm"
                       onClick={() => setShowAllFields(!showAllFields)}
-                      className="border-green-300 hover:bg-green-100"
+                      className="border-success/40 hover:bg-success-bg"
                     >
                       <Eye className="h-4 w-4 mr-2" />
                       {showAllFields ? "Hide" : "View All"}
@@ -301,7 +301,7 @@ const UploadPitchDeck = () => {
                         <div key={field.id} className="space-y-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor={field.id} className="font-medium">{field.label}</Label>
-                            <span className="text-xs text-green-600 font-medium bg-green-100 px-2 py-1 rounded">
+                            <span className="text-xs text-success font-medium bg-success-bg px-2 py-1 rounded">
                               {field.confidence}% confidence
                             </span>
                           </div>
@@ -309,7 +309,7 @@ const UploadPitchDeck = () => {
                             id={field.id}
                             value={field.value}
                             onChange={(e) => handleFieldChange(field.id, e.target.value)}
-                            className="border-green-200 focus:border-green-500 bg-white"
+                            className="border-success/40 focus:border-success bg-card"
                           />
                         </div>
                       ))}
@@ -330,31 +330,31 @@ const UploadPitchDeck = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
-                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                <CheckCircle2 className="h-5 w-5 text-success" />
                 <span>Deal Created Successfully!</span>
               </CardTitle>
-              <CardDescription className="text-lg font-medium text-green-600 mt-2">
+              <CardDescription className="text-lg font-medium text-success mt-2">
                 Your AI Deal Page is Ready!
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-                <h4 className="font-semibold text-green-800 mb-4 text-lg">What's been created:</h4>
-                <ul className="text-green-700 space-y-3">
+              <div className="bg-success-bg border border-success/40 rounded-lg p-6">
+                <h4 className="font-semibold text-success mb-4 text-lg">What's been created:</h4>
+                <ul className="text-success space-y-3">
                   <li className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-success" />
                     <span className="font-medium">Your custom deal page ready for investors</span>
                   </li>
                   <li className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-success" />
                     <span className="font-medium">Pitch deck stored in your secure dataroom</span>
                   </li>
                   <li className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-success" />
                     <span className="font-medium">AI deal scoring</span>
                   </li>
                   <li className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-success" />
                     <span className="font-medium">Deal page URL for sharing with investors</span>
                   </li>
                 </ul>

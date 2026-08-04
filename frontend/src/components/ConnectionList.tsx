@@ -68,7 +68,7 @@ export function ConnectionList({ connections, selectedId, onSelect, currentUserI
                           {partner?.first_name} {partner?.last_name}
                         </span>
                         {conn.is_team_connection && (
-                          <Badge variant="secondary" className="h-3.5 px-1 text-[8px] bg-indigo-50 text-indigo-700 border-indigo-100 flex gap-0.5 items-center font-normal uppercase tracking-wider">
+                          <Badge variant="secondary" className="h-3.5 px-1 text-[8px] bg-blue-bg text-blue border-blue/40 flex gap-0.5 items-center font-normal uppercase tracking-wider">
                             <Users className="h-2 w-2" /> Team
                           </Badge>
                         )}

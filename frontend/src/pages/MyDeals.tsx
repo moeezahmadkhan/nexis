@@ -228,7 +228,7 @@ const MyDeals = () => {
         </Card>
       ) : error ? (
         <Card className="soft-card">
-          <CardContent className="py-10 text-center text-red-600">{error}</CardContent>
+          <CardContent className="py-10 text-center text-destructive">{error}</CardContent>
         </Card>
       ) : sorted.length === 0 ? (
         <Card className="soft-card">

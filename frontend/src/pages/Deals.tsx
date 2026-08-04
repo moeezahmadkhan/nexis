@@ -68,8 +68,8 @@ const API_TO_LABEL: Record<PipelineStageApi, StageLabel> = {
 };
 
 const aiScoreClasses = (n: number) => {
-  if (n < 30) return "bg-red-950/40 text-red-400 ring-red-900";
-  if (n < 60) return "bg-amber-950/40 text-amber-400 ring-amber-900 font-bold";
+  if (n < 30) return "bg-destructive-bg/40 text-destructive ring-destructive/40";
+  if (n < 60) return "bg-amber-bg/40 text-amber ring-amber/40 font-bold";
   if (n <= 80) return "bg-badge-bg text-badge-text ring-primary";
   return "bg-primary text-primary-foreground ring-primary/80";
 };
@@ -780,10 +780,10 @@ const Deals = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Deals</CardTitle>
+            <CardTitle className="label-mono text-muted-foreground">Total Deals</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{scopedRows.length}</div>
+            <div className="figure text-3xl">{scopedRows.length}</div>
             <p className="text-xs text-muted-foreground">Current scope</p>
           </CardContent>
         </Card>
@@ -856,7 +856,7 @@ const Deals = () => {
                         : `In My Pipeline ${myCount}`
                     }
                   >
-                    <Star className="h-4 w-4 mr-1 text-amber-500" fill="currentColor" />
+                    <Star className="h-4 w-4 mr-1 text-amber" fill="currentColor" />
                     {isFounder ? "My Startup" : "In My Pipeline"}
                   </Button>
                 </div>
@@ -879,7 +879,7 @@ const Deals = () => {
       {loading ? (
         <Card><CardContent className="py-10 text-center">Loading…</CardContent></Card>
       ) : error ? (
-        <Card><CardContent className="py-10 text-center text-red-600">{error}</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-destructive">{error}</CardContent></Card>
       ) : view === "list" ? (
         <Card>
           <CardHeader>
@@ -1013,7 +1013,7 @@ const Deals = () => {
                                     variant="ghost"
                                     size="icon"
                                     className="ml-1 h-7 w-7 p-0 rounded-full border border-primary bg-primary text-primary-foreground
-                   hover:bg-white hover:text-primary transition"
+                   hover:bg-background hover:text-foreground transition"
                                     onClick={(ev) => { ev.stopPropagation(); addToMyPipeline(d); }}
                                   >
                                     <Plus className="h-4 w-4" />
@@ -1032,8 +1032,8 @@ const Deals = () => {
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="ml-1 h-7 w-7 p-0 rounded-full border bg-red-600 text-white
-                           hover:bg-white hover:text-red-700 border-red-700 disabled:opacity-60"
+                                    className="ml-1 h-7 w-7 p-0 rounded-full border bg-destructive text-white
+                           hover:bg-background hover:text-destructive border-destructive/40 disabled:opacity-60"
                                     onClick={(ev) => { ev.stopPropagation(); removeFromMyPipeline(d); }}
                                     disabled={!d.my_pipeline_id}
                                     title="Remove from My Pipeline"
@@ -1147,7 +1147,7 @@ const Deals = () => {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-between gap-2 mt-6 pt-6 border-t border-zinc-100">
+              <div className="flex items-center justify-between gap-2 mt-6 pt-6 border-t border-border">
                 <div className="text-sm text-muted-foreground">
                   Page {currentPage} of {totalPages}
                 </div>
@@ -1227,8 +1227,8 @@ const Deals = () => {
                               >
                                 <TableCell className="w-12">
                                   <div className="flex justify-center">
-                                    <div className="h-5 w-5 rounded-full bg-red-100 flex items-center justify-center">
-                                      <Minus className="h-3 w-3 text-red-600" />
+                                    <div className="h-5 w-5 rounded-full bg-destructive-bg flex items-center justify-center">
+                                      <Minus className="h-3 w-3 text-destructive" />
                                     </div>
                                   </div>
                                 </TableCell>
@@ -1325,7 +1325,7 @@ const Deals = () => {
                                       variant="ghost"
                                       size="icon"
                                       className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full border bg-primary text-primary-foreground
-                         hover:bg-white hover:text-primary border-primary/80"
+                         hover:bg-background hover:text-foreground border-primary/80"
                                       onClick={(ev) => { ev.stopPropagation(); addToMyPipeline(d); }}
                                       title="Add to My Pipeline"
                                     >
@@ -1344,8 +1344,8 @@ const Deals = () => {
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full border bg-red-600 text-white
-                         hover:bg-white hover:text-red-700 border-red-700 disabled:opacity-60"
+                                      className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full border bg-destructive text-white
+                         hover:bg-background hover:text-destructive border-destructive/40 disabled:opacity-60"
                                       onClick={(ev) => { ev.stopPropagation(); removeFromMyPipeline(d); }}
                                       disabled={!d.my_pipeline_id}
                                       title="Remove from My Pipeline"

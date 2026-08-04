@@ -430,10 +430,10 @@ export default function MetricsSection({
                             : "Actual";
                 const badgeCls =
                   label === "Current"
-                    ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
+                    ? "bg-amber-bg text-amber dark:bg-amber-bg/30 dark:text-amber"
                     : label === "Projected"
-                      ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
-                      : "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300";
+                      ? "bg-success-bg text-success dark:bg-success-bg/30 dark:text-success"
+                      : "bg-blue-bg text-blue dark:bg-blue-bg/30 dark:text-blue";
                 return (
                   <th key={`y-${i}`} className="py-2.5 px-3 font-medium min-w-[140px]">
                     <div className="inline-flex items-center justify-center gap-2">
@@ -599,10 +599,10 @@ export default function MetricsSection({
                           />
                           <span
                             className={`text-[11px] leading-none px-2 py-1 rounded-full border border-border/50 ${y === NOW_YEAR
-                              ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
+                              ? "bg-amber-bg text-amber dark:bg-amber-bg/30 dark:text-amber"
                               : draft.rows[colIdx].is_projection === true || (draft.rows[colIdx].is_projection == null && y != null && y > NOW_YEAR)
-                                ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
-                                : "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
+                                ? "bg-success-bg text-success dark:bg-success-bg/30 dark:text-success"
+                                : "bg-blue-bg text-blue dark:bg-blue-bg/30 dark:text-blue"
                               }`}
                           >
                             {y === NOW_YEAR

@@ -1742,7 +1742,7 @@ const NewDeal = () => {
             <CardDescription>Choose to upload a file or provide a URL</CardDescription>
           </CardHeader>
           {founderGuard?.blocked && (
-            <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm">
+            <div className="mb-4 rounded-md border border-amber/40 bg-amber-bg p-4 text-sm">
               <div className="font-medium mb-1">You can’t create a new deal right now</div>
               <div className="text-muted-foreground">
                 {/*
@@ -1777,17 +1777,17 @@ const NewDeal = () => {
               <Label className="text-base font-medium">Upload File</Label>
               <div
                 className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${dragActive ? "border-primary bg-primary/5"
-                  : uploadedFile ? "border-green-300 bg-green-50 dark:border-green-500/40 dark:bg-green-500/10"
-                    : fileError ? "border-red-300 bg-red-50 dark:border-red-500/40 dark:bg-red-500/10"
+                  : uploadedFile ? "border-success/40 bg-success-bg dark:border-success/40/40 dark:bg-success/10"
+                    : fileError ? "border-destructive/40 bg-destructive-bg dark:border-destructive/40/40 dark:bg-destructive/10"
                       : "border-border hover:border-primary/50"
                   }`}
                 onDragEnter={handleDrag} onDragLeave={handleDrag} onDragOver={handleDrag} onDrop={handleDrop}
               >
                 {uploadedFile ? (
                   <div className="space-y-2">
-                    <FileText className="mx-auto h-12 w-12 text-green-600 dark:text-green-400" />
-                    <p className="text-sm font-medium text-green-700 dark:text-green-300">{uploadedFile.name}</p>
-                    <p className="text-xs text-green-600 dark:text-green-400">{(uploadedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <FileText className="mx-auto h-12 w-12 text-success dark:text-success" />
+                    <p className="text-sm font-medium text-success dark:text-success">{uploadedFile.name}</p>
+                    <p className="text-xs text-success dark:text-success">{(uploadedFile.size / 1024 / 1024).toFixed(2)} MB</p>
                     <Button
                       variant="outline"
                       size="sm"
@@ -1807,7 +1807,7 @@ const NewDeal = () => {
                   </div>
                 )}
               </div>
-              {fileError && <div className="flex items-center text-sm text-red-600 dark:text-red-400"><AlertTriangle className="mr-2 h-4 w-4" />{fileError}</div>}
+              {fileError && <div className="flex items-center text-sm text-destructive dark:text-destructive"><AlertTriangle className="mr-2 h-4 w-4" />{fileError}</div>}
             </div>
 
             <div className="relative">
@@ -1832,7 +1832,7 @@ const NewDeal = () => {
                     disabled={inputsDisabled}
 
 
-                    className={urlError ? "border-red-300" : ""}
+                    className={urlError ? "border-destructive/40" : ""}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         e.preventDefault();
@@ -1841,7 +1841,7 @@ const NewDeal = () => {
                     }}
                   />
                   {urlError && (
-                    <p className="text-sm text-red-600 mt-1 flex items-center">
+                    <p className="text-sm text-destructive mt-1 flex items-center">
                       <AlertTriangle className="mr-1 h-4 w-4" />{urlError}
                     </p>
                   )}
@@ -1959,7 +1959,7 @@ const NewDeal = () => {
                     <div className="text-sm text-muted-foreground">Loading sectors…</div>
                   )}
                   {sectorsError && (
-                    <div className="text-sm text-red-600 flex items-center">
+                    <div className="text-sm text-destructive flex items-center">
                       <AlertTriangle className="h-4 w-4 mr-1" /> {sectorsError}
                     </div>
                   )}
@@ -2275,8 +2275,8 @@ const NewDeal = () => {
         <Card>
           <CardContent className="p-8">
             <div className="text-center space-y-6">
-              <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="mx-auto w-16 h-16 bg-success-bg rounded-full flex items-center justify-center">
+                <CheckCircle className="h-8 w-8 text-success" />
               </div>
 
               <div>

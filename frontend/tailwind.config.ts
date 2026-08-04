@@ -72,6 +72,8 @@ export default {
         "badge-bg": token("badge-bg"),
         "badge-text": token("badge-text"),
         amber: token("amber"),
+        "success-bg": token("success-bg"),
+        "destructive-bg": token("destructive-bg"),
         "amber-bg": token("amber-bg"),
         blue: token("blue"),
         "blue-bg": token("blue-bg"),

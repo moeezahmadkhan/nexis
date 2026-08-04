@@ -127,7 +127,7 @@ export function AnalyticsDashboard({ dealId }: { dealId?: string }) {
                       Ask founder to accept via email
                     </Button>
                   ) : (
-                    <div className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 p-4 rounded-xl text-sm font-medium flex items-center gap-3 border border-green-100 dark:border-green-800">
+                    <div className="bg-success-bg dark:bg-success-bg/20 text-success dark:text-success p-4 rounded-xl text-sm font-medium flex items-center gap-3 border border-success/40 dark:border-success/40">
                       <CheckCircle2 className="h-5 w-5 shrink-0" />
                       <span>Access request sent successfully! You'll be notified once approved.</span>
                     </div>
@@ -155,38 +155,38 @@ export function AnalyticsDashboard({ dealId }: { dealId?: string }) {
   const { snapshot, funnel, trends, investorSignals, dataroomStatus, insights } = dashboard;
 
   const dealStatusConfig = {
-    live: { label: 'Live', color: 'bg-green-500', icon: CheckCircle2 },
-    under_review: { label: 'Under Review', color: 'bg-yellow-500', icon: AlertCircle },
-    needs_action: { label: 'Needs Action', color: 'bg-red-500', icon: XCircle },
+    live: { label: 'Live', color: 'bg-success', icon: CheckCircle2 },
+    under_review: { label: 'Under Review', color: 'bg-amber', icon: AlertCircle },
+    needs_action: { label: 'Needs Action', color: 'bg-destructive', icon: XCircle },
   };
 
   const statusInfo = dealStatusConfig[snapshot.dealStatus];
 
   const getReadinessColor = (level: string) => {
     switch (level) {
-      case 'excellent': return 'text-green-600';
-      case 'good': return 'text-blue-600';
-      case 'basic': return 'text-amber-600';
-      case 'not_ready': return 'text-red-600';
-      default: return 'text-gray-600';
+      case 'excellent': return 'text-success';
+      case 'good': return 'text-blue';
+      case 'basic': return 'text-amber';
+      case 'not_ready': return 'text-destructive';
+      default: return 'text-muted-foreground';
     }
   };
 
   const getInsightIcon = (type: string) => {
     switch (type) {
-      case 'critical': return <XCircle className="h-5 w-5 text-red-500" />;
-      case 'warning': return <AlertCircle className="h-5 w-5 text-amber-500" />;
-      case 'success': return <CheckCircle2 className="h-5 w-5 text-green-500" />;
-      default: return <AlertCircle className="h-5 w-5 text-blue-500" />;
+      case 'critical': return <XCircle className="h-5 w-5 text-destructive" />;
+      case 'warning': return <AlertCircle className="h-5 w-5 text-amber" />;
+      case 'success': return <CheckCircle2 className="h-5 w-5 text-success" />;
+      default: return <AlertCircle className="h-5 w-5 text-blue" />;
     }
   };
 
   const getInsightBg = (type: string) => {
     switch (type) {
-      case 'critical': return 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-800';
-      case 'warning': return 'bg-amber-50 dark:bg-amber-950 border-amber-200 dark:border-amber-800';
-      case 'success': return 'bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800';
-      default: return 'bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800';
+      case 'critical': return 'bg-destructive-bg dark:bg-destructive-bg border-destructive/40 dark:border-destructive/40';
+      case 'warning': return 'bg-amber-bg dark:bg-amber-bg border-amber/40 dark:border-amber/40';
+      case 'success': return 'bg-success-bg dark:bg-success-bg border-success/40 dark:border-success/40';
+      default: return 'bg-blue-bg dark:bg-blue-bg border-blue/40 dark:border-blue/40';
     }
   };
 
@@ -380,8 +380,8 @@ export function AnalyticsDashboard({ dealId }: { dealId?: string }) {
                 </div>
 
                 {funnel.viewed > 10 && funnel.saved < 3 && (
-                  <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
-                    <p className="text-sm text-amber-900 dark:text-amber-100">
+                  <div className="bg-amber-bg dark:bg-amber-bg border border-amber/40 dark:border-amber/40 rounded-lg p-4">
+                    <p className="text-sm text-amber dark:text-amber">
                       <strong>Insight:</strong> High views but low interest. Consider updating your deck's first few slides.
                     </p>
                   </div>
@@ -477,15 +477,15 @@ export function AnalyticsDashboard({ dealId }: { dealId?: string }) {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-sm">Pitch Deck</span>
-              {dataroomStatus.pitchDeckUploaded ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <XCircle className="h-4 w-4 text-red-500" />}
+              {dataroomStatus.pitchDeckUploaded ? <CheckCircle2 className="h-4 w-4 text-success" /> : <XCircle className="h-4 w-4 text-destructive" />}
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm">Data Room</span>
-              {dataroomStatus.dataroomExists ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <XCircle className="h-4 w-4 text-red-500" />}
+              {dataroomStatus.dataroomExists ? <CheckCircle2 className="h-4 w-4 text-success" /> : <XCircle className="h-4 w-4 text-destructive" />}
             </div>
             <div className="flex items-center justify-between opacity-50">
               <span className="text-sm">Financial Model (SOON)</span>
-              <AlertCircle className="h-4 w-4 text-amber-500" />
+              <AlertCircle className="h-4 w-4 text-amber" />
             </div>
           </CardContent>
         </Card>

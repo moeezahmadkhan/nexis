@@ -231,7 +231,7 @@ const Dashboard = () => {
       {loading ? (
         <Card><CardContent className="py-10 text-center">Loading…</CardContent></Card>
       ) : error ? (
-        <Card><CardContent className="py-10 text-center text-red-600">{error}</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-destructive">{error}</CardContent></Card>
       ) : filtered.length === 0 ? (
         <Card className="text-center py-12">
           <CardContent>

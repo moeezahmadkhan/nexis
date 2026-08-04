@@ -53,9 +53,11 @@
     --ring:                        22 44% 50%;  /* clay */
 
     --destructive:                 15 63% 33%;  /* rust */
+    --destructive-bg:              15 55% 92%;
     --destructive-foreground:      42 42% 94%;
 
     --success:                     90 22% 29%;  /* moss */
+    --success-bg:                 100 30% 90%;
     --success-foreground:          42 42% 94%;
     --warning:                     22 44% 50%;  /* clay */
     --warning-foreground:          42 42% 94%;
@@ -115,9 +117,11 @@
     --ring:                        25 60% 62%;
 
     --destructive:                 15 70% 55%;
+    --destructive-bg:             15 45% 18%;
     --destructive-foreground:      36 11%  9%;
 
     --success:                     90 25% 55%;
+    --success-bg:                  95 25% 16%;
     --success-foreground:          36 11%  9%;
     --warning:                     25 60% 62%;
     --warning-foreground:          36 11%  9%;

@@ -36,9 +36,11 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      // Instrument Serif at regular weight — the face carries the emphasis,
-      // so no bold sans. Matches Pawlyse's heading treatment.
-      "font-display text-2xl font-normal leading-tight tracking-tight",
+      // Instrument Serif comes from the h1/h2/h3 rule in index.css, which
+      // lives in the base layer. Applying `font-display` here instead would
+      // put it in the utilities layer, where it outranks component classes
+      // like .label-mono and could not be overridden by callers.
+      "text-2xl font-normal leading-tight tracking-tight",
       className
     )}
     {...props}

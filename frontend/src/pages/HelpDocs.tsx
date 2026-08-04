@@ -116,30 +116,30 @@ const HelpDocs = () => {
   const getTypeIcon = (type: string) => {
     switch (type) {
       case "video":
-        return <Video className="h-4 w-4 text-blue-600" />
+        return <Video className="h-4 w-4 text-blue" />
       case "article":
-        return <FileText className="h-4 w-4 text-green-600" />
+        return <FileText className="h-4 w-4 text-success" />
       default:
-        return <BookOpen className="h-4 w-4 text-gray-600" />
+        return <BookOpen className="h-4 w-4 text-muted-foreground" />
     }
   }
 
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "Getting Started":
-        return "bg-blue-100 text-blue-800 border-blue-200"
+        return "bg-blue-bg text-blue border-blue/40"
       case "Deals":
-        return "bg-green-100 text-green-800 border-green-200"
+        return "bg-success-bg text-success border-success/40"
       case "Features":
-        return "bg-purple-100 text-purple-800 border-purple-200"
+        return "bg-violet-bg text-violet border-violet/40"
       case "Account":
-        return "bg-orange-100 text-orange-800 border-orange-200"
+        return "bg-amber-bg text-amber border-amber/40"
       case "Integrations":
-        return "bg-cyan-100 text-cyan-800 border-cyan-200"
+        return "bg-blue-bg text-blue border-blue/40"
       case "Admin":
-        return "bg-red-100 text-red-800 border-red-200"
+        return "bg-destructive-bg text-destructive border-destructive/40"
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200"
+        return "bg-badge-bg text-badge-text border-border"
     }
   }
 
@@ -166,40 +166,40 @@ const HelpDocs = () => {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-blue-200 bg-blue-50 hover:bg-blue-100 transition-colors cursor-pointer">
+        <Card className="border-blue/40 bg-blue-bg hover:bg-blue-bg transition-colors cursor-pointer">
           <CardContent className="p-6 text-center">
-            <MessageCircle className="mx-auto h-12 w-12 text-blue-600 mb-4" />
-            <h3 className="font-semibold text-blue-900 mb-2">Live Chat</h3>
-            <p className="text-sm text-blue-700">
+            <MessageCircle className="mx-auto h-12 w-12 text-blue mb-4" />
+            <h3 className="font-semibold text-blue mb-2">Live Chat</h3>
+            <p className="text-sm text-blue">
               Get instant help from our support team
             </p>
-            <Button variant="outline" className="mt-4 border-blue-300 text-blue-700 hover:bg-blue-200">
+            <Button variant="outline" className="mt-4 border-blue/40 text-blue hover:bg-blue-bg">
               Start Chat
             </Button>
           </CardContent>
         </Card>
 
-        <Card className="border-green-200 bg-green-50 hover:bg-green-100 transition-colors cursor-pointer">
+        <Card className="border-success/40 bg-success-bg hover:bg-success-bg transition-colors cursor-pointer">
           <CardContent className="p-6 text-center">
-            <Mail className="mx-auto h-12 w-12 text-green-600 mb-4" />
-            <h3 className="font-semibold text-green-900 mb-2">Email Support</h3>
-            <p className="text-sm text-green-700">
+            <Mail className="mx-auto h-12 w-12 text-success mb-4" />
+            <h3 className="font-semibold text-success mb-2">Email Support</h3>
+            <p className="text-sm text-success">
               Send us a detailed message about your issue
             </p>
-            <Button variant="outline" className="mt-4 border-green-300 text-green-700 hover:bg-green-200">
+            <Button variant="outline" className="mt-4 border-success/40 text-success hover:bg-success-bg">
               Send Email
             </Button>
           </CardContent>
         </Card>
 
-        <Card className="border-purple-200 bg-purple-50 hover:bg-purple-100 transition-colors cursor-pointer">
+        <Card className="border-violet/40 bg-violet-bg hover:bg-violet-bg transition-colors cursor-pointer">
           <CardContent className="p-6 text-center">
-            <Phone className="mx-auto h-12 w-12 text-purple-600 mb-4" />
-            <h3 className="font-semibold text-purple-900 mb-2">Phone Support</h3>
-            <p className="text-sm text-purple-700">
+            <Phone className="mx-auto h-12 w-12 text-violet mb-4" />
+            <h3 className="font-semibold text-violet mb-2">Phone Support</h3>
+            <p className="text-sm text-violet">
               Speak directly with our support team
             </p>
-            <Button variant="outline" className="mt-4 border-purple-300 text-purple-700 hover:bg-purple-200">
+            <Button variant="outline" className="mt-4 border-violet/40 text-violet hover:bg-violet-bg">
               Call Now
             </Button>
           </CardContent>
@@ -371,8 +371,8 @@ const HelpDocs = () => {
               </div>
               <Separator />
               <div className="flex items-center space-x-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span className="text-green-600">Currently Online</span>
+                <CheckCircle className="h-4 w-4 text-success" />
+                <span className="text-success">Currently Online</span>
               </div>
             </div>
           </CardContent>

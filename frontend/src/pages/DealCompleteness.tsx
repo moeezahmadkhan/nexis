@@ -105,7 +105,7 @@ export const DealCompleteness: React.FC<DealCompletenessProps> = ({ deal, onBack
       {
         id: "traction",
         title: "Traction",
-        icon: <TrendingUp className="h-5 w-5 text-rose-500" />,
+        icon: <TrendingUp className="h-5 w-5 text-destructive" />,
         fields: [
           {
             label: "ARR",
@@ -148,7 +148,7 @@ export const DealCompleteness: React.FC<DealCompletenessProps> = ({ deal, onBack
       {
         id: "terms",
         title: "Terms",
-        icon: <div className="h-5 w-5 text-amber-500 text-lg">💰</div>,
+        icon: <div className="h-5 w-5 text-amber text-lg">💰</div>,
         fields: [
           { 
             label: "Fundraising Amount", 
@@ -292,7 +292,7 @@ export const DealCompleteness: React.FC<DealCompletenessProps> = ({ deal, onBack
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-rose-500" />
+                  <TrendingUp className="h-5 w-5 text-destructive" />
                   <h3 className="text-xl font-bold text-foreground">Traction</h3>
                   <Badge variant="secondary" className="bg-badge-bg text-badge-text border border-badge-text/25">
                     +{formatPoints(sectionPotential)} pts potential
@@ -334,7 +334,7 @@ export const DealCompleteness: React.FC<DealCompletenessProps> = ({ deal, onBack
             <div className="space-y-4">
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                   <div className="h-5 w-5 text-amber-500 text-lg">💰</div>
+                   <div className="h-5 w-5 text-amber text-lg">💰</div>
                   <h3 className="text-xl font-bold text-foreground">Terms</h3>
                   <Badge variant="secondary" className="bg-badge-bg text-badge-text border border-badge-text/25">
                     +{formatPoints(sectionPotential)} pts potential

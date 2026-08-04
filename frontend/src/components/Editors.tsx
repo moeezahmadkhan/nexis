@@ -368,10 +368,10 @@ export const getStatus = (f: Field): Status => {
 };
 
 export const statusBox = (s: Status) =>
-    s === "blue" ? "border-blue-500/50 bg-blue-500/[.07]"
-        : s === "green" ? "border-green-500/50 bg-green-500/[.07]"
-            : s === "yellow" ? "border-yellow-500/50 bg-yellow-500/[.07]"
-                : "border-red-500/50 bg-red-500/[.07]";
+    s === "blue" ? "border-blue/40/50 bg-blue/[.07]"
+        : s === "green" ? "border-success/40/50 bg-success/[.07]"
+            : s === "yellow" ? "border-amber/40/50 bg-amber/[.07]"
+                : "border-destructive/40/50 bg-destructive/[.07]";
 
 export const statusHint = (s: Status, f: Field) =>
     s === "red"
@@ -383,10 +383,10 @@ export const statusHint = (s: Status, f: Field) =>
                 : "";
 
 export const statusHintClass = (s: Status) =>
-    s === "blue"   ? "text-blue-400/85"
-    : s === "green"  ? "text-green-400/85"
-    : s === "yellow" ? "text-yellow-400/85"
-    :                  "text-red-400/85";
+    s === "blue"   ? "text-blue/85"
+    : s === "green"  ? "text-success/85"
+    : s === "yellow" ? "text-amber/85"
+    :                  "text-destructive/85";
 
 export const deepClone = <T,>(o: T): T =>
     typeof structuredClone === "function" ? structuredClone(o) : JSON.parse(JSON.stringify(o));
@@ -413,7 +413,7 @@ export function TextField({
     return (
         <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
             <Label className="text-sm font-medium">
-                {label}{required && <span className="text-red-600 ml-0.5">*</span>}
+                {label}{required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
             <Input
                 placeholder={placeholder}
@@ -449,7 +449,7 @@ export function TextareaField({
         <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
             <Label className="text-sm font-medium">
                 {label}
-                {required && <span className="text-red-600 ml-0.5">*</span>}
+                {required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
             <Textarea
                 value={String(field.value ?? "")}
@@ -488,7 +488,7 @@ export function NumberField({ label, field, onChange, onBlur, min, max, step, re
     return (
         <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
             <Label className="text-sm font-medium">
-                {label}{required && <span className="text-red-600 ml-0.5">*</span>}
+                {label}{required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
             <Input
                 type="number"
@@ -529,7 +529,7 @@ export function SelectField({
     return (
         <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
             <Label className="text-sm font-medium">
-                {label}{required && <span className="text-red-600 ml-0.5">*</span>}
+                {label}{required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
             <select
                 className="w-full border rounded-md h-9 px-2 text-sm bg-background"
@@ -556,7 +556,7 @@ export function BooleanField({
     return (
         <div className={`space-y-2 p-3 border rounded-lg ${statusBox(s)}`}>
             <Label className="text-sm font-medium">
-                {label}{required && <span className="text-red-600 ml-0.5">*</span>}
+                {label}{required && <span className="text-destructive ml-0.5">*</span>}
             </Label>
             <select
                 className="w-full border rounded-md h-9 px-2 text-sm bg-background"
@@ -815,7 +815,7 @@ export function TeamEditor({
                             variant="ghost"
                             size="sm"
                             onClick={() => removeMember(idx)}
-                            className="text-red-600 hover:text-red-700"
+                            className="text-destructive hover:text-destructive"
                         >
                             <Trash2 className="h-4 w-4 mr-1" /> Remove
                         </Button>
@@ -865,7 +865,7 @@ export function TeamEditor({
                             />
                             <HelperLine>
                                 {String(m.email.value || "") !== "" && !isEmail(String(m.email.value)) ? (
-                                    <span className="text-red-600">Please enter a valid email address.</span>
+                                    <span className="text-destructive">Please enter a valid email address.</span>
                                 ) : null}
                             </HelperLine>
                         </div>
@@ -1312,7 +1312,7 @@ export function FundingHistoryEditor({
                                     type="button"
                                     variant="ghost"
                                     size="sm"
-                                    className="text-red-600 hover:text-red-700"
+                                    className="text-destructive hover:text-destructive"
                                     onClick={() => removeRound(rk)}
                                 >
                                     <Trash2 className="h-4 w-4 mr-1" /> Remove round
@@ -1734,8 +1734,8 @@ export function MetricsTableEditor({
     <span
       className={`text-[11px] leading-none px-2 py-1 rounded-full border border-border/50 ${
         tone === "blue"
-          ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-          : "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+          ? "bg-blue-bg text-blue dark:bg-blue-bg/30 dark:text-blue"
+          : "bg-success-bg text-success dark:bg-success-bg/30 dark:text-success"
       }`}
     >
       {label}
@@ -1835,7 +1835,7 @@ export function MetricsTableEditor({
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="text-red-600 hover:text-red-700"
+                          className="text-destructive hover:text-destructive"
                           aria-label={`Remove column ${colIdx + 1}`}
                           onClick={() => removeColumn(colIdx)}
                         >

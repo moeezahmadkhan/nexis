@@ -597,7 +597,7 @@ export default function DealHeaderSection(props: Props) {
                 {tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-300/40 dark:border-blue-400/20 px-2.5 py-0.5 text-xs font-medium"
+                    className="rounded-md bg-blue-bg text-blue dark:bg-blue-bg/30 dark:text-blue border border-blue/40/40 dark:border-blue/40/20 px-2.5 py-0.5 text-xs font-medium"
                   >
                     {t}
                   </span>

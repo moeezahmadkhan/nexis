@@ -39,7 +39,7 @@ const formatWhen = (iso?: string) => {
 const statusBadge = (s: SectorSuggestionStatusFE) => {
   const v = s.toLowerCase();
   if (v === "approved") return <Badge className="bg-badge-bg text-badge-text border border-badge-text/20">approved</Badge>;
-  if (v === "rejected") return <Badge className="bg-red-600/10 text-red-800 border-red-600/20">rejected</Badge>;
+  if (v === "rejected") return <Badge className="bg-destructive/10 text-destructive border-destructive/40/20">rejected</Badge>;
   return <Badge variant="secondary">pending</Badge>;
 };
 
@@ -182,7 +182,7 @@ const AdminSectorSuggestions = () => {
     return (
       <div className="p-6">
         <div className="flex items-center gap-2 mb-4">
-          <ShieldAlert className="h-5 w-5 text-amber-600" />
+          <ShieldAlert className="h-5 w-5 text-amber" />
           <h1 className="text-2xl font-bold">Admins Only</h1>
         </div>
         <Card>
@@ -246,7 +246,7 @@ const AdminSectorSuggestions = () => {
           {loading ? (
             <div className="py-10 text-center">Loading…</div>
           ) : error ? (
-            <div className="py-10 text-center text-red-600">{error}</div>
+            <div className="py-10 text-center text-destructive">{error}</div>
           ) : filteredRows.length === 0 ? (
             <div className="py-10 text-center text-muted-foreground">No suggestions</div>
           ) : (

@@ -395,12 +395,12 @@ export const DataroomPanel: React.FC<DataroomPanelProps> = ({
                     We’ll pull updates from this folder automatically.
                   </div>
                   {startupAccess === "no_read" && (
-                    <div className="text-xs text-amber-600 mt-1">
+                    <div className="text-xs text-amber mt-1">
                       We can’t read this folder. Please update its sharing to allow read access.
                     </div>
                   )}
                   {startupAccess === "invalid_url" && (
-                    <div className="text-xs text-red-600 mt-1">This doesn’t look like a valid folder URL.</div>
+                    <div className="text-xs text-destructive mt-1">This doesn’t look like a valid folder URL.</div>
                   )}
                 </div>
                 <div className="flex gap-2 shrink-0">
