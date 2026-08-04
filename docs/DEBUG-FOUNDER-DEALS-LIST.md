@@ -24,7 +24,7 @@ Run these on the VM to see how the user is linked to deals (replace the email wi
 # Replace with your user email
 EMAIL="bscs21040@itu.edu.pk"
 
-docker compose exec db psql -U dealx_user -d dealx_db -c "
+docker compose exec db psql -U nexis_user -d nexis_db_dev -c "
 -- User id for this email
 SELECT id, email, first_name, last_name FROM users WHERE LOWER(email) = LOWER('$EMAIL');
 

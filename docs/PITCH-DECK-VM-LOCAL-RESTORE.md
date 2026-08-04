@@ -36,7 +36,7 @@ sudo bash scripts/run-rewrite-pitch-deck-urls.sh
 Or run the SQL directly:
 
 ```bash
-sudo docker compose exec -T db psql -U dealx_user -d dealx_db -f - < scripts/rewrite-pitch-deck-file-urls-to-local.sql
+sudo docker compose exec -T db psql -U nexis_user -d nexis_db_dev -f - < scripts/rewrite-pitch-deck-file-urls-to-local.sql
 ```
 
 Or run the SQL manually (replace `silmaril.cc` if your host is different):

@@ -27,10 +27,10 @@ JWT_SECRET=${JWT_SECRET:?export JWT_SECRET}
 GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:?export GOOGLE_CLIENT_SECRET}
 GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:?export GOOGLE_CLIENT_ID}
 
-DEALX_SHARED_DRIVE_ID=${DEALX_SHARED_DRIVE_ID:?export DEALX_SHARED_DRIVE_ID}
-DEALX_DROOMS_ROOT_FOLDER_ID=${DEALX_DROOMS_ROOT_FOLDER_ID:?export DEALX_DROOMS_ROOT_FOLDER_ID}
-DEALX_BACKUP_SHARED_DRIVE_ID=${DEALX_BACKUP_SHARED_DRIVE_ID:?export DEALX_BACKUP_SHARED_DRIVE_ID}
-DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID=${DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID:?export DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID}
+NEXIS_SHARED_DRIVE_ID=${NEXIS_SHARED_DRIVE_ID:?export NEXIS_SHARED_DRIVE_ID}
+NEXIS_DROOMS_ROOT_FOLDER_ID=${NEXIS_DROOMS_ROOT_FOLDER_ID:?export NEXIS_DROOMS_ROOT_FOLDER_ID}
+NEXIS_BACKUP_SHARED_DRIVE_ID=${NEXIS_BACKUP_SHARED_DRIVE_ID:?export NEXIS_BACKUP_SHARED_DRIVE_ID}
+NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID=${NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID:?export NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID}
 
 PROD_MAIN_GOOGLE_SHEET_ID=${PROD_MAIN_GOOGLE_SHEET_ID:?export PROD_MAIN_GOOGLE_SHEET_ID}
 PROD_BACKUP_GOOGLE_SHEET_ID=${PROD_BACKUP_GOOGLE_SHEET_ID:?export PROD_BACKUP_GOOGLE_SHEET_ID}
@@ -110,10 +110,10 @@ declare -A SECRET_MAP=(
   [google-client-id]="$GOOGLE_CLIENT_ID"
   [google-client-secret]="$GOOGLE_CLIENT_SECRET"
 
-  [dealx-shared-drive-id]="$DEALX_SHARED_DRIVE_ID"
-  [dealx-drooms-root-folder-id]="$DEALX_DROOMS_ROOT_FOLDER_ID"
-  [dealx-backup-shared-drive-id]="$DEALX_BACKUP_SHARED_DRIVE_ID"
-  [dealx-backup-drooms-root-folder-id]="$DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID"
+  [nexis-shared-drive-id]="$NEXIS_SHARED_DRIVE_ID"
+  [nexis-drooms-root-folder-id]="$NEXIS_DROOMS_ROOT_FOLDER_ID"
+  [nexis-backup-shared-drive-id]="$NEXIS_BACKUP_SHARED_DRIVE_ID"
+  [nexis-backup-drooms-root-folder-id]="$NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID"
   [prod-main-google-sheet-id]="$PROD_MAIN_GOOGLE_SHEET_ID"
   [prod-backup-google-sheet-id]="$PROD_BACKUP_GOOGLE_SHEET_ID"
   
@@ -326,10 +326,10 @@ OPENAI_API_KEY=openai-api-key:latest,\
 JWT_SECRET=jwt-secret:latest,\
 GOOGLE_CLIENT_ID=google-client-id:latest,\
 GOOGLE_CLIENT_SECRET=google-client-secret:latest,\
-DEALX_SHARED_DRIVE_ID=dealx-shared-drive-id:latest,\
-DEALX_DROOMS_ROOT_FOLDER_ID=dealx-drooms-root-folder-id:latest,\
-DEALX_BACKUP_SHARED_DRIVE_ID=dealx-backup-shared-drive-id:latest,\
-DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID=dealx-backup-drooms-root-folder-id:latest,\
+NEXIS_SHARED_DRIVE_ID=nexis-shared-drive-id:latest,\
+NEXIS_DROOMS_ROOT_FOLDER_ID=nexis-drooms-root-folder-id:latest,\
+NEXIS_BACKUP_SHARED_DRIVE_ID=nexis-backup-shared-drive-id:latest,\
+NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID=nexis-backup-drooms-root-folder-id:latest,\
 PROD_MAIN_GOOGLE_SHEET_ID=prod-main-google-sheet-id:latest,\
 PROD_BACKUP_GOOGLE_SHEET_ID=prod-backup-google-sheet-id:latest,\
 

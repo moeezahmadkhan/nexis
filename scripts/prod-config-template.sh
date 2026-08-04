@@ -13,7 +13,7 @@ export FRONTEND_DOMAIN="https://silmaril.cc"
 
 # --- Database ---
 export SQL_INSTANCE="silmaril-db"
-export DB_NAME="dealx_prod"
+export DB_NAME="nexis_db_prod"
 export DB_USER="silmaril_user"
 export DB_PASSWORD="REPLACE_WITH_REAL_PASSWORD"
 
@@ -24,10 +24,10 @@ export GOOGLE_CLIENT_ID="711505121487-2jm24dfttpvqdfett9ub70bggg6g6l1o.apps.goog
 export GOOGLE_CLIENT_SECRET="..."
 
 # --- Drive / Sheets IDs (REPLACE THESE) ---
-export DEALX_SHARED_DRIVE_ID="..."
-export DEALX_DROOMS_ROOT_FOLDER_ID="..."
-export DEALX_BACKUP_SHARED_DRIVE_ID="..."
-export DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID="..."
+export NEXIS_SHARED_DRIVE_ID="..."
+export NEXIS_DROOMS_ROOT_FOLDER_ID="..."
+export NEXIS_BACKUP_SHARED_DRIVE_ID="..."
+export NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID="..."
 
 export PROD_MAIN_GOOGLE_SHEET_ID="..."
 export PROD_BACKUP_GOOGLE_SHEET_ID="..."

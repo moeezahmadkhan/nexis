@@ -86,12 +86,12 @@ export class DealRoomService {
   private auth: InstanceType<typeof google.auth.GoogleAuth>;
 
   // Primary (existing) Shared Drive + root
-  private readonly driveId = process.env.DEALX_SHARED_DRIVE_ID!;
-  private readonly rootFolderId = process.env.DEALX_DROOMS_ROOT_FOLDER_ID!;
+  private readonly driveId = process.env.NEXIS_SHARED_DRIVE_ID!;
+  private readonly rootFolderId = process.env.NEXIS_DROOMS_ROOT_FOLDER_ID!;
 
   // Optional backup Shared Drive + root (mirror target)
-  private readonly backupDriveId = process.env.DEALX_BACKUP_SHARED_DRIVE_ID || '';
-  private readonly backupRootFolderId = process.env.DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID || '';
+  private readonly backupDriveId = process.env.NEXIS_BACKUP_SHARED_DRIVE_ID || '';
+  private readonly backupRootFolderId = process.env.NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID || '';
 
 
   constructor() {
@@ -112,7 +112,7 @@ export class DealRoomService {
     });
 
     if (!this.driveId || !this.rootFolderId) {
-      throw new Error('Drive IDs not configured (DEALX_SHARED_DRIVE_ID / DEALX_DROOMS_ROOT_FOLDER_ID)');
+      throw new Error('Drive IDs not configured (NEXIS_SHARED_DRIVE_ID / NEXIS_DROOMS_ROOT_FOLDER_ID)');
     }
   }
 

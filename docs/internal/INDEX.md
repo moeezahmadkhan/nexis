@@ -128,7 +128,7 @@ http://localhost:8080
 ## 📂 Project Structure
 
 ```
-dealx-ai/
+nexis-ai/
 ├── 📖 Documentation (Read these first!)
 │   ├── INDEX.md                    ← You are here
 │   ├── QUICK_REFERENCE.md          ← Fastest way to start

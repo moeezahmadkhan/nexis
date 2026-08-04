@@ -20,7 +20,7 @@ This section summarizes what the existing `scripts/setup-and-deploy.sh` script d
 - **Secrets (Secret Manager)**
   - Takes environment variables such as:
     - `OPENAI_API_KEY`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
-    - `DEALX_SHARED_DRIVE_ID`, `DEALX_DROOMS_ROOT_FOLDER_ID`, `DEALX_BACKUP_SHARED_DRIVE_ID`, `DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID`
+    - `NEXIS_SHARED_DRIVE_ID`, `NEXIS_DROOMS_ROOT_FOLDER_ID`, `NEXIS_BACKUP_SHARED_DRIVE_ID`, `NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID`
     - `PROD_MAIN_GOOGLE_SHEET_ID`, `PROD_BACKUP_GOOGLE_SHEET_ID`
     - `CRON_SHARED_KEY`, `ADMIN_BOOTSTRAP_SECRET`, `ML_CALLBACK_SECRET`
     - `GOOGLE_SA_CLIENT_EMAIL`
@@ -147,7 +147,7 @@ Typical Docker Compose services:
 - `db` (optional if using Cloud SQL instead of local Postgres)
   - Image: `postgres:14`.
   - Env/volume: `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`; data volume.
-  - The backend connects via `DATABASE_URL=postgresql://dealx_user:PASSWORD@db:5432/dealx_prod`.
+  - The backend connects via `DATABASE_URL=postgresql://nexis_user:PASSWORD@db:5432/nexis_db_prod`.
 
 - `mlend`
   - Image: built from [mlend/Dockerfile](../mlend/Dockerfile) or pulled from Artifact Registry.
@@ -167,7 +167,7 @@ Typical Docker Compose services:
     - `FRONTEND_URL=https://your-domain.com`
     - `BUCKET_NAME`, `FILE_STORAGE_PREFIX`
     - Secrets: `JWT_SECRET`, `OPENAI_API_KEY` (if used), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_SA_CLIENT_EMAIL`
-    - Drive/Sheets IDs: `DEALX_SHARED_DRIVE_ID`, `DEALX_DROOMS_ROOT_FOLDER_ID`, `DEALX_BACKUP_SHARED_DRIVE_ID`, `DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID`, `PROD_MAIN_GOOGLE_SHEET_ID`, `PROD_BACKUP_GOOGLE_SHEET_ID`
+    - Drive/Sheets IDs: `NEXIS_SHARED_DRIVE_ID`, `NEXIS_DROOMS_ROOT_FOLDER_ID`, `NEXIS_BACKUP_SHARED_DRIVE_ID`, `NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID`, `PROD_MAIN_GOOGLE_SHEET_ID`, `PROD_BACKUP_GOOGLE_SHEET_ID`
     - Internal secrets: `CRON_SHARED_KEY`, `ADMIN_BOOTSTRAP_SECRET`, `ML_CALLBACK_SECRET`
 
 - `frontend`
@@ -235,8 +235,8 @@ Replace all `<PLACEHOLDER>` values with real secrets and IDs.
 ########################################
 
 # Database name and user
-DB_NAME=dealx_prod
-DB_USER=dealx_user
+DB_NAME=nexis_db_prod
+DB_USER=nexis_user
 
 # Strong password for the DB user
 DB_PASSWORD=<GENERATE_STRONG_PASSWORD>
@@ -287,10 +287,10 @@ GOOGLE_SA_CLIENT_EMAIL=<PASTE_SERVICE_ACCOUNT_EMAIL>
 ########################################
 
 # Extract from Drive/Sheets URLs in your Google account
-DEALX_SHARED_DRIVE_ID=<PASTE_DRIVE_ID>
-DEALX_DROOMS_ROOT_FOLDER_ID=<PASTE_DROOMS_FOLDER_ID>
-DEALX_BACKUP_SHARED_DRIVE_ID=<PASTE_BACKUP_DRIVE_ID>
-DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID=<PASTE_BACKUP_DROOMS_FOLDER_ID>
+NEXIS_SHARED_DRIVE_ID=<PASTE_DRIVE_ID>
+NEXIS_DROOMS_ROOT_FOLDER_ID=<PASTE_DROOMS_FOLDER_ID>
+NEXIS_BACKUP_SHARED_DRIVE_ID=<PASTE_BACKUP_DRIVE_ID>
+NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID=<PASTE_BACKUP_DROOMS_FOLDER_ID>
 
 PROD_MAIN_GOOGLE_SHEET_ID=<PASTE_MAIN_SHEET_ID>
 PROD_BACKUP_GOOGLE_SHEET_ID=<PASTE_BACKUP_SHEET_ID>
@@ -361,7 +361,7 @@ You can start with the same keys as your current (e.g. Cloud Run) setup and rota
 
 3. **If you change `DB_PASSWORD`**  
    You must set the new password inside Postgres and in `DATABASE_URL` / `POSTGRES_PASSWORD`:
-   - Connect to the running Postgres container (or host) and run `ALTER USER dealx_user WITH PASSWORD 'new_password';`
+   - Connect to the running Postgres container (or host) and run `ALTER USER nexis_user WITH PASSWORD 'new_password';`
    - Update `prod.env` and `.env` with the new password, then restart the stack.
 
 4. **If you change `GOOGLE_CLIENT_ID`**  

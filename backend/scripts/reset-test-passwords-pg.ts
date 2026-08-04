@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import * as bcrypt from 'bcryptjs';
 
 async function bootstrap() {
-  const connectionString = 'postgresql://dealx_user:dealx_password@localhost:5432/dealx_db';
+  const connectionString = 'postgresql://nexis_user:nexis_password@localhost:5432/nexis_db_dev';
   const client = new Client({ connectionString });
   
   try {
