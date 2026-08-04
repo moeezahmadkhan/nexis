@@ -40,7 +40,10 @@ type Props = {
 };
 
 // Static classes so Tailwind JIT always includes them
-const AVATAR_BG = ["bg-[#234F3E]", "bg-violet-600", "bg-amber-500"] as const;
+// Avatar colours are categorical identity, not theme semantics, so they stay
+// fixed. Each is dark enough for white text in either theme — a theme token
+// would not be, since `primary` is ink in light and cream in dark.
+const AVATAR_BG = ["bg-teal-700", "bg-violet-600", "bg-amber-600"] as const;
 
 const OPEN_POSITION_TITLES = [
   "VP Sales",

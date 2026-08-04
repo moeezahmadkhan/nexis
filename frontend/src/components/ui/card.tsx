@@ -36,7 +36,9 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-2xl font-semibold leading-none tracking-tight",
+      // Instrument Serif at regular weight — the face carries the emphasis,
+      // so no bold sans. Matches Pawlyse's heading treatment.
+      "font-display text-2xl font-normal leading-tight tracking-tight",
       className
     )}
     {...props}

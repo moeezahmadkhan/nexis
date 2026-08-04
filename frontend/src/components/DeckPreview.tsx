@@ -99,7 +99,7 @@ export function DeckPreview({
       {/* Clickable preview card */}
       <SheetTrigger asChild>
         <div
-          className="relative rounded-2xl overflow-hidden border border-border/40 bg-[#0d2016] cursor-pointer group"
+          className="relative rounded-2xl overflow-hidden border border-border/40 bg-muted cursor-pointer group"
           style={{ aspectRatio: "16/9" }}
         >
           {/* iframe preview — non-interactive, just visual */}

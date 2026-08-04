@@ -93,7 +93,7 @@ export function ConnectionsTab() {
               <CardHeader className="pb-3">
                 <div className="flex justify-between items-start gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-[#234F3E] flex items-center justify-center text-white font-semibold">
+                    <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
                       {req.fromUser?.first_name?.[0] || '?'}
                       {req.fromUser?.last_name?.[0] || ''}
                     </div>

@@ -87,7 +87,7 @@ export function ChatInterface({ connection, currentUserId, onShowProfile, onMess
         <div className="flex items-center gap-3">
           <Link to={`/profile/${partner?.id}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-[#234F3E] text-white text-xs">
+              <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                 {partner?.first_name?.[0]}{partner?.last_name?.[0]}
               </AvatarFallback>
             </Avatar>

@@ -70,8 +70,8 @@ const API_TO_LABEL: Record<PipelineStageApi, StageLabel> = {
 const aiScoreClasses = (n: number) => {
   if (n < 30) return "bg-red-950/40 text-red-400 ring-red-900";
   if (n < 60) return "bg-amber-950/40 text-amber-400 ring-amber-900 font-bold";
-  if (n <= 80) return "bg-badge-bg text-badge-text ring-[#234F3E]";
-  return "bg-[#234F3E] text-white ring-[#1a3d2e]";
+  if (n <= 80) return "bg-badge-bg text-badge-text ring-primary";
+  return "bg-primary text-primary-foreground ring-primary/80";
 };
 
 // ---- Canonical sort orders (exact, per spec) ----
@@ -1012,8 +1012,8 @@ const Deals = () => {
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="ml-1 h-7 w-7 p-0 rounded-full border border-[#234F3E] bg-[#234F3E] text-white
-                   hover:bg-white hover:text-[#234F3E] transition"
+                                    className="ml-1 h-7 w-7 p-0 rounded-full border border-primary bg-primary text-primary-foreground
+                   hover:bg-white hover:text-primary transition"
                                     onClick={(ev) => { ev.stopPropagation(); addToMyPipeline(d); }}
                                   >
                                     <Plus className="h-4 w-4" />
@@ -1309,7 +1309,7 @@ const Deals = () => {
                           "relative w-full rounded-md border p-3 bg-background hover:bg-muted/50 transition",
                           draggingId === d.id ? "opacity-50" : "",
                           (roleTags.isInvestor || roleTags.isConnector || (roleTags.isFounder && d.my_is_owner))
-                            && mine ? "bg-[#234F3E]/10 border-[#234F3E]/30" : ""
+                            && mine ? "bg-primary/10 border-primary/30" : ""
                         ].join(" ")}
                         title={(roleTags.isInvestor || roleTags.isConnector || (roleTags.isFounder && d.my_is_owner))
                           && mine ? "Your deal (added/part of)" : undefined}
@@ -1324,8 +1324,8 @@ const Deals = () => {
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full border bg-[#234F3E] text-white
-                         hover:bg-white hover:text-[#234F3E] border-[#1a3d2e]"
+                                      className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full border bg-primary text-primary-foreground
+                         hover:bg-white hover:text-primary border-primary/80"
                                       onClick={(ev) => { ev.stopPropagation(); addToMyPipeline(d); }}
                                       title="Add to My Pipeline"
                                     >

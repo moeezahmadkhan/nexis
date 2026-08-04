@@ -315,7 +315,7 @@ export default function CompanySummaryCard({
     const i =
       (first?.[0]?.toUpperCase() ?? "") + (last?.[0]?.toUpperCase() ?? "");
     const content = (
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#234F3E] text-white text-sm font-semibold hover:bg-primary/20 transition-colors">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/20 transition-colors">
         {i || "•"}
       </div>
     );
@@ -577,7 +577,7 @@ export default function CompanySummaryCard({
                 return (
                   <section key={key} className="py-5 border-t first:border-t-0">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#234F3E] text-white flex-shrink-0">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground flex-shrink-0">
                         <Icon className="h-4 w-4" />
                       </span>
                       <h3 className="font-semibold text-sm">{label}</h3>
@@ -664,7 +664,7 @@ export default function CompanySummaryCard({
                 return (
                   <section key={key} className="py-5 border-t first:border-t-0">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#234F3E] text-white">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
                         <Icon className="h-4 w-4" />
                       </span>
                       <h3 className="font-medium text-sm">{label}</h3>
@@ -696,7 +696,7 @@ export default function CompanySummaryCard({
                 <section key={key} className="py-5 border-t first:border-t-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#234F3E] text-white">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
                         <Icon className="h-4 w-4" />
                       </span>
                       <h3 className="font-medium text-sm">{label}</h3>
@@ -824,7 +824,7 @@ export default function CompanySummaryCard({
           <div className="pt-2 border-t">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#234F3E] text-white">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Users className="h-4 w-4" />
                 </span>
                 <h3 className="font-medium text-sm">Founders</h3>

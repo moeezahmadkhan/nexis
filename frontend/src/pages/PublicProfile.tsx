@@ -95,7 +95,7 @@ export default function PublicProfile() {
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8 bg-card p-8 rounded-2xl border shadow-sm">
         <Avatar className="h-32 w-32 border-4 border-background shadow-xl">
           <AvatarImage src={user.user_avatar} />
-          <AvatarFallback className="text-3xl bg-[#234F3E] text-white">
+          <AvatarFallback className="text-3xl bg-primary text-primary-foreground">
             {user.first_name?.[0]}{user.last_name?.[0]}
           </AvatarFallback>
         </Avatar>
@@ -252,8 +252,8 @@ export default function PublicProfile() {
           {/* Trust Badge */}
           <Card className="bg-badge-bg border-badge-text/20">
             <CardContent className="pt-6 flex flex-col items-center text-center space-y-3">
-              <div className="h-12 w-12 rounded-full bg-[#234F3E] flex items-center justify-center">
-                <ShieldCheck className="h-6 w-6 text-white" />
+              <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center">
+                <ShieldCheck className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
                 <h4 className="font-bold text-foreground">Verified Connection</h4>

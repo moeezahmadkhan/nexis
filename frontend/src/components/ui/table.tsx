@@ -73,7 +73,9 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      // Column headers use Pawlyse's wide-tracked mono micro-label, which
+      // separates them from the data without needing a heavier weight.
+      "label-mono h-11 px-4 text-left align-middle text-muted-foreground [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}

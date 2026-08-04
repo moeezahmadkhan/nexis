@@ -30,7 +30,7 @@ export const AnalyticsComingSoon = () => {
         </div>
         
         <Button 
-          className="bg-[#234F3E] hover:bg-[#2d6450] text-white px-8 h-12 rounded-lg gap-2"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-12 rounded-lg gap-2"
           onClick={() => window.location.href = `mailto:${BRAND.supportEmail}`}
         >
           <Mail className="h-5 w-5" />

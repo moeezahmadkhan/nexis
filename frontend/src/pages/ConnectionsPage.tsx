@@ -221,7 +221,7 @@ export default function ConnectionsPage() {
                       <Card key={req.id}>
                         <CardHeader className="pb-3">
                           <div className="flex items-start gap-3">
-                            <div className="h-10 w-10 rounded-full bg-[#234F3E] flex items-center justify-center text-white font-bold shrink-0">
+                            <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">
                               {req.fromUser?.first_name?.[0]}
                             </div>
                             <div className="flex-1 min-w-0">
