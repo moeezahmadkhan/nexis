@@ -63,10 +63,16 @@ export class PitchDeckService {
   private readonly apiPublicUrl = (process.env.API_PUBLIC_URL || '').replace(/\/+$/, '');
   private readonly apiControllerBaseUrl = this.withApiPrefix(this.apiPublicUrl);
   private readonly mlCallbackSecret = process.env.ML_CALLBACK_SECRET || '';
-  // AI scores are imported solely from the scoring sheet (see
-  // StatsService.importScoresFromAIScoring). On-demand ML scoring is disabled so the
-  // sheet remains the single source of truth. Flip to true to re-enable ML scoring.
-  private readonly ML_SCORING_ENABLED: boolean = false;
+  // On-demand ML scoring. This was hardcoded to false so that the AI scoring
+  // sheet (StatsService.importScoresFromAIScoring) stayed the single source of
+  // truth, which made triggerDealScoring reject every request and left the
+  // Create Deal flow stuck on "AI Scoring in Progress".
+  //
+  // Now env-driven and on by default, so scores come from mlend. Set
+  // ML_SCORING_ENABLED=false to go back to sheet-only imports; the sheet
+  // importer is untouched either way.
+  private readonly ML_SCORING_ENABLED: boolean =
+    (process.env.ML_SCORING_ENABLED ?? 'true').toLowerCase() !== 'false';
   // Internal URL for mlend→backend callbacks (Docker service name, not public IP)
   private readonly apiInternalBaseUrl = this.withApiPrefix(
     (process.env.API_INTERNAL_URL || 'http://backend:8000').replace(/\/+$/, ''),
