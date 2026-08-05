@@ -30,8 +30,41 @@ LLAMA_CLOUD_API_KEY = os.environ.get("LLAMA_CLOUD_API_KEY", "")
 ML_CALLBACK_SECRET = os.environ.get("ML_CALLBACK_SECRET", "")
 
 
+# Reasoning models (qwen3.x-flash, deepseek-r1, o-series) emit reasoning
+# tokens before any content, and they count against max_tokens. Several call
+# sites here budget 400-500 tokens, which a reasoning pass can consume
+# entirely — the model then returns content=None and ml_service raises
+# "invalid response payload". Disabling reasoning keeps those budgets valid.
+# Set LLM_REASONING=on to let the model think, or to an integer to cap it.
+_REASONING = os.environ.get("LLM_REASONING", "off").strip().lower()
+if _REASONING in ("off", "false", "0", "no"):
+    LLM_EXTRA_BODY = {"reasoning": {"enabled": False}}
+elif _REASONING.isdigit():
+    LLM_EXTRA_BODY = {"reasoning": {"max_tokens": int(_REASONING)}}
+else:
+    LLM_EXTRA_BODY = {}
+
+
 def make_openai_client():
-    """Build an OpenAI-compatible client that honours OPENAI_BASE_URL."""
+    """Build an OpenAI-compatible client that honours OPENAI_BASE_URL.
+
+    Chat completions are wrapped so LLM_EXTRA_BODY is applied to every call
+    without each call site having to pass it. An explicit extra_body from a
+    caller still wins.
+    """
     from openai import OpenAI
 
-    return OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL)
+    client = OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL)
+
+    if LLM_EXTRA_BODY:
+        original_create = client.chat.completions.create
+
+        def create_with_extra_body(*args, **kwargs):
+            merged = dict(LLM_EXTRA_BODY)
+            merged.update(kwargs.get("extra_body") or {})
+            kwargs["extra_body"] = merged
+            return original_create(*args, **kwargs)
+
+        client.chat.completions.create = create_with_extra_body
+
+    return client

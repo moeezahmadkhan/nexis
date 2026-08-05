@@ -7,6 +7,20 @@ import requests
 import tiktoken
 import env  # loads the shared repo-root .env
 from logger import get_logger
+
+# This module posts to the chat-completions endpoint directly rather than
+# through the OpenAI SDK, so it needs its own view of the base URL. Without
+# it, a gateway key (OpenRouter's sk-or-...) would still be sent to
+# api.openai.com and rejected.
+try:  # applied to the direct-POST path too, not just the SDK clients
+    from constants import LLM_EXTRA_BODY
+except Exception:  # constants imports env; keep this module importable alone
+    LLM_EXTRA_BODY = {}
+
+CHAT_COMPLETIONS_URL = (
+    os.environ.get("OPENAI_BASE_URL", "").rstrip("/")
+    or "https://api.openai.com/v1"
+) + "/chat/completions"
 import asyncio, random, httpx
 
 logger = get_logger(__name__)
@@ -51,6 +65,7 @@ class MLService:
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
+            **LLM_EXTRA_BODY,
         }
         if response_format != "text":
             payload["response_format"] = {"type": response_format}
@@ -60,7 +75,7 @@ class MLService:
         for attempt in range(1, max_retries + 1):
             try:
                 resp = requests.post(
-                    "https://api.openai.com/v1/chat/completions",
+                    CHAT_COMPLETIONS_URL,
                     headers=headers,
                     json=payload,
                     timeout=120,  # be generous in serverless environments
@@ -156,6 +171,7 @@ class MLService:
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
+            **LLM_EXTRA_BODY,
         }
         if response_format != "text":
             payload["response_format"] = {"type": response_format}
@@ -174,7 +190,7 @@ class MLService:
             for attempt in range(1, max_retries + 1):
                 try:
                     r = await client.post(
-                        "https://api.openai.com/v1/chat/completions",
+                        CHAT_COMPLETIONS_URL,
                         headers=headers,
                         json=payload,
                     )
