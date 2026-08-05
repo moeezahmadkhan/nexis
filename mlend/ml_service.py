@@ -32,7 +32,20 @@ class MLService:
         if not self.api_key:
             raise ValueError("OPENAI_API_KEY is not set.")
         self.model = model_name
-        self.encoding = tiktoken.encoding_for_model(model_name)
+        # tiktoken only knows OpenAI model names, and raises KeyError for
+        # anything else — including every gateway-namespaced id such as
+        # "qwen/qwen3.7-flash", which took the whole service down at import.
+        # Token counts here only drive batching and cost estimates, so a
+        # general-purpose encoding is an acceptable approximation.
+        try:
+            self.encoding = tiktoken.encoding_for_model(model_name)
+        except KeyError:
+            logger.info(
+                "No tiktoken tokeniser for %s; falling back to o200k_base "
+                "for token estimates.",
+                model_name,
+            )
+            self.encoding = tiktoken.get_encoding("o200k_base")
 
     def count_tokens(self, text: str) -> int:
         return len(self.encoding.encode(text))
