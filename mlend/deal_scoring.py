@@ -1,6 +1,5 @@
 # deal_scoring.py
 import json
-from openai import OpenAI
 from constants import *
 from typing import Dict, Any, Optional, Tuple, List
 # from main import ml_service # Avoid circular import if possible, but keep if it works
@@ -17,7 +16,7 @@ from prompts import (
     PEER_MATCHING_PROMPT
 )
 
-client = OpenAI(api_key=OPENAI_API_KEY)
+client = make_openai_client()  # honours OPENAI_BASE_URL
 
 # Expanded Scoring Weights
 # Total: 100%
@@ -78,7 +77,7 @@ def build_external_context_text(startup_name: str,
         response_format="text",
         call_type="stage0_external_context_brief_a",
         max_tokens=1500,
-        model="gpt-4.1"  # or whichever web-enabled model you want here
+        model=QA_MODEL  # or whichever web-enabled model you want here
     )
 
     brief_b, meta_b = ml_service.call_llm(
@@ -86,7 +85,7 @@ def build_external_context_text(startup_name: str,
         response_format="text",
         call_type="stage0_external_context_brief_b",
         max_tokens=1500,
-        model="gpt-4.1"
+        model=QA_MODEL
     )
 
     # Concatenate with a clear divider (no JSON)
@@ -95,7 +94,7 @@ def build_external_context_text(startup_name: str,
 
     meta = {
         "stage0_web_calls": 2,
-        "models": ["gpt-4.1", "gpt-4.1"],
+        "models": [QA_MODEL, QA_MODEL],
         "startup_name": startup_name,
         "website": website or None
     }
@@ -109,7 +108,7 @@ def _repair_to_answers_json(raw_text: str) -> Dict[str, Any]:
     If the web-search response isn't strict JSON, do a one-shot repair to the required schema.
     """
     repair = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=SCORING_MODEL,
         temperature=0,
         response_format={"type": "json_object"},
         messages=[
@@ -141,7 +140,7 @@ def run_qa_gather(pitch_deck_text: str,
         response_format="json_object",
         call_type="deal_scoring_stage1_gather_no_web",
         max_tokens=16000,
-        model="gpt-4o-mini"
+        model=SCORING_MODEL
     )
     if raw is None:
         raise RuntimeError("stage1.gather (no web) returned no content")
@@ -382,7 +381,7 @@ def run_readiness_stage(pitch_deck_text: str,
         response_format="json_object",
         call_type="deal_scoring_readiness",
         max_tokens=1000,
-        model="gpt-4o" 
+        model=EXTRACT_MODEL 
     )
     
     if not resp:
@@ -415,7 +414,7 @@ def run_peer_match_stage(startup_name: str,
         response_format="json_object",
         call_type="deal_scoring_peer_match",
         max_tokens=1000,
-        model="gpt-4o"
+        model=EXTRACT_MODEL
     )
     
     if not resp:
