@@ -792,9 +792,15 @@ const Deals = () => {
       {/* Filters */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex flex-col xl:flex-row gap-4 items-center">
+          {/* flex-wrap so the filters reflow onto a second line instead of
+              overflowing the card — the pipeline toggle was being pushed past
+              the right edge and clipped at common laptop widths. */}
+          <div className="flex flex-col xl:flex-row xl:flex-wrap gap-4 items-center">
             {/* search */}
-            <div className="relative flex-1 max-w-md w-full">
+            {/* min-w floor: flex-1 sets flex-basis to 0, so once the selects
+                and toggles claim space the input collapsed and clipped its
+                placeholder to "Search by con". */}
+            <div className="relative flex-1 min-w-[16rem] max-w-md w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
                 placeholder="Search by company, sector, tags…"

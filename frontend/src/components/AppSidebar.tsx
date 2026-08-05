@@ -312,7 +312,12 @@ export function AppSidebar() {
                       >
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton
-                            className={`${getNavClasses(isGroupActive(item.children))} w-full justify-between`}
+                            // Only fill the parent when the group is collapsed.
+                            // While it is open the active child carries the
+                            // pill, and filling both stacked them together.
+                            className={`${getNavClasses(
+                              isGroupActive(item.children) && !openGroups.includes(item.title),
+                            )} w-full justify-between`}
                           >
                             <div className="flex items-center">
                               <item.icon className="mr-3 h-4 w-4" />
