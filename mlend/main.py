@@ -6,6 +6,7 @@ import fitz
 from typing import Iterable, List
 from utils import _image_to_base64
 from ml_service import MLService
+from constants import SCORING_MODEL, SECTOR_MODEL, SUMMARY_MODEL, EXTRACT_MODEL
 from prompts import STRUCTURE_EXTRACTION_PROMPT, VALUE_EXTRACTION_PROMPT, SECTOR_CLASSIFICATION_PROMPT,SECTOR_VALIDATION_PROMPT,STARTUP_SUMMARY_PROMPT,TEAM_EXTRACTION_PROMPT,STRUCTURE_AND_TAG_PROMPT
 from logger import get_logger
 from processor import DocumentProcessor
@@ -21,11 +22,11 @@ from typing import Any, List, Tuple, Optional, Callable, Dict
 
 
 logger = get_logger("processor")
-ml_service = MLService("gpt-4o-mini")
-SECTOR_MODEL = "gpt-4o-mini"
-EXTRACTION_MODEL = "gpt-4o-mini"
-PARSING_MODEL = "gpt-4o"
-SUMMARY_MODEL = "gpt-4o-mini"
+# Model ids come from constants.py so every one is env-overridable, which
+# a gateway needs: OpenRouter namespaces them as "openai/gpt-4o-mini".
+ml_service = MLService(SCORING_MODEL)
+EXTRACTION_MODEL = SCORING_MODEL
+PARSING_MODEL = EXTRACT_MODEL
 
 proc = DocumentProcessor()
 

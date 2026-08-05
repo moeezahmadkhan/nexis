@@ -2,10 +2,10 @@
 import os
 import json
 from typing import Optional, Dict, Any, List, Tuple
-from openai import OpenAI
-from constants import OPENAI_API_KEY
+from constants import ENRICH_MODEL, SCORING_MODEL, make_openai_client
 
-client = OpenAI(api_key=OPENAI_API_KEY)
+# Honours OPENAI_BASE_URL, so an OpenAI-compatible gateway can be used.
+client = make_openai_client()
 
 # ----- Regions mapping (extend as you like) -----
 REGION_MAP = {
@@ -201,7 +201,7 @@ def lookup_startup_via_web(
     )
 
     resp = client.responses.create(
-        model="gpt-4.1",
+        model=ENRICH_MODEL,
         tools=[{"type": "web_search_preview"}],
         tool_choice={"type": "web_search_preview"},
         input=prompt,
@@ -215,7 +215,7 @@ def lookup_startup_via_web(
         # If the model returned text, try to salvage with a second pass:
         # Ask the model to convert to the required JSON (no web tool this time).
         repair = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=SCORING_MODEL,
             messages=[
                 {"role": "system", "content": "Return only valid JSON with keys: startup_name, website, country_code, evidence_url."},
                 {"role": "user", "content": raw}
@@ -258,7 +258,7 @@ def lookup_team_size_via_web(
     )
 
     resp = client.responses.create(
-        model="gpt-4.1",
+        model=ENRICH_MODEL,
         tools=[{"type": "web_search_preview"}],
         tool_choice={"type": "web_search_preview"},
         input=prompt,
@@ -270,7 +270,7 @@ def lookup_team_size_via_web(
     except Exception:
         # Salvage to valid JSON
         repair = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=SCORING_MODEL,
             messages=[
                 {"role": "system", "content": "Return only valid JSON with keys: startup_name, team_size_estimate, team_size_band, evidence_url, evidence_source."},
                 {"role": "user", "content": raw}
