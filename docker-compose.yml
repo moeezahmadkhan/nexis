@@ -1,15 +1,29 @@
+# All configuration comes from the single .env file at the repo root.
+#
+# Compose reads that file automatically for ${VAR} interpolation below, and
+# `env_file: - .env` passes the whole set into the backend and mlend
+# containers. Values under `environment:` are container-topology overrides —
+# service hostnames and ports that differ from a local run — and they win
+# over env_file, which is why they are listed explicitly.
+#
+# Frontend values must be build args, not runtime env: Vite inlines
+# VITE_-prefixed variables at build time, so a runtime variable would never
+# reach the bundle.
+#
+# Copy .env.example to .env before running this.
+
 services:
   db:
     image: postgres:14
     environment:
-      POSTGRES_DB: nexis_db_dev
-      POSTGRES_USER: nexis_user
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-nexis_db_dev}
+      POSTGRES_USER: ${DB_USER:-nexis_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nexis_user -d nexis_db_dev"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nexis_user} -d ${DB_NAME:-nexis_db_dev}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -19,13 +33,15 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     env_file:
-      - prod.env
+      - .env
     environment:
+      # Container topology: these differ from a local run and must override
+      # whatever .env holds for a developer's machine.
       NODE_ENV: production
       PORT: "8000"
       ML_API_URL: http://mlend:5000
       API_INTERNAL_URL: http://backend:8000
-      DATABASE_URL: "postgresql://nexis_user:nexis_password@db:5432/nexis_db_dev"
+      DATABASE_URL: postgresql://${DB_USER:-nexis_user}:${DB_PASSWORD}@db:5432/${DB_NAME:-nexis_db_dev}
       GOOGLE_APPLICATION_CREDENTIALS: /app/secrets/gcs-key.json
     volumes:
       - ./pitch-decks:/app/uploads/pitch-decks
@@ -44,7 +60,7 @@ services:
       context: ./mlend
       dockerfile: Dockerfile
     env_file:
-      - prod.env
+      - .env
     environment:
       PORT: "5000"
       BACKEND_URL: http://backend:8000
@@ -60,8 +76,13 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - VITE_API_URL=${VITE_API_URL}
-        - VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+        # Baked into the bundle at build time. Point VITE_API_URL at a host
+        # the browser can reach — not the compose service name, which only
+        # resolves inside the network.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_SUPPORT_EMAIL: ${VITE_SUPPORT_EMAIL:-}
+        VITE_WEBSITE_URL: ${VITE_WEBSITE_URL:-}
     environment:
       - PORT=4173
     ports:

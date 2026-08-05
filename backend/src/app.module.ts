@@ -24,6 +24,11 @@ import { join } from 'path';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true, // makes envs available everywhere
+      // One env file at the repo root feeds backend, frontend and mlend.
+      // '../.env' is the shared file when running from backend/; '.env' is
+      // kept as a fallback for a service-local override. In Docker neither
+      // exists — compose injects the variables directly via env_file.
+      envFilePath: ['../.env', '.env'],
     }),
     ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({

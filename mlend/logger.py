@@ -3,7 +3,7 @@
 import os
 import logging
 from logging.handlers import RotatingFileHandler
-from dotenv import load_dotenv
+import env  # loads the shared repo-root .env
 
 try:
     import colorlog
@@ -12,7 +12,6 @@ except ImportError:
     COLORLOG_AVAILABLE = False
 
 # Load env vars (optional use for log level etc.)
-load_dotenv()
 
 def get_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
