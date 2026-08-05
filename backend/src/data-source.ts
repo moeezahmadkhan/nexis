@@ -6,7 +6,15 @@ import * as dotenv from 'dotenv';
 
 // only load .env locally
 if (process.env.NODE_ENV !== 'production') {
-  dotenv.config();
+  // Shared repo-root file first, then a service-local override if present.
+  // Earlier files win in dotenv, and existing process.env is never
+  // overwritten — so Docker's injected variables always take precedence.
+  dotenv.config({
+    path: [
+      path.resolve(process.cwd(), '../.env'),
+      path.resolve(process.cwd(), '.env'),
+    ],
+  });
 }
 
 // ---- Entities via class refs (robust in prod) ----

@@ -5,11 +5,10 @@ import re
 import base64
 import requests
 import tiktoken
-from dotenv import load_dotenv
+import env  # loads the shared repo-root .env
 from logger import get_logger
 import asyncio, random, httpx
 
-load_dotenv()
 logger = get_logger(__name__)
 
 

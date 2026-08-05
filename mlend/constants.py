@@ -1,7 +1,6 @@
 import os
-from dotenv import load_dotenv
+import env  # loads the shared repo-root .env
 
-load_dotenv()
 
 UNKNOWN_STR = "unknown"
 QA_MODEL = "gpt-4.1"       
