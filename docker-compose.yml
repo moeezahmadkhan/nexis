@@ -76,10 +76,16 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        # Baked into the bundle at build time. Point VITE_API_URL at a host
-        # the browser can reach — not the compose service name, which only
+        # Baked into the bundle at build time. Point this at a host the
+        # browser can reach — not the compose service name, which only
         # resolves inside the network.
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+        #
+        # It must end in /api, and deliberately does NOT reuse VITE_API_URL.
+        # The containerised backend runs NODE_ENV=production, which mounts
+        # every route under /api via setGlobalPrefix in main.ts, whereas a
+        # local dev backend has no prefix. Building with the local value
+        # produced POST /auth/login -> 404 from the container.
+        VITE_API_URL: ${VITE_API_URL_DOCKER:-http://localhost:8000/api}
         VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
         VITE_SUPPORT_EMAIL: ${VITE_SUPPORT_EMAIL:-}
         VITE_WEBSITE_URL: ${VITE_WEBSITE_URL:-}
