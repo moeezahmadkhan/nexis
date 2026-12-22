@@ -1,6 +1,6 @@
-# Prerequisites for Silmaril VM migration (GCP + Docker)
+# Prerequisites for Nexis VM migration (GCP + Docker)
 
-Complete these **before** following [GCP-VM-SETUP-FOR-SILMARIL.md](GCP-VM-SETUP-FOR-SILMARIL.md) and [MIGRATION-SERVERLESS-TO-VM-DOCKER.md](MIGRATION-SERVERLESS-TO-VM-DOCKER.md).
+Complete these **before** following [GCP-VM-SETUP-FOR-NEXIS.md](GCP-VM-SETUP-FOR-NEXIS.md) and [MIGRATION-SERVERLESS-TO-VM-DOCKER.md](MIGRATION-SERVERLESS-TO-VM-DOCKER.md).
 
 ---
 
@@ -9,8 +9,8 @@ Complete these **before** following [GCP-VM-SETUP-FOR-SILMARIL.md](GCP-VM-SETUP-
 ### 1.1 Account and project
 
 - [ ] You have a **Google account** and can sign in at [console.cloud.google.com](https://console.cloud.google.com).
-- [ ] **Create or choose a GCP project** for Silmaril:
-  - Console: **Select a project**![1772793537059]→ **New Project** (e.g. name: `silmaril-prod`, ID: `silmaril-prod-xxxx`).
+- [ ] **Create or choose a GCP project** for Nexis:
+  - Console: **Select a project**![1772793537059]→ **New Project** (e.g. name: `nexis-prod`, ID: `nexis-prod-xxxx`).
   - Or use an existing project; note the **Project ID**.
 - [ ] **Billing** is enabled for that project (required for Compute Engine):
   - **Billing** → **Link a billing account** to the project.
@@ -53,8 +53,8 @@ gcloud config set project YOUR_PROJECT_ID
 
 ## 2. Domain and DNS
 
-- [ ] The domain **silmaril.cc** is owned and managed (e.g. on GoDaddy). You do not need to change DNS yet.
-- [ ] The **client** will update DNS (A record) to point silmaril.cc to your VM’s **static IP** after you create the VM. Use [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) and send them the VM IP when ready.
+- [ ] The domain **nexis.example.com** is owned and managed (e.g. on GoDaddy). You do not need to change DNS yet.
+- [ ] The **client** will update DNS (A record) to point nexis.example.com to your VM’s **static IP** after you create the VM. Use [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) and send them the VM IP when ready.
 
 ---
 
@@ -69,7 +69,7 @@ You will put these into a **production env file** on the VM (see migration doc s
 
 ### 3.2 Application secrets
 
-Have these values available (from current Silmaril setup or create new):
+Have these values available (from current Nexis setup or create new):
 
 | Variable | Where to get / how to generate |
 |----------|---------------------------------|
@@ -107,16 +107,16 @@ If you only use **gcloud** to create the VM and then **SSH** in to build and run
 
 ## 5. Checklist summary
 
-Before starting [GCP-VM-SETUP-FOR-SILMARIL.md](GCP-VM-SETUP-FOR-SILMARIL.md):
+Before starting [GCP-VM-SETUP-FOR-NEXIS.md](GCP-VM-SETUP-FOR-NEXIS.md):
 
 | # | Item |
 |---|------|
 | 1 | GCP project created/selected, billing enabled |
 | 2 | Compute Engine API enabled (and Artifact Registry if pulling images from GCP) |
 | 3 | gcloud CLI installed and logged in, project set (optional) |
-| 4 | Domain silmaril.cc confirmed; client will do DNS using your VM IP later |
+| 4 | Domain nexis.example.com confirmed; client will do DNS using your VM IP later |
 | 5 | Decision made: Postgres in Docker on VM vs Cloud SQL + Proxy |
 | 6 | All app secrets and keys listed above gathered or generated |
 | 7 | (Optional) Docker and Node 20+ on your machine if building images locally |
 
-When all are done, proceed to **Create the VM** in [GCP-VM-SETUP-FOR-SILMARIL.md](GCP-VM-SETUP-FOR-SILMARIL.md).
+When all are done, proceed to **Create the VM** in [GCP-VM-SETUP-FOR-NEXIS.md](GCP-VM-SETUP-FOR-NEXIS.md).

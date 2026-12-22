@@ -1,20 +1,20 @@
 #!/bin/bash
 
 # --- General ---
-export PROJECT_ID="silmaril-prod"
+export PROJECT_ID="nexis-prod"
 export REGION="us-central1"
-export REPO_NAME="silmaril-repo"
+export REPO_NAME="nexis-repo"
 
 # --- Service Names ---
-export BACKEND_SERVICE="silmaril-backend"
-export FRONTEND_SERVICE="silmaril-frontend"
-export MLEND_SERVICE="silmaril-mlend"
-export FRONTEND_DOMAIN="https://silmaril.cc"
+export BACKEND_SERVICE="nexis-backend"
+export FRONTEND_SERVICE="nexis-frontend"
+export MLEND_SERVICE="nexis-mlend"
+export FRONTEND_DOMAIN="https://nexis.example.com"
 
 # --- Database ---
-export SQL_INSTANCE="silmaril-db"
+export SQL_INSTANCE="nexis-db"
 export DB_NAME="nexis_db_prod"
-export DB_USER="silmaril_user"
+export DB_USER="nexis_user"
 export DB_PASSWORD="REPLACE_WITH_REAL_PASSWORD"
 
 # --- Secrets (REPLACE THESE) ---
@@ -33,10 +33,10 @@ export PROD_MAIN_GOOGLE_SHEET_ID="..."
 export PROD_BACKUP_GOOGLE_SHEET_ID="..."
 
 # --- Other ---
-export BUCKET_NAME="silmaril-prod-uploads"
+export BUCKET_NAME="nexis-prod-uploads"
 export FILE_STORAGE_PREFIX="uploads"
 export CRON_SHARED_KEY="change_me_to_something_secure"
-export GOOGLE_SA_CLIENT_EMAIL="silmaril-prod-sa@silmaril-prod.iam.gserviceaccount.com"
+export GOOGLE_SA_CLIENT_EMAIL="nexis-prod-sa@nexis-prod.iam.gserviceaccount.com"
 export SECRET_STRATEGY="keep"
 
 echo "✅ Environment variables exported."

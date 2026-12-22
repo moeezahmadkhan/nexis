@@ -1,17 +1,17 @@
 ================================================================================
-  SILMARIL.CC — WHAT YOU NEED TO DO IN GODADDY (simple version)
+  NEXIS.EXAMPLE.COM — WHAT YOU NEED TO DO IN GODADDY (simple version)
 ================================================================================
 
 Hi,
 
-We’ve moved the Silmaril website to a new server. So that silmaril.cc opens
+We’ve moved the Nexis website to a new server. So that nexis.example.com opens
 correctly, you need to update one setting in your GoDaddy account.
 
 --------------------------------------------------------------------------------
 WHAT TO ENTER
 --------------------------------------------------------------------------------
 
-  In GoDaddy DNS for silmaril.cc, set the main address to this number:
+  In GoDaddy DNS for nexis.example.com, set the main address to this number:
 
       34.69.63.224
 
@@ -23,10 +23,10 @@ HOW TO DO IT (3 steps)
 
   1. Go to https://www.godaddy.com and sign in.
 
-  2. Open your domain "silmaril.cc" and go to "DNS" or "Manage DNS"
+  2. Open your domain "nexis.example.com" and go to "DNS" or "Manage DNS"
      (where you see the list of records for the domain).
 
-  3. Find the "A" record for "@" (or the main silmaril.cc row).
+  3. Find the "A" record for "@" (or the main nexis.example.com row).
      - If it’s there: click Edit and change the "Value" to: 34.69.63.224
      - If it’s not there: Add a new record → Type: A, Name: @, Value: 34.69.63.224
      Then click Save.

@@ -4,7 +4,7 @@ After restoring a database dump from serverless, pitch deck previews may show **
 
 ## 1. Use local storage only (prod.env)
 
-On the VM, edit `/opt/silmaril/prod.env`:
+On the VM, edit `/opt/nexis/prod.env`:
 
 - **Set `BUCKET_NAME` to empty** (or remove the line) so the backend does not use GCS:
   ```bash
@@ -24,12 +24,12 @@ The app serves pitch deck files from **`/app/storage/pitch-decks/`** inside the 
 
 ## 3. Rewrite GCS file_url to local URLs
 
-Run the SQL script once on the VM so all pitch decks that point at GCS get a local URL (`https://silmaril.cc/api/uploads/pitch-decks/<id>.<ext>`). The script is [scripts/rewrite-pitch-deck-file-urls-to-local.sql](../scripts/rewrite-pitch-deck-file-urls-to-local.sql).
+Run the SQL script once on the VM so all pitch decks that point at GCS get a local URL (`https://nexis.example.com/api/uploads/pitch-decks/<id>.<ext>`). The script is [scripts/rewrite-pitch-deck-file-urls-to-local.sql](../scripts/rewrite-pitch-deck-file-urls-to-local.sql).
 
 From the repo root on the VM:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 sudo bash scripts/run-rewrite-pitch-deck-urls.sh
 ```
 
@@ -39,11 +39,11 @@ Or run the SQL directly:
 sudo docker compose exec -T db psql -U nexis_user -d nexis_db_dev -f - < scripts/rewrite-pitch-deck-file-urls-to-local.sql
 ```
 
-Or run the SQL manually (replace `silmaril.cc` if your host is different):
+Or run the SQL manually (replace `nexis.example.com` if your host is different):
 
 ```sql
 UPDATE pitch_decks
-SET file_url = 'https://silmaril.cc/api/uploads/pitch-decks/' || id || '.' ||
+SET file_url = 'https://nexis.example.com/api/uploads/pitch-decks/' || id || '.' ||
   CASE
     WHEN file_type = 'ppt' THEN 'ppt'
     WHEN file_type = 'pptx' THEN 'pptx'
@@ -70,8 +70,8 @@ If files are elsewhere, copy them into the pitch-decks directory or point the vo
 ## 5. Restart and test
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 sudo docker compose up -d --force-recreate
 ```
 
-Open a deal with a pitch deck; the preview should load from `https://silmaril.cc/api/uploads/pitch-decks/<id>.<ext>`.
+Open a deal with a pitch deck; the preview should load from `https://nexis.example.com/api/uploads/pitch-decks/<id>.<ext>`.

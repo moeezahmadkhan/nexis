@@ -3,7 +3,7 @@ Migration doc: Serverless to GCP VM with Docker
 
 ## 1. Current deployment (Cloud Run, serverless)
 
-This section summarizes what the existing `scripts/setup-and-deploy.sh` script does when deploying Silmaril to **Google Cloud Run**.
+This section summarizes what the existing `scripts/setup-and-deploy.sh` script does when deploying Nexis to **Google Cloud Run**.
 
 - **APIs & IAM**
   - Enables the required GCP APIs: Cloud Build, Artifact Registry, Cloud Run, Cloud SQL Admin, Secret Manager, IAM.
@@ -27,7 +27,7 @@ This section summarizes what the existing `scripts/setup-and-deploy.sh` script d
   - Creates/updates Secret Manager secrets with those values using the configured `SECRET_STRATEGY` (`keep`, `prune`, or `recreate`).
 
 - **Artifact Registry & images**
-  - Ensures a Docker Artifact Registry repo `${REPO_NAME}` exists (e.g. `silmaril-repo`).
+  - Ensures a Docker Artifact Registry repo `${REPO_NAME}` exists (e.g. `nexis-repo`).
   - Grants writer access to the *build SA* and reader access to the *runtime SA*.
   - Builds and pushes images:
     - `backend` via `gcloud builds submit backend --tag "$REPO/backend:latest"`.
@@ -109,7 +109,7 @@ Key changes:
 | ----------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Compute**       | Three Cloud Run services                 | One VM; containers for backend, frontend, mlend (and optionally DB or Cloud SQL Proxy).                                      |
 | **Database**      | Cloud SQL, connect via `/cloudsql/...`   | Option A: Postgres in Docker (e.g. `db` service). Option B: Cloud SQL Proxy container + same Cloud SQL.                      |
-| **Secrets**       | Secret Manager → Cloud Run               | Env file(s) on VM (e.g. `/etc/opt/silmaril/prod.env` or `.env` for compose). No Secret Manager unless you add a fetcher.     |
+| **Secrets**       | Secret Manager → Cloud Run               | Env file(s) on VM (e.g. `/etc/opt/nexis/prod.env` or `.env` for compose). No Secret Manager unless you add a fetcher.     |
 | **Build**         | `gcloud builds submit` per service       | Build images on VM (`docker build`) or in CI and pull from Artifact Registry. Frontend still needs build-args at build time. |
 | **Migration**     | Cloud Run Job with backend image         | Run backend container once with `npm run migrate-and-seed:prod` (or a dedicated migration container).                        |
 | **Networking**    | Cloud Run URLs; backend ↔ mlend via URL  | Backend ↔ mlend via Docker network (e.g. `http://mlend:5000`).                                                               |
@@ -136,9 +136,9 @@ This section outlines how to prepare a VM-based deployment using Docker and (opt
   - Docker (and optionally Docker Compose / Docker Compose plugin) installed.
   - Nginx or Caddy installed for TLS termination and reverse proxying.
 - **Code / config directory**:
-  - Clone the repo (or deploy artifacts) under `/opt/silmaril` or similar.
+  - Clone the repo (or deploy artifacts) under `/opt/nexis` or similar.
   - Place a **production env file** with all required env vars (see sample in section 4) at:
-    - e.g. `/etc/opt/silmaril/prod.env`.
+    - e.g. `/etc/opt/nexis/prod.env`.
 
 ### 3.2 Containers / services
 
@@ -222,7 +222,7 @@ docker compose up -d
 
 Below is a **single, consolidated sample** of what a production env file on the VM could look like. You can either:
 
-- Use this as `/etc/opt/silmaril/prod.env` and reference it from your systemd units / Docker Compose, or
+- Use this as `/etc/opt/nexis/prod.env` and reference it from your systemd units / Docker Compose, or
 - Split it into per-service env files if you prefer.
 
 Replace all `<PLACEHOLDER>` values with real secrets and IDs.
@@ -301,8 +301,8 @@ PROD_BACKUP_GOOGLE_SHEET_ID=<PASTE_BACKUP_SHEET_ID>
 ########################################
 
 # Public URLs your users see (served via Nginx/Caddy on the VM)
-FRONTEND_URL=https://silmaril.cc
-API_PUBLIC_URL=https://silmaril.cc/api
+FRONTEND_URL=https://nexis.example.com
+API_PUBLIC_URL=https://nexis.example.com/api
 
 # The backend talks to MLend via Docker network
 ML_API_URL=http://mlend:5000
@@ -322,7 +322,7 @@ BUCKET_NAME=
 FILE_STORAGE_PREFIX=pitch-decks
 
 # If using GCS (e.g. later with a mounted key):
-# BUCKET_NAME=silmaril-prod-uploads
+# BUCKET_NAME=nexis-prod-uploads
 # FILE_STORAGE_PREFIX=uploads
 ```
 
@@ -332,7 +332,7 @@ The frontend is a static build, so it reads its env **at build time** (not at ru
 
 ```bash
 docker build -t ${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/frontend:prod \
-  --build-arg VITE_API_URL=https://silmaril.cc/api \
+  --build-arg VITE_API_URL=https://nexis.example.com/api \
   --build-arg VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID} \
   --build-arg VITE_ENV=production \
   frontend
@@ -347,14 +347,14 @@ You can start with the same keys as your current (e.g. Cloud Run) setup and rota
 1. **Edit env on the VM**  
    Update `prod.env` (and `.env` if you use it for `DB_PASSWORD` / `GOOGLE_CLIENT_ID`):
    ```bash
-   nano /opt/silmaril/prod.env
-   nano /opt/silmaril/.env   # if you use it
+   nano /opt/nexis/prod.env
+   nano /opt/nexis/.env   # if you use it
    ```
    Change only the values you want to rotate (e.g. `JWT_SECRET`, `DB_PASSWORD`, `OPENAI_API_KEY`, Google credentials).
 
 2. **Restart services** so they pick up the new values:
    ```bash
-   cd /opt/silmaril
+   cd /opt/nexis
    docker compose down
    docker compose up -d
    ```
@@ -379,7 +379,7 @@ You can start with the same keys as your current (e.g. Cloud Run) setup and rota
 After you push changes to the repo, on the VM run:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 git fetch origin
 git pull origin <BRANCH_NAME>   # e.g. main or investor_flow
 ```
@@ -396,7 +396,7 @@ To update only one service (e.g. backend): `sudo docker compose build --no-cache
 **One-liner (current branch):**
 
 ```bash
-cd /opt/silmaril && git pull origin $(git branch --show-current) && sudo docker compose build --no-cache && sudo docker compose up -d
+cd /opt/nexis && git pull origin $(git branch --show-current) && sudo docker compose build --no-cache && sudo docker compose up -d
 ```
 
 ---

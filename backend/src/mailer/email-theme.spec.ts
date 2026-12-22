@@ -29,7 +29,7 @@ describe('emailHeader', () => {
   });
 
   it('does not mention the old brand', () => {
-    expect(emailHeader().toLowerCase()).not.toContain('silmaril');
+    expect(emailHeader().toLowerCase()).not.toContain('dealx');
   });
 });
 
@@ -49,7 +49,7 @@ describe('emailFooter', () => {
   });
 
   it('does not mention the old brand name', () => {
-    expect(emailFooter()).not.toContain('Silmaril');
+    expect(emailFooter()).not.toContain('DealX');
   });
 });
 

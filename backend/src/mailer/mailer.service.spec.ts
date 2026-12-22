@@ -15,7 +15,7 @@ describe('MailerService branding', () => {
     process.env = { ...OLD_ENV };
     process.env.NODE_ENV = 'test';
     // Set these so the domain assertions below test configurability
-    // rather than the silmaril.cc fallback.
+    // rather than the nexis.example.com fallback.
     process.env.SUPPORT_EMAIL = 'hello@example.com';
     process.env.FRONTEND_URL = 'https://example.com';
     process.env.APP_LOGO_URL = 'https://example.com/logo.png';
@@ -57,12 +57,12 @@ describe('MailerService branding', () => {
 
   it('leaves no trace of the old brand in the founder invite', async () => {
     await founderInvite();
-    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('silmaril');
+    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('dealx');
   });
 
   it('leaves no trace of the old brand in the password reset email', async () => {
     await service.sendPasswordResetEmail('user@example.com', 'https://example.com/reset');
-    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('silmaril');
+    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('dealx');
   });
 
   it('leaves no trace of the old brand in the co-founder invite', async () => {
@@ -73,7 +73,7 @@ describe('MailerService branding', () => {
       startupName: 'Acme',
       signupUrl: 'https://example.com/signup',
     });
-    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('silmaril');
+    expect(JSON.stringify(sent[0]).toLowerCase()).not.toContain('dealx');
   });
 
   it('names Nexis, not the older DealX brand, in the deck verification email', async () => {
@@ -124,6 +124,6 @@ describe('MailerService branding', () => {
       signupUrl: 'https://example.com/signup',
     });
     expect(JSON.stringify(captured[0])).not.toContain('undefined');
-    expect(JSON.stringify(captured[0])).toContain('info@silmaril.cc');
+    expect(JSON.stringify(captured[0])).toContain('info@nexis.example.com');
   });
 });

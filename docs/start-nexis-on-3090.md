@@ -1,10 +1,10 @@
-# Start Silmaril on 3090 (or m_390)
+# Start Nexis on 3090 (or m_390)
 
 
 ## Start
 
 From the repo root on 3090:
-cd Desktop/Silmaril/
+cd Desktop/Nexis/
 ```bash
 ./start.sh
 ```

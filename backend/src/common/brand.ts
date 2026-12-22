@@ -2,15 +2,15 @@
 // Renaming the product should require editing this file and its
 // frontend counterpart (frontend/src/config/brand.ts) — nothing else.
 //
-// The silmaril.cc defaults are intentional: no Nexis domain is owned yet.
+// nexis.example.com is a placeholder: no Nexis domain is owned yet.
 // Set SUPPORT_EMAIL / FRONTEND_URL in the environment to override them.
 
 export const BRAND = {
   name: 'Nexis',
   nameFull: 'Nexis AI',
   tagline: 'Structured startup deals for faster diligence',
-  supportEmail: process.env.SUPPORT_EMAIL || 'info@silmaril.cc',
-  websiteUrl: process.env.FRONTEND_URL || 'https://silmaril.cc',
+  supportEmail: process.env.SUPPORT_EMAIL || 'info@nexis.example.com',
+  websiteUrl: process.env.FRONTEND_URL || 'https://nexis.example.com',
   logoUrl: process.env.APP_LOGO_URL || '',
 } as const;
 

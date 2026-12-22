@@ -9,7 +9,7 @@ All PDF parsing flow logs use the **`[Parse]`** tag. Use these to trace a single
 In one terminal, tail both services and filter by tag:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 docker compose logs -f backend mlend 2>&1 | grep '\[Parse\]'
 ```
 
@@ -70,7 +70,7 @@ So the root cause is always: **the backend never receives parsed data** (neither
 ## 1. Check backend logs (on VM)
 
 ```bash
-cd /opt/silmaril  # or your app path
+cd /opt/nexis  # or your app path
 docker compose logs --tail=500 backend 2>&1 | grep '\[Parse\]'
 ```
 
@@ -98,7 +98,7 @@ docker compose logs --tail=500 mlend 2>&1 | grep '\[Parse\]'
 
 | Variable | Where | What to check |
 |----------|--------|----------------|
-| `API_PUBLIC_URL` | Backend (and used in callback_url) | Must be the base URL mlend can POST to (e.g. `https://silmaril.cc/api` or `http://backend:8000/api` if mlend uses internal Docker URL). No trailing slash. |
+| `API_PUBLIC_URL` | Backend (and used in callback_url) | Must be the base URL mlend can POST to (e.g. `https://nexis.example.com/api` or `http://backend:8000/api` if mlend uses internal Docker URL). No trailing slash. |
 | `API_INTERNAL_URL` | Backend | Optional. If set, used when building **file_url** for mlend so it fetches the file from the backend container (e.g. `http://backend:8000/api`) instead of the public URL. Does not change callback_url. |
 | `ML_API_URL` | Backend | Must reach mlend (e.g. `http://mlend:5000` in Docker). |
 | `ML_CALLBACK_SECRET` | Backend + mlend | Must be **identical** in both. Backend validates the `x-ml-secret` header on callback and progress. |
@@ -112,7 +112,7 @@ If mlend runs in the same Docker network and cannot reach the public domain (e.g
 For decks that have **file_url** but **parsed_data_json IS NULL** (parsing never completed), you can re-trigger ML:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 # Ensure prod.env (or .env) has BACKEND_URL, ML_API_URL, ML_CALLBACK_SECRET
 npx ts-node backend/scripts/batch-extract-decks.ts trigger
 ```

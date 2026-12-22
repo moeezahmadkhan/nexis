@@ -1,6 +1,6 @@
-# GCP setup for Silmaril on a VM (silmaril.cc)
+# GCP setup for Nexis on a VM (nexis.example.com)
 
-This guide covers what **you** do in Google Cloud so the Silmaril app runs on a VM and is reachable at **https://silmaril.cc**. The client only updates DNS in GoDaddy (see [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt)).
+This guide covers what **you** do in Google Cloud so the Nexis app runs on a VM and is reachable at **https://nexis.example.com**. The client only updates DNS in GoDaddy (see [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt)).
 
 **First:** Complete [PREREQUISITES-VM-MIGRATION.md](PREREQUISITES-VM-MIGRATION.md) (GCP project, billing, APIs, credentials).
 
@@ -25,7 +25,7 @@ Use Console or gcloud.
 1. Go to [Google Cloud Console](https://console.cloud.google.com) → your project.
 2. **Compute Engine** → **VM instances** → **Create Instance**.
 3. Set:
-   - **Name:** e.g. `silmaril-vm`.
+   - **Name:** e.g. `nexis-vm`.
    - **Region:** e.g. `us-central1` (or your preferred region).
    - **Machine type:** e.g. `e2-medium` (2 vCPU, 4 GB) or larger if you need more for MLend.
    - **Boot disk:** e.g. Ubuntu 22.04 LTS, 20–30 GB.
@@ -37,7 +37,7 @@ Use Console or gcloud.
 ```bash
 export PROJECT_ID=your-project-id
 export ZONE=us-central1-a
-export VM_NAME=silmaril-vm
+export VM_NAME=nexis-vm
 
 gcloud compute instances create "$VM_NAME" \
   --project="$PROJECT_ID" \
@@ -55,18 +55,18 @@ So the VM’s public IP does not change after restarts, and the client configure
 
 1. **Compute Engine** → **VM instances** → click the VM name.
 2. Under **Networking**, click the default **External IP** (or the pencil icon).
-3. Change type from **Ephemeral** to **Static**, set a name (e.g. `silmaril-ip`), **Reserve**.
+3. Change type from **Ephemeral** to **Static**, set a name (e.g. `nexis-ip`), **Reserve**.
 4. Copy the **External IP** (e.g. `34.123.45.67`). This is the IP the client will put in GoDaddy.
 
 **gcloud (alternative)**
 
 ```bash
 # Create static IP
-gcloud compute addresses create silmaril-ip --region=us-central1
+gcloud compute addresses create nexis-ip --region=us-central1
 
 # Attach to VM (stop VM first if it’s running)
-gcloud compute instances delete-access-config silmaril-vm --access-config-name="external-nat" --zone=us-central1-a
-gcloud compute instances add-access-config silmaril-vm --address=$(gcloud compute addresses describe silmaril-ip --region=us-central1 --format='get(address)') --zone=us-central1-a
+gcloud compute instances delete-access-config nexis-vm --access-config-name="external-nat" --zone=us-central1-a
+gcloud compute instances add-access-config nexis-vm --address=$(gcloud compute addresses describe nexis-ip --region=us-central1 --format='get(address)') --zone=us-central1-a
 ```
 
 ---
@@ -113,7 +113,7 @@ If your VM has tags `http-server` and `https-server`, it will accept traffic on 
 2. Or from your machine:
 
    ```bash
-   gcloud compute ssh silmaril-vm --zone=us-central1-a --project=your-project-id
+   gcloud compute ssh nexis-vm --zone=us-central1-a --project=your-project-id
    ```
 
 3. On the VM, install Docker (and Docker Compose plugin):
@@ -141,7 +141,7 @@ If your VM has tags `http-server` and `https-server`, it will accept traffic on 
 
 ---
 
-## 5. Deploy Silmaril on the VM (Docker + reverse proxy)
+## 5. Deploy Nexis on the VM (Docker + reverse proxy)
 
 Follow the migration doc for the actual app and env:
 
@@ -149,13 +149,13 @@ Follow the migration doc for the actual app and env:
 
 Summary of what you do on the VM:
 
-1. **Clone the repo** (or copy the code) to the VM, e.g. `/opt/silmaril` or `~/silmaril`.
-2. **Create production env file** (e.g. `/etc/opt/silmaril/prod.env`) from the sample in the migration doc. Set:
-   - `FRONTEND_URL=https://silmaril.cc`
-   - `API_PUBLIC_URL=https://silmaril.cc/api`
+1. **Clone the repo** (or copy the code) to the VM, e.g. `/opt/nexis` or `~/nexis`.
+2. **Create production env file** (e.g. `/etc/opt/nexis/prod.env`) from the sample in the migration doc. Set:
+   - `FRONTEND_URL=https://nexis.example.com`
+   - `API_PUBLIC_URL=https://nexis.example.com/api`
    - Database, JWT, Google, Drive/Sheets, etc.
 3. **Build or pull images** (backend, mlend, frontend). For frontend, build with:
-   - `VITE_API_URL=https://silmaril.cc/api`
+   - `VITE_API_URL=https://nexis.example.com/api`
    - `VITE_GOOGLE_CLIENT_ID=...`
 4. **Run migrations:**  
    `docker compose run --rm backend npm run migrate-and-seed:prod`
@@ -166,13 +166,13 @@ Summary of what you do on the VM:
    - TLS: use **Let’s Encrypt** (e.g. `certbot --nginx` for Nginx, or Caddy’s automatic HTTPS).
    - Route `/` to frontend container, `/api` to backend container.
 7. **Open the app:**  
-   After DNS has propagated, https://silmaril.cc should serve the app.
+   After DNS has propagated, https://nexis.example.com should serve the app.
 
 ---
 
 ## 6. SSL (HTTPS) with Let’s Encrypt
 
-The client points **silmaril.cc** to your VM’s static IP. You then get a certificate on the VM.
+The client points **nexis.example.com** to your VM’s static IP. You then get a certificate on the VM.
 
 **Option A – Certbot + Nginx (common)**
 
@@ -180,10 +180,10 @@ The client points **silmaril.cc** to your VM’s static IP. You then get a certi
    ```bash
    sudo apt-get install -y nginx certbot python3-certbot-nginx
    ```
-2. Configure Nginx so that `server_name silmaril.cc www.silmaril.cc;` and root/API proxy point to your Docker frontend/backend (e.g. `proxy_pass http://127.0.0.1:8080` for frontend, `http://127.0.0.1:8000` for API).
-3. After DNS for silmaril.cc points to the VM:
+2. Configure Nginx so that `server_name nexis.example.com www.nexis.example.com;` and root/API proxy point to your Docker frontend/backend (e.g. `proxy_pass http://127.0.0.1:8080` for frontend, `http://127.0.0.1:8000` for API).
+3. After DNS for nexis.example.com points to the VM:
    ```bash
-   sudo certbot --nginx -d silmaril.cc -d www.silmaril.cc
+   sudo certbot --nginx -d nexis.example.com -d www.nexis.example.com
    ```
 4. Certbot will configure HTTPS and auto-renewal.
 
@@ -192,7 +192,7 @@ The client points **silmaril.cc** to your VM’s static IP. You then get a certi
 Caddy can obtain and renew Let’s Encrypt certs automatically. Example Caddyfile:
 
 ```text
-silmaril.cc, www.silmaril.cc {
+nexis.example.com, www.nexis.example.com {
   reverse_proxy frontend_container:8080
   handle /api/* {
     reverse_proxy backend_container:8000
@@ -213,8 +213,8 @@ silmaril.cc, www.silmaril.cc {
 | 3 | Ensure firewall allows **TCP 80** and **TCP 443** to the VM. |
 | 4 | SSH into VM, install **Docker** and **Docker Compose** (plugin). |
 | 5 | Deploy app per **[MIGRATION-SERVERLESS-TO-VM-DOCKER.md](MIGRATION-SERVERLESS-TO-VM-DOCKER.md)** (env file, images, compose, migrations). |
-| 6 | Install **Nginx or Caddy**, configure reverse proxy for `silmaril.cc` and `/api`. |
-| 7 | Run **Certbot** (or use Caddy) so **HTTPS** works for silmaril.cc. |
+| 6 | Install **Nginx or Caddy**, configure reverse proxy for `nexis.example.com` and `/api`. |
+| 7 | Run **Certbot** (or use Caddy) so **HTTPS** works for nexis.example.com. |
 | 8 | Send the **static IP** to the client and point them to **[GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt)**. |
 
-After the client updates DNS and it propagates, **https://silmaril.cc** will hit your VM and Nginx/Caddy will serve the app over HTTPS.
+After the client updates DNS and it propagates, **https://nexis.example.com** will hit your VM and Nginx/Caddy will serve the app over HTTPS.

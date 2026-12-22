@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from repo root (e.g. /opt/silmaril). Rewrites pitch_decks.file_url from GCS to local URLs.
+# Run from repo root (e.g. /opt/nexis). Rewrites pitch_decks.file_url from GCS to local URLs.
 set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"

@@ -32,7 +32,7 @@ describe('BRAND', () => {
   it('falls back to the current support address when SUPPORT_EMAIL is unset', () => {
     delete process.env.SUPPORT_EMAIL;
     const { BRAND } = loadBrand();
-    expect(BRAND.supportEmail).toBe('info@silmaril.cc');
+    expect(BRAND.supportEmail).toBe('info@nexis.example.com');
   });
 
   it('prefers SUPPORT_EMAIL when it is set', () => {
@@ -44,7 +44,7 @@ describe('BRAND', () => {
   it('falls back to the current website when FRONTEND_URL is unset', () => {
     delete process.env.FRONTEND_URL;
     const { BRAND } = loadBrand();
-    expect(BRAND.websiteUrl).toBe('https://silmaril.cc');
+    expect(BRAND.websiteUrl).toBe('https://nexis.example.com');
   });
 
   it('prefers FRONTEND_URL when it is set', () => {

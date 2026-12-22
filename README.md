@@ -184,10 +184,10 @@ the current values, because no Nexis domain is owned yet:
 
 | Variable | Side | Falls back to |
 |---|---|---|
-| `VITE_SUPPORT_EMAIL` | frontend | `info@silmaril.cc` |
-| `VITE_WEBSITE_URL` | frontend | `https://silmaril.cc` |
-| `SUPPORT_EMAIL` | backend | `info@silmaril.cc` |
-| `FRONTEND_URL` | backend | `https://silmaril.cc` |
+| `VITE_SUPPORT_EMAIL` | frontend | `info@nexis.example.com` |
+| `VITE_WEBSITE_URL` | frontend | `https://nexis.example.com` |
+| `SUPPORT_EMAIL` | backend | `info@nexis.example.com` |
+| `FRONTEND_URL` | backend | `https://nexis.example.com` |
 | `APP_LOGO_URL` | backend | `''` (logo in transactional emails) |
 
 Both modules resolve their environment values once, at load. That is correct
@@ -210,7 +210,7 @@ names. Renaming those is a separate, later phase.
 
 ## Directory Structure (Simplified)
 
-silmaril-ai/
+nexis/
 │
 ├── backend/          # NestJS API  
 ├── frontend/         # React + TypeScript UI  

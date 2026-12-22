@@ -1,7 +1,7 @@
 # 🚀 Local Startup Commands - Copy & Paste Ready
 
 **Date**: January 19, 2026  
-**Project**: Silmaril AI (investor_flow branch)  
+**Project**: Nexis AI (investor_flow branch)  
 **Status**: Ready to Start
 
 ---

@@ -74,7 +74,7 @@ Save, then restart again:
 sudo systemctl restart postgresql
 ```
 
-## 6. Create Silmaril user and database
+## 6. Create Nexis user and database
 
 ```bash
 export PGPASSWORD='YourNewPassword'

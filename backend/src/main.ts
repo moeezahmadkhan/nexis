@@ -25,7 +25,7 @@ async function bootstrap() {
   const staticOrigins = (
     process.env.ALLOWED_ORIGINS ||
     process.env.FRONTEND_URL ||
-    'https://silmaril.cc'
+    'https://nexis.example.com'
   )
     .split(',')
     .map((origin) => origin.trim())

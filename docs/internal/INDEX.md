@@ -1,6 +1,6 @@
-# 📋 INDEX - Silmaril AI Project Setup
+# 📋 INDEX - Nexis AI Project Setup
 
-**Project**: Silmaril AI (investor_flow branch)  
+**Project**: Nexis AI (investor_flow branch)  
 **Setup Date**: January 19, 2026  
 **Status**: ✅ Environment Configuration Complete
 

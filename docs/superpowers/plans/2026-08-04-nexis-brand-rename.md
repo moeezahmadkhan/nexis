@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace every user-visible occurrence of the Silmaril brand with Nexis, routed through two new brand-configuration modules, changing no application behavior.
+**Goal:** Replace every user-visible occurrence of the LegacyBrand brand with Nexis, routed through two new brand-configuration modules, changing no application behavior.
 
 **Architecture:** The 132 brand literals scattered across 32 files are collapsed into two single-source-of-truth modules — `frontend/src/config/brand.ts` and `backend/src/common/brand.ts`. A third module, `backend/src/mailer/email-theme.ts`, holds the email palette and shared header/footer markup that the nine HTML email templates currently duplicate. Every brand literal then becomes a reference. After this plan, a future rename touches three files.
 
@@ -12,9 +12,9 @@
 
 - Display name is exactly `Nexis`. Long form is exactly `Nexis AI`. Slug is `nexis`.
 - No behavior change. No feature added, removed, or altered. No API contract, route, or data-model change.
-- The domain `silmaril.cc` and the address `info@silmaril.cc` stay as **values** — no Nexis domain is owned yet. They move behind configuration but their current values are preserved as defaults.
+- The domain `legacybrand.cc` and the address `info@legacybrand.cc` stay as **values** — no Nexis domain is owned yet. They move behind configuration but their current values are preserved as defaults.
 - Do not touch Tier 3 infrastructure identifiers in this plan: `DEALX_*` env vars, `dealx_db`, `dealx_user`, GCP project/service/bucket names. Those are phase P6.
-- Do not touch the Google Sheet tab name `'Silmaril Dump'` in `backend/src/stats/stats.service.ts`. That is phase P6 and requires a formula migration.
+- Do not touch the Google Sheet tab name `'LegacyBrand Dump'` in `backend/src/stats/stats.service.ts`. That is phase P6 and requires a formula migration.
 - Do not change colors, layout, spacing, or component structure. Visual redesign is phases P3–P5.
 - The frontend has **no test runner installed**. Frontend verification is by `grep`, TypeScript compile, and production build — not by unit test. Do not add a test runner in this plan.
 - The backend has Jest configured (`npm test` in `backend/`). Backend modules in this plan are written test-first.
@@ -68,7 +68,7 @@ describe('BRAND', () => {
   it('falls back to the current support address when SUPPORT_EMAIL is unset', async () => {
     delete process.env.SUPPORT_EMAIL;
     const { BRAND } = await import('./brand');
-    expect(BRAND.supportEmail).toBe('info@silmaril.cc');
+    expect(BRAND.supportEmail).toBe('info@legacybrand.cc');
   });
 
   it('prefers SUPPORT_EMAIL when it is set', async () => {
@@ -80,7 +80,7 @@ describe('BRAND', () => {
   it('falls back to the current website when FRONTEND_URL is unset', async () => {
     delete process.env.FRONTEND_URL;
     const { BRAND } = await import('./brand');
-    expect(BRAND.websiteUrl).toBe('https://silmaril.cc');
+    expect(BRAND.websiteUrl).toBe('https://legacybrand.cc');
   });
 
   it('builds an RFC-shaped From header from the mail user', async () => {
@@ -112,15 +112,15 @@ Create `backend/src/common/brand.ts`:
 // Renaming the product should require editing this file and its
 // frontend counterpart (frontend/src/config/brand.ts) — nothing else.
 //
-// The silmaril.cc defaults are intentional: no Nexis domain is owned yet.
+// The legacybrand.cc defaults are intentional: no Nexis domain is owned yet.
 // Set SUPPORT_EMAIL / FRONTEND_URL in the environment to override them.
 
 export const BRAND = {
   name: 'Nexis',
   nameFull: 'Nexis AI',
   tagline: 'Structured startup deals for faster diligence',
-  supportEmail: process.env.SUPPORT_EMAIL || 'info@silmaril.cc',
-  websiteUrl: process.env.FRONTEND_URL || 'https://silmaril.cc',
+  supportEmail: process.env.SUPPORT_EMAIL || 'info@legacybrand.cc',
+  websiteUrl: process.env.FRONTEND_URL || 'https://legacybrand.cc',
   logoUrl: process.env.APP_LOGO_URL || '',
 } as const;
 
@@ -146,7 +146,7 @@ git commit -m "feat(brand): add backend brand configuration module
 
 Single source of truth for product name, tagline, support address, and
 website URL. Support address and website fall back to the current
-silmaril.cc values because no Nexis domain is owned yet; both are
+legacybrand.cc values because no Nexis domain is owned yet; both are
 overridable via SUPPORT_EMAIL and FRONTEND_URL.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
@@ -206,7 +206,7 @@ describe('emailHeader', () => {
   });
 
   it('does not mention the old brand', () => {
-    expect(emailHeader().toLowerCase()).not.toContain('silmaril');
+    expect(emailHeader().toLowerCase()).not.toContain('legacybrand');
   });
 });
 
@@ -222,7 +222,7 @@ describe('emailFooter', () => {
   });
 
   it('does not mention the old brand name', () => {
-    expect(emailFooter()).not.toContain('Silmaril');
+    expect(emailFooter()).not.toContain('LegacyBrand');
   });
 });
 
@@ -339,7 +339,7 @@ describe('MailerService branding', () => {
   beforeEach(() => {
     process.env.NODE_ENV = 'test';
     // Set both so the domain assertions below test configurability
-    // rather than the silmaril.cc fallback.
+    // rather than the legacybrand.cc fallback.
     process.env.SUPPORT_EMAIL = 'hello@example.com';
     process.env.FRONTEND_URL = 'https://example.com';
     process.env.APP_LOGO_URL = 'https://example.com/logo.png';
@@ -380,14 +380,14 @@ describe('MailerService branding', () => {
       signupUrl: 'https://example.com/signup',
     });
     const blob = JSON.stringify(sent[0]);
-    expect(blob.toLowerCase()).not.toContain('silmaril.cc');
-    expect(blob).not.toContain('Silmaril');
+    expect(blob.toLowerCase()).not.toContain('legacybrand.cc');
+    expect(blob).not.toContain('LegacyBrand');
   });
 
   it('leaves no trace of the old brand in the password reset email', async () => {
     await service.sendPasswordResetEmail('user@example.com', 'https://example.com/reset');
     const blob = JSON.stringify(sent[0]);
-    expect(blob).not.toContain('Silmaril');
+    expect(blob).not.toContain('LegacyBrand');
   });
 
   it('leaves no trace of the old brand in the co-founder invite', async () => {
@@ -399,7 +399,7 @@ describe('MailerService branding', () => {
       signupUrl: 'https://example.com/signup',
     });
     const blob = JSON.stringify(sent[0]);
-    expect(blob).not.toContain('Silmaril');
+    expect(blob).not.toContain('LegacyBrand');
   });
 });
 ```
@@ -415,7 +415,7 @@ arguments, `(toEmail: string, resetUrl: string)` (`mailer.service.ts:622`).
 cd backend && npm test -- mailer.service.spec
 ```
 
-Expected: FAIL — subject reads `...to join Silmaril`, `from` reads `"Silmaril"`.
+Expected: FAIL — subject reads `...to join LegacyBrand`, `from` reads `"LegacyBrand"`.
 
 - [ ] **Step 3: Add the imports**
 
@@ -432,7 +432,7 @@ There are exactly nine occurrences of the pattern below. Replace each:
 
 ```ts
 // before
-from: `"Silmaril" <${process.env.MAIL_USER}>`,
+from: `"LegacyBrand" <${process.env.MAIL_USER}>`,
 // after
 from: buildFrom(process.env.MAIL_USER),
 ```
@@ -441,7 +441,7 @@ Verify the count first and after:
 
 ```bash
 grep -c 'buildFrom(process.env.MAIL_USER)' backend/src/mailer/mailer.service.ts   # expect 9
-grep -c '"Silmaril"' backend/src/mailer/mailer.service.ts                          # expect 0
+grep -c '"LegacyBrand"' backend/src/mailer/mailer.service.ts                          # expect 0
 ```
 
 - [ ] **Step 5: Replace the nine logo header blocks**
@@ -450,7 +450,7 @@ Nine occurrences of the pattern below. Replace each:
 
 ```ts
 // before
-<img src="${LOGO_URL}" alt="Silmaril" style="height:24px;display:block" />
+<img src="${LOGO_URL}" alt="LegacyBrand" style="height:24px;display:block" />
 // after
 ${emailHeader()}
 ```
@@ -463,7 +463,7 @@ Eight occurrences of the HTML footer. Replace each:
 
 ```ts
 // before
-<a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">Silmaril</a> • Structured startup deals for faster diligence
+<a href="${WEBSITE_URL}" style="color:#98A2B3;text-decoration:none;">LegacyBrand</a> • Structured startup deals for faster diligence
 // after
 ${emailFooter()}
 ```
@@ -473,7 +473,7 @@ In each plaintext array, replace the trailing pair:
 ```ts
 // before
 WEBSITE_URL,
-"Silmaril • Structured startup deals for faster diligence",
+"LegacyBrand • Structured startup deals for faster diligence",
 // after
 ...plainTextFooter(),
 ```
@@ -489,28 +489,28 @@ const SUPPORT_EMAIL = BRAND.supportEmail;
 const WEBSITE_URL = BRAND.websiteUrl;
 ```
 
-This changes behavior in one intentional way: an unset `SUPPORT_EMAIL` previously rendered the literal string `undefined` into emails, and now renders `info@silmaril.cc`. That is a bug fix, not a regression.
+This changes behavior in one intentional way: an unset `SUPPORT_EMAIL` previously rendered the literal string `undefined` into emails, and now renders `info@legacybrand.cc`. That is a bug fix, not a regression.
 
 - [ ] **Step 7: Replace the remaining prose occurrences**
 
 Search for what is left and replace each with `${BRAND.name}`:
 
 ```bash
-grep -n 'Silmaril' backend/src/mailer/mailer.service.ts
+grep -n 'LegacyBrand' backend/src/mailer/mailer.service.ts
 ```
 
 Expected remaining hits are subject lines and body copy, for example:
 
 ```ts
 // before
-const subject = `An investor has nominated ${safeStartup} to join Silmaril`;
+const subject = `An investor has nominated ${safeStartup} to join LegacyBrand`;
 // after
 const subject = `An investor has nominated ${safeStartup} to join ${BRAND.name}`;
 ```
 
 ```ts
 // before
-`An investor is using Silmaril for due diligence on ${startupTrim}. We’ve created your deal page and just need a few details.`,
+`An investor is using LegacyBrand for due diligence on ${startupTrim}. We’ve created your deal page and just need a few details.`,
 // after
 `An investor is using ${BRAND.name} for due diligence on ${startupTrim}. We’ve created your deal page and just need a few details.`,
 ```
@@ -552,7 +552,7 @@ Expected: PASS, all three suites.
 - [ ] **Step 10: Verify no brand literal survives and the project compiles**
 
 ```bash
-grep -ci silmaril backend/src/mailer/mailer.service.ts   # expect 0
+grep -ci legacybrand backend/src/mailer/mailer.service.ts   # expect 0
 cd backend && npx tsc --noEmit
 ```
 
@@ -597,12 +597,12 @@ In `backend/src/main.ts`, add `import { BRAND } from './common/brand';` to the i
 
 ```ts
 // before
-.setTitle('Silmaril API')
+.setTitle('LegacyBrand API')
 // after
 .setTitle(`${BRAND.name} API`)
 ```
 
-Leave line 25 (`'https://silmaril.cc'` CORS fallback) alone — that is a live value, phase P6.
+Leave line 25 (`'https://legacybrand.cc'` CORS fallback) alone — that is a live value, phase P6.
 
 - [ ] **Step 2: Update the support address in the user-facing error**
 
@@ -610,7 +610,7 @@ In `backend/src/pitch-deck/pitch-deck.service.ts`, add `import { BRAND } from '.
 
 ```ts
 // before
-'You are already associated with another startup. Managing multiple startups is not supported yet. Please reach out to the support team (info@silmaril.cc) for any assistance.',
+'You are already associated with another startup. Managing multiple startups is not supported yet. Please reach out to the support team (info@legacybrand.cc) for any assistance.',
 // after
 `You are already associated with another startup. Managing multiple startups is not supported yet. Please reach out to the support team (${BRAND.supportEmail}) for any assistance.`,
 ```
@@ -619,7 +619,7 @@ Note the change from single quotes to a template literal.
 
 - [ ] **Step 3: Update comments and scripts**
 
-Replace the word `Silmaril` with `Nexis` in:
+Replace the word `LegacyBrand` with `Nexis` in:
 - `backend/src/common/country-names.ts:3` — comment text only
 - `backend/scripts/batch-extract-decks.ts` — 2 occurrences
 - `backend/scripts/test-email-triggers.ts` — 1 occurrence
@@ -631,7 +631,7 @@ These are comments and log strings. Do not introduce a `BRAND` import into the s
 
 ```bash
 cd backend
-grep -rni silmaril src/ scripts/ test-mail.js | grep -v 'stats.service.ts' | grep -v 'main.ts:25'
+grep -rni legacybrand src/ scripts/ test-mail.js | grep -v 'stats.service.ts' | grep -v 'main.ts:25'
 npx tsc --noEmit
 npm test
 ```
@@ -675,7 +675,7 @@ Create `frontend/src/config/brand.ts`:
 // Single source of truth for product branding in the web app.
 // Backend counterpart: backend/src/common/brand.ts — keep the two in sync.
 //
-// The silmaril.cc default is intentional: no Nexis domain is owned yet.
+// The legacybrand.cc default is intentional: no Nexis domain is owned yet.
 // Set VITE_SUPPORT_EMAIL / VITE_WEBSITE_URL to override.
 
 export const BRAND = {
@@ -683,8 +683,8 @@ export const BRAND = {
   nameFull: 'Nexis AI',
   tagline: 'The central hub connecting parsing engines and application backends.',
   sidebarSubtitle: 'Portfolio Management',
-  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || 'info@silmaril.cc',
-  websiteUrl: import.meta.env.VITE_WEBSITE_URL || 'https://silmaril.cc',
+  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || 'info@legacybrand.cc',
+  websiteUrl: import.meta.env.VITE_WEBSITE_URL || 'https://legacybrand.cc',
   logoMark: '/logo1.png',
 } as const;
 ```
@@ -706,7 +706,7 @@ git add frontend/src/config/brand.ts
 git commit -m "feat(brand): add frontend brand configuration module
 
 Mirrors backend/src/common/brand.ts. Support address and website fall
-back to the current silmaril.cc values because no Nexis domain is owned
+back to the current legacybrand.cc values because no Nexis domain is owned
 yet; both are overridable via VITE_SUPPORT_EMAIL and VITE_WEBSITE_URL.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
@@ -789,7 +789,7 @@ Every class name is preserved verbatim. Only the four brand values change.
 
 ```bash
 cd frontend
-grep -i silmaril index.html src/components/AppSidebar.tsx
+grep -i legacybrand index.html src/components/AppSidebar.tsx
 npx tsc --noEmit
 npm run build
 ```
@@ -980,10 +980,10 @@ We’ve sent a connection request in {BRAND.name}. You can manage it from your C
 - [ ] **Step 3: Verify no brand literal survives**
 
 ```bash
-cd frontend && grep -rni silmaril src/
+cd frontend && grep -rni legacybrand src/
 ```
 
-Expected: no output. If `config/brand.ts` shows up, that is the intended `silmaril.cc` fallback — confirm the hit is only on that line and only in that file.
+Expected: no output. If `config/brand.ts` shows up, that is the intended `legacybrand.cc` fallback — confirm the hit is only on that line and only in that file.
 
 - [ ] **Step 4: Verify the build**
 
@@ -1020,7 +1020,7 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
 
 **Files:**
 - Create: `frontend/public/logo1.png` (replace), `frontend/public/logo.png` (replace), `frontend/public/og-image.png` (replace), `frontend/public/favicon.ico` (replace), `frontend/public/favicon-16x16.png` (replace), `frontend/public/favicon-32x32.png` (replace)
-- Delete: `frontend/public/dealx.svg`, `frontend/public/logo2.png`, `frontend/public/silmaril_logo_wo_text.png`
+- Delete: `frontend/public/dealx.svg`, `frontend/public/logo2.png`, `frontend/public/legacybrand_logo_wo_text.png`
 
 **Interfaces:**
 - Consumes: `BRAND.logoMark` from Task 5 — the only component reference to a logo file.
@@ -1032,7 +1032,7 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
 
 ```bash
 cd frontend
-grep -rn "logo1.png\|logo.png\|logo2.png\|silmaril_logo_wo_text\|dealx.svg\|og-image" src/ index.html
+grep -rn "logo1.png\|logo.png\|logo2.png\|legacybrand_logo_wo_text\|dealx.svg\|og-image" src/ index.html
 ```
 
 Expected: exactly two hits — `src/config/brand.ts` (`/logo1.png`) and `index.html` (`/og-image.png`). Everything else in `public/` is orphaned.
@@ -1040,10 +1040,10 @@ Expected: exactly two hits — `src/config/brand.ts` (`/logo1.png`) and `index.h
 - [ ] **Step 2: Delete the orphaned assets**
 
 ```bash
-cd frontend/public && rm dealx.svg logo2.png silmaril_logo_wo_text.png
+cd frontend/public && rm dealx.svg logo2.png legacybrand_logo_wo_text.png
 ```
 
-These total 2.4 MB and nothing references them. `dealx.svg` is 197 KB of dead weight from the pre-Silmaril name.
+These total 2.4 MB and nothing references them. `dealx.svg` is 197 KB of dead weight from the pre-LegacyBrand name.
 
 - [ ] **Step 3: Replace the referenced assets**
 
@@ -1067,10 +1067,10 @@ Confirm in the browser: the tab icon is the Nexis favicon, and the collapsed sid
 
 ```bash
 git add frontend/public
-git commit -m "feat(brand): replace Silmaril logo and favicon assets with Nexis
+git commit -m "feat(brand): replace LegacyBrand logo and favicon assets with Nexis
 
 Also removes three orphaned assets totalling 2.4 MB: dealx.svg (from the
-pre-Silmaril name), logo2.png, and silmaril_logo_wo_text.png. Nothing in
+pre-LegacyBrand name), logo2.png, and legacybrand_logo_wo_text.png. Nothing in
 src/ or index.html referenced any of them.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
@@ -1083,7 +1083,7 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
 **Files:**
 - Modify: `README.md`
 - Modify: `scripts/start.sh:3`, `scripts/stop.sh:3,6`
-- Modify: `docs/GCP-VM-SETUP-FOR-SILMARIL.md` and other `docs/` files containing the old name
+- Modify: `docs/GCP-VM-SETUP-FOR-LEGACYBRAND.md` and other `docs/` files containing the old name
 
 **Interfaces:**
 - Consumes: nothing.
@@ -1093,7 +1093,7 @@ Note: `scripts/deploy-frontend.sh`, `scripts/quick-update.sh`, `scripts/prod-con
 
 - [ ] **Step 1: Update the README**
 
-Replace the heading and prose occurrences of `Silmaril` with `Nexis`. Leave every command, port, path, database name (`dealx_user`, `dealx_db`), and URL exactly as written — those are still accurate.
+Replace the heading and prose occurrences of `LegacyBrand` with `Nexis`. Leave every command, port, path, database name (`dealx_user`, `dealx_db`), and URL exactly as written — those are still accurate.
 
 Add a short section documenting the new configuration surface:
 
@@ -1110,10 +1110,10 @@ to the current values, because no Nexis domain is owned yet:
 
 | Variable | Side | Falls back to |
 |---|---|---|
-| `VITE_SUPPORT_EMAIL` | frontend | `info@silmaril.cc` |
-| `VITE_WEBSITE_URL` | frontend | `https://silmaril.cc` |
-| `SUPPORT_EMAIL` | backend | `info@silmaril.cc` |
-| `FRONTEND_URL` | backend | `https://silmaril.cc` |
+| `VITE_SUPPORT_EMAIL` | frontend | `info@legacybrand.cc` |
+| `VITE_WEBSITE_URL` | frontend | `https://legacybrand.cc` |
+| `SUPPORT_EMAIL` | backend | `info@legacybrand.cc` |
+| `FRONTEND_URL` | backend | `https://legacybrand.cc` |
 | `APP_LOGO_URL` | backend | `''` (email logo) |
 ```
 
@@ -1129,17 +1129,17 @@ echo "🛑 Stopping Nexis services..."
 - [ ] **Step 3: Update the docs directory**
 
 ```bash
-grep -rli silmaril docs/
+grep -rli legacybrand docs/
 ```
 
-Replace prose occurrences with `Nexis`. Do **not** rewrite GCP project names, service names, bucket names, or hostnames inside those documents — they describe infrastructure that still carries the old identifiers until P6. Rename `docs/GCP-VM-SETUP-FOR-SILMARIL.md` to `docs/GCP-VM-SETUP-FOR-NEXIS.md` with `git mv`.
+Replace prose occurrences with `Nexis`. Do **not** rewrite GCP project names, service names, bucket names, or hostnames inside those documents — they describe infrastructure that still carries the old identifiers until P6. Rename `docs/GCP-VM-SETUP-FOR-LEGACYBRAND.md` to `docs/GCP-VM-SETUP-FOR-NEXIS.md` with `git mv`.
 
 Leave `docs/superpowers/specs/2026-08-04-nexis-rebrand-design.md` untouched — it documents the old names deliberately.
 
 - [ ] **Step 4: Verify the excluded set is exactly what you expect**
 
 ```bash
-grep -rli silmaril --exclude-dir=node_modules --exclude-dir=.git . 
+grep -rli legacybrand --exclude-dir=node_modules --exclude-dir=.git . 
 ```
 
 Expected remaining files, and nothing else:
@@ -1209,7 +1209,7 @@ Anything that behaved a certain way before must behave identically now. This pla
 - [ ] **Step 4: Confirm the brand surface is clean**
 
 ```bash
-grep -rli silmaril --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist .
+grep -rli legacybrand --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist .
 ```
 
 Expected: only the P6-deferred list from Task 9 Step 4.
@@ -1238,4 +1238,4 @@ Each of the following gets its own plan, written after this one ships:
 - **P3 — Theme foundation.** `darkMode: "media"` to `"class"`, splitting `index.css` `:root` into light and dark blocks, converting the 18 literal-hex colors in `tailwind.config.ts` to CSS-variable references, mounting the missing `next-themes` `ThemeProvider`, adding a theme toggle, clearing the 39 arbitrary hex classes, and re-auditing the 51 `dark:` variants.
 - **P4 — Design language.** New palette in both modes, type scale, spacing, radii, elevation, and restyling the shared shadcn primitives.
 - **P5 — Page redesign.** Behavior-contract-first redesign of 28 pages, including splitting `NewDeal.tsx` (2,388 lines), `Editors.tsx` (1,928), `DealDetail.tsx` (1,611), and `Signup.tsx` (1,483).
-- **P6 — Infrastructure rename.** `DEALX_*` to `NEXIS_*`, `dealx_db` to `nexis_db_dev`, the GCP project and service rename, and the `'Silmaril Dump'` sheet tab migration.
+- **P6 — Infrastructure rename.** `DEALX_*` to `NEXIS_*`, `dealx_db` to `nexis_db_dev`, the GCP project and service rename, and the `'LegacyBrand Dump'` sheet tab migration.

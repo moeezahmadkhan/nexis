@@ -20,9 +20,9 @@ This document lists features (from the README and codebase) and what you need fo
 
 | Feature | Backend route / behaviour | How to test | Notes for proper testing |
 |--------|----------------------------|-------------|---------------------------|
-| **Email/password login** | `POST /api/auth/login` | Login page → email + password | Works on any origin (localhost, IP, silmaril.cc). |
+| **Email/password login** | `POST /api/auth/login` | Login page → email + password | Works on any origin (localhost, IP, nexis.example.com). |
 | **Email/password signup** | `POST /api/auth/signup` | Signup page → create account | Same as above. |
-| **Google Sign-In** | `POST /api/auth/google` | “Continue with Google” | **Requires** origin in Google Cloud **Authorized JavaScript origins** (e.g. `https://silmaril.cc`, `https://www.silmaril.cc`). **Does not work** on bare IP (e.g. `http://34.69.63.224`) – Google rejects IPs. |
+| **Google Sign-In** | `POST /api/auth/google` | “Continue with Google” | **Requires** origin in Google Cloud **Authorized JavaScript origins** (e.g. `https://nexis.example.com`, `https://www.nexis.example.com`). **Does not work** on bare IP (e.g. `http://34.69.63.224`) – Google rejects IPs. |
 | **Forgot password** | `POST /api/auth/forgot-password` | Forgot password link → email | Needs mail configured (MAIL_USER, MAIL_PASS) in backend. |
 | **Reset password** | `POST /api/auth/reset-password` | Link from email → new password | Same mail requirement. |
 | **Change password** | `POST /api/auth/change-password` | In-app (logged in) | JWT required. |
@@ -177,7 +177,7 @@ This document lists features (from the README and codebase) and what you need fo
 | **Postgres** with DB created and migrated | Backend persistence. |
 | **Seeded data** (sectors, optional test users) | Sectors; quick login with test@founder.com etc. |
 | **Test users** (founder, investor, admin) | Test role-specific flows (deals, connections, stats, admin). |
-| **Google OAuth** (Authorized JavaScript origins) | **Google Sign-In** – only works on **domains** (e.g. `https://silmaril.cc`), **not** on raw IP. |
+| **Google OAuth** (Authorized JavaScript origins) | **Google Sign-In** – only works on **domains** (e.g. `https://nexis.example.com`), **not** on raw IP. |
 | **Mail config** (MAIL_USER, MAIL_PASS) | Forgot password, reset password, and any email notifications. |
 | **OpenAI API key** (in MLend) | Deal parsing, scoring, summaries. |
 | **Google Drive/Sheets** (if testing dataroom/sync) | Dataroom sync and Drive-backed features. |
@@ -190,7 +190,7 @@ This document lists features (from the README and codebase) and what you need fo
 2. **Login:** Email/password with a test user (e.g. `test@founder.com` / `password123` if seeded).
 3. **Deals:** Open Deals → open one deal → check Overview, Dataroom, Analytics.
 4. **Dataroom:** As founder, set “Sync your dataroom” URL (or confirm “Not set” and request access as investor).
-5. **Google Sign-In:** Only on **https://silmaril.cc** (or your domain), not on `http://34.69.63.224`.
+5. **Google Sign-In:** Only on **https://nexis.example.com** (or your domain), not on `http://34.69.63.224`.
 
 ---
 

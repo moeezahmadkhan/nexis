@@ -20,8 +20,8 @@ dotenv.config();
 // Production Configuration (Fallbacks from research)
 const PROD_CONFIG = {
     // These should ideally be in .env but providing fallbacks for convenience
-    BACKEND_URL: process.env.BACKEND_URL || "https://silmaril-backend-711505121487.us-central1.run.app",
-    ML_API_URL: process.env.ML_API_URL || "https://silmaril-mlend-711505121487.us-central1.run.app",
+    BACKEND_URL: process.env.BACKEND_URL || "https://nexis-backend-711505121487.us-central1.run.app",
+    ML_API_URL: process.env.ML_API_URL || "https://nexis-mlend-711505121487.us-central1.run.app",
     ML_CALLBACK_SECRET: process.env.ML_CALLBACK_SECRET || "",
 };
 

@@ -1,8 +1,8 @@
 ================================================================================
-  GODADDY DNS SETUP FOR SILMARIL.CC (Point domain to the new VM)
+  GODADDY DNS SETUP FOR NEXIS.EXAMPLE.COM (Point domain to the new VM)
 ================================================================================
 
-This guide is for the person who manages the GoDaddy account for silmaril.cc.
+This guide is for the person who manages the GoDaddy account for nexis.example.com.
 You will point the domain to the new server (VM) by changing DNS settings.
 No technical experience needed—just follow the steps in order.
 
@@ -12,9 +12,9 @@ BEFORE YOU START
 
 You will need:
   1. Your GoDaddy username and password (to sign in at godaddy.com).
-  2. The VM IP address to point silmaril.cc to:
+  2. The VM IP address to point nexis.example.com to:
 
-     >>>  POINT silmaril.cc TO THIS IP:  34.69.63.224  <<<
+     >>>  POINT nexis.example.com TO THIS IP:  34.69.63.224  <<<
 
      In the GoDaddy A record for "@", enter exactly: 34.69.63.224
      (No spaces, no "http://" — just the four numbers and dots above.)
@@ -29,18 +29,18 @@ STEP 1: Sign in to GoDaddy
   4. Enter your GoDaddy username/email and password, then sign in.
 
 --------------------------------------------------------------------------------
-STEP 2: Open your domain (silmaril.cc)
+STEP 2: Open your domain (nexis.example.com)
 --------------------------------------------------------------------------------
 
   1. After signing in, click your name or profile icon (top right).
   2. Click "My Products".
-  3. Find "silmaril.cc" in the list of domains.
-  4. Click "DNS" next to silmaril.cc (or click silmaril.cc, then look for "DNS" or "Manage DNS").
+  3. Find "nexis.example.com" in the list of domains.
+  4. Click "DNS" next to nexis.example.com (or click nexis.example.com, then look for "DNS" or "Manage DNS").
 
      If you see "Manage" instead of "DNS":
-     - Click "Manage" next to silmaril.cc.
+     - Click "Manage" next to nexis.example.com.
      - On the next page, look for "DNS" or "Manage DNS" or "Nameservers" and click it.
-     - You want to open the "DNS Management" or "DNS Records" page for silmaril.cc.
+     - You want to open the "DNS Management" or "DNS Records" page for nexis.example.com.
 
 --------------------------------------------------------------------------------
 STEP 3: Add or edit the A record (main website address)
@@ -49,9 +49,9 @@ STEP 3: Add or edit the A record (main website address)
 On the DNS page you will see a table of "Records". You need an "A" record that
 points the domain to the VM IP address.
 
-  OPTION A — If there is already an "A" record for the name "@" (or "silmaril.cc"):
+  OPTION A — If there is already an "A" record for the name "@" (or "nexis.example.com"):
 
-    1. Find the row where Type = "A" and Name = "@" (or blank, or "silmaril.cc").
+    1. Find the row where Type = "A" and Name = "@" (or blank, or "nexis.example.com").
     2. Click "Edit" (or the pencil icon) on that row.
     3. In the "Value" or "Points to" or "Data" field, delete the old value.
     4. Enter the VM IP address you wrote down (e.g. 123.45.67.89).
@@ -62,30 +62,30 @@ points the domain to the VM IP address.
 
     1. Click "Add" or "Add Record" or "Add New Record".
     2. Choose Type: "A".
-    3. Name: enter "@" (this means the main domain silmaril.cc).
+    3. Name: enter "@" (this means the main domain nexis.example.com).
     4. Value / Points to / Data: enter the VM IP address (e.g. 123.45.67.89).
     5. TTL: leave default (e.g. 600 seconds or 1 Hour).
     6. Click "Save".
 
-  Result: When someone types https://silmaril.cc in the browser, the domain
+  Result: When someone types https://nexis.example.com in the browser, the domain
   will point to your new server (VM).
 
 --------------------------------------------------------------------------------
-STEP 4 (Optional): Point "www.silmaril.cc" to the same server
+STEP 4 (Optional): Point "www.nexis.example.com" to the same server
 --------------------------------------------------------------------------------
 
-If you want https://www.silmaril.cc to work as well:
+If you want https://www.nexis.example.com to work as well:
 
   1. Look for a record with Type "CNAME" and Name "www".
   2. If it exists:
        - Edit it.
-       - Set "Value" or "Points to" to:  silmaril.cc
+       - Set "Value" or "Points to" to:  nexis.example.com
        - Save.
   3. If it does not exist:
        - Add new record.
        - Type: CNAME
        - Name: www
-       - Value / Points to: silmaril.cc
+       - Value / Points to: nexis.example.com
        - Save.
 
   (If your technician said to use an A record for "www" with the same IP
@@ -105,9 +105,9 @@ SUMMARY CHECKLIST
 --------------------------------------------------------------------------------
 
   [ ] Logged in at godaddy.com
-  [ ] Opened DNS management for silmaril.cc
+  [ ] Opened DNS management for nexis.example.com
   [ ] Set the "A" record for "@" to the VM IP address: 34.69.63.224
-  [ ] (Optional) Set "www" to point to silmaril.cc (CNAME) or to the VM IP (A)
+  [ ] (Optional) Set "www" to point to nexis.example.com (CNAME) or to the VM IP (A)
   [ ] Saved all changes
 
 --------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ NEED HELP?
 
   - If you cannot find "DNS" or "Manage DNS", go to:
     https://dcc.godaddy.com/
-    and select silmaril.cc, then look for DNS or DNS Records.
+    and select nexis.example.com, then look for DNS or DNS Records.
 
   - If the page layout looks different, look for any link or tab that says
     "DNS", "DNS Management", or "DNS Records" for your domain.

@@ -248,7 +248,7 @@ export class StatsService {
     }
 
     // Resolves an ISO alpha-2 country code (e.g. 'GB') to the same full English
-    // name the Silmaril UI displays (e.g. 'United Kingdom'). Source of truth is
+    // name the Nexis UI displays (e.g. 'United Kingdom'). Source of truth is
     // frontend/src/lib/country_codes.ts, mirrored at @/src/common/country-names.
     // Returns '' for null/empty inputs so the exporter's "skip empty" rule leaves
     // manual entries untouched. If a code isn't in the map (very rare — would mean
@@ -600,10 +600,10 @@ export class StatsService {
             const doc = new GoogleSpreadsheet(sheetId, authClient as any);
             await doc.loadInfo();
 
-            // 2.1) Maintain the 'Silmaril Dump' tab atomically to prevent VLOOKUP flickering
-            let dumpSheet = doc.sheetsByTitle['Silmaril Dump'];
+            // 2.1) Maintain the 'Nexis Dump' tab atomically to prevent VLOOKUP flickering
+            let dumpSheet = doc.sheetsByTitle['Nexis Dump'];
             if (!dumpSheet) {
-                dumpSheet = await doc.addSheet({ title: 'Silmaril Dump' });
+                dumpSheet = await doc.addSheet({ title: 'Nexis Dump' });
             }
 
             // deduplicate headers to prevent duplicate header errors in google-spreadsheet
@@ -675,18 +675,18 @@ export class StatsService {
 
             await dumpSheet.saveUpdatedCells();
 
-            // Silmaril data is maintained ONLY in the 'Silmaril Dump' tab. Writing it
+            // Nexis data is maintained ONLY in the 'Nexis Dump' tab. Writing it
             // into the main tracker tab (row updates + new-deal appends) is opt-in via
             // env, so AngelSchool's front page stays clean unless they explicitly want
             // the auto-populated tracker. Set ANGELSCHOOL_WRITE_MAIN_TAB=true to enable.
             const writeMainTab = process.env.ANGELSCHOOL_WRITE_MAIN_TAB === 'true';
             if (!writeMainTab) {
                 this.log.log(
-                    `✅ AngelSchool: Silmaril Dump updated with ${dumpRows.length} row(s); main tab "${tabTitle}" left untouched (set ANGELSCHOOL_WRITE_MAIN_TAB=true to populate it)`,
+                    `✅ AngelSchool: Nexis Dump updated with ${dumpRows.length} row(s); main tab "${tabTitle}" left untouched (set ANGELSCHOOL_WRITE_MAIN_TAB=true to populate it)`,
                 );
                 return {
                     ok: true,
-                    message: `Silmaril Dump updated: ${dumpRows.length} rows. Main tab "${tabTitle}" untouched.`,
+                    message: `Nexis Dump updated: ${dumpRows.length} rows. Main tab "${tabTitle}" untouched.`,
                     updated: 0,
                     appended: 0,
                     count: byName.size,
@@ -850,8 +850,8 @@ export class StatsService {
 
     private getVLookupFormula(rowIndex: number, colIndex: number): string {
         const sheetsRow = rowIndex + 1; // 1-based row number
-        const sheetsCol = colIndex + 1; // 1-based column index in Silmaril Dump
-        return `=IFERROR(VLOOKUP($A${sheetsRow}, 'Silmaril Dump'!$A:$ZZ, ${sheetsCol}, FALSE), "")`;
+        const sheetsCol = colIndex + 1; // 1-based column index in Nexis Dump
+        return `=IFERROR(VLOOKUP($A${sheetsRow}, 'Nexis Dump'!$A:$ZZ, ${sheetsCol}, FALSE), "")`;
     }
 
     private getEffectiveAnnualRevenueRange(s: Startup): string {

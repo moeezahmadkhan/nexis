@@ -7,7 +7,7 @@ If a founder sees "0 Deals" but gets "Only one founder deal can be active at a t
 On the VM:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 git pull
 docker compose build backend && docker compose up -d backend
 ```

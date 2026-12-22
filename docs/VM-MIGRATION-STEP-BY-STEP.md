@@ -1,21 +1,21 @@
-# Silmaril VM migration: complete step-by-step guide
+# Nexis VM migration: complete step-by-step guide
 
-Follow these steps **in order** to run Silmaril on a GCP VM and serve it at **https://silmaril.cc**. No branching—do Step 1, then Step 2, and so on.
+Follow these steps **in order** to run Nexis on a GCP VM and serve it at **https://nexis.example.com**. No branching—do Step 1, then Step 2, and so on.
 
 **Assumptions**
 
-- GCP project **Silmaril Prod** (ID: `silmaril-prod`) is selected in the console.
+- GCP project **Nexis Prod** (ID: `nexis-prod`) is selected in the console.
 - **Compute Engine API** is enabled for that project.
-- Domain **silmaril.cc** is owned (e.g. on GoDaddy). The client will add the A record once you send the VM’s static IP.
+- Domain **nexis.example.com** is owned (e.g. on GoDaddy). The client will add the A record once you send the VM’s static IP.
 - You have gathered credentials (see [PREREQUISITES-VM-MIGRATION.md](PREREQUISITES-VM-MIGRATION.md)).
 
 ---
 
 ## Step 1: Confirm project and billing
 
-1. In [Google Cloud Console](https://console.cloud.google.com), ensure the project dropdown shows **Silmaril Prod**.
+1. In [Google Cloud Console](https://console.cloud.google.com), ensure the project dropdown shows **Nexis Prod**.
 2. Go to **Billing** (search “Billing” in the top bar or use the menu).
-3. Confirm a billing account is **linked** to **Silmaril Prod**. If not, link one (required for Compute Engine).
+3. Confirm a billing account is **linked** to **Nexis Prod**. If not, link one (required for Compute Engine).
 
 ---
 
@@ -24,7 +24,7 @@ Follow these steps **in order** to run Silmaril on a GCP VM and serve it at **ht
 1. Go to **Compute Engine** → **VM instances**.
 2. Click **Create Instance**.
 3. Set:
-   - **Name:** `silmaril-vm`
+   - **Name:** `nexis-vm`
    - **Region:** e.g. `us-central1` (choose a zone, e.g. `us-central1-a`)
    - **Machine type:** `e2-medium` (2 vCPU, 4 GB memory) or larger if you need more for MLend
    - **Boot disk:** Click **Change** → choose **Ubuntu 22.04 LTS**, size **20**–**30 GB**
@@ -35,11 +35,11 @@ Follow these steps **in order** to run Silmaril on a GCP VM and serve it at **ht
 
 ## Step 3: Reserve a static external IP
 
-1. On **Compute Engine** → **VM instances**, click the VM name **silmaril-vm**.
+1. On **Compute Engine** → **VM instances**, click the VM name **nexis-vm**.
 2. Under **Networking**, find **External IP** and click the pencil (edit) icon or the IP.
 3. Change **Type** from **Ephemeral** to **Static**.
-4. Name it e.g. `silmaril-ip` and click **Reserve**.
-5. **Copy the External IP** (e.g. `34.123.45.67`). This is the IP the client will put in GoDaddy for silmaril.cc.
+4. Name it e.g. `nexis-ip` and click **Reserve**.
+5. **Copy the External IP** (e.g. `34.123.45.67`). This is the IP the client will put in GoDaddy for nexis.example.com.
 
 ---
 
@@ -57,14 +57,14 @@ If you did check HTTP/HTTPS in Step 2, skip this step.
 
 ## Step 5: SSH into the VM
 
-1. On **Compute Engine** → **VM instances**, click **SSH** next to **silmaril-vm** (opens a browser SSH window).
+1. On **Compute Engine** → **VM instances**, click **SSH** next to **nexis-vm** (opens a browser SSH window).
 2. Or from your laptop (with [gcloud CLI](https://cloud.google.com/sdk/docs/install) installed):
 
    ```bash
-   gcloud compute ssh silmaril-vm --zone=us-central1-a --project=silmaril-prod
+   gcloud compute ssh nexis-vm --zone=us-central1-a --project=nexis-prod
    ```
 
-You should see a shell prompt on the VM (e.g. `username@silmaril-vm:~$`).
+You should see a shell prompt on the VM (e.g. `username@nexis-vm:~$`).
 
 ---
 
@@ -98,9 +98,9 @@ docker compose version
 On the VM:
 
 ```bash
-sudo mkdir -p /opt/silmaril
-sudo chown $USER:$USER /opt/silmaril
-cd /opt/silmaril
+sudo mkdir -p /opt/nexis
+sudo chown $USER:$USER /opt/nexis
+cd /opt/nexis
 git clone https://github.com/moeezahmadkhan/nexis-private.git .
 ```
 
@@ -110,12 +110,12 @@ If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@githu
 
 ## Step 8: Create the production env file
 
-1. On the VM, create the env file (e.g. `/opt/silmaril/prod.env` or `/etc/opt/silmaril/prod.env`). If using `/etc/opt/silmaril/`:
+1. On the VM, create the env file (e.g. `/opt/nexis/prod.env` or `/etc/opt/nexis/prod.env`). If using `/etc/opt/nexis/`:
 
    ```bash
-   sudo mkdir -p /etc/opt/silmaril
-   sudo chown $USER:$USER /etc/opt/silmaril
-   nano /etc/opt/silmaril/prod.env
+   sudo mkdir -p /etc/opt/nexis
+   sudo chown $USER:$USER /etc/opt/nexis
+   nano /etc/opt/nexis/prod.env
    ```
 
 2. Paste the variables from the **Sample production env** in [MIGRATION-SERVERLESS-TO-VM-DOCKER.md](MIGRATION-SERVERLESS-TO-VM-DOCKER.md) (section 4). Replace every placeholder:
@@ -124,7 +124,7 @@ If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@githu
    - `JWT_SECRET`, `CRON_SHARED_KEY`, `ML_CALLBACK_SECRET`, `ADMIN_BOOTSTRAP_SECRET`: generate with `openssl rand -base64 24` or `32`
    - `OPENAI_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_SA_CLIENT_EMAIL`
    - Drive/Sheets IDs
-   - `FRONTEND_URL=https://silmaril.cc`, `API_PUBLIC_URL=https://silmaril.cc/api`, `ML_API_URL=http://mlend:5000`, `BACKEND_URL=http://backend:8000`
+   - `FRONTEND_URL=https://nexis.example.com`, `API_PUBLIC_URL=https://nexis.example.com/api`, `ML_API_URL=http://mlend:5000`, `BACKEND_URL=http://backend:8000`
 
 3. Save and exit. Do **not** commit this file to git.
 
@@ -135,15 +135,15 @@ If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@githu
 1. Copy the example Compose file into the app directory:
 
    ```bash
-   cp /opt/silmaril/docs/docker-compose.vm.example.yml /opt/silmaril/docker-compose.yml
+   cp /opt/nexis/docs/docker-compose.vm.example.yml /opt/nexis/docker-compose.yml
    ```
 
-2. In the app directory, create a `.env` file with `DB_PASSWORD=your_db_password` and `GOOGLE_CLIENT_ID=...` (same as in prod.env) so Docker Compose can substitute them for the `db` and frontend build. Edit `docker-compose.yml` if needed: set `env_file` to your prod env path (e.g. `/etc/opt/silmaril/prod.env` or `prod.env` if it lives in `/opt/silmaril`). Ensure the backend has `PORT=8000` and the frontend build-args use `https://silmaril.cc/api`.
+2. In the app directory, create a `.env` file with `DB_PASSWORD=your_db_password` and `GOOGLE_CLIENT_ID=...` (same as in prod.env) so Docker Compose can substitute them for the `db` and frontend build. Edit `docker-compose.yml` if needed: set `env_file` to your prod env path (e.g. `/etc/opt/nexis/prod.env` or `prod.env` if it lives in `/opt/nexis`). Ensure the backend has `PORT=8000` and the frontend build-args use `https://nexis.example.com/api`.
 
 3. Start only the database first (so migrations can run next):
 
    ```bash
-   cd /opt/silmaril
+   cd /opt/nexis
    docker compose up -d db
    ```
 
@@ -153,10 +153,10 @@ If the repo is private, use a personal access token: `https://<YOUR_TOKEN>@githu
 
 ## Step 10: Build images and run migrations
 
-On the VM, from `/opt/silmaril`:
+On the VM, from `/opt/nexis`:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 docker compose build backend
 docker compose run --rm -e PORT=8000 backend npm run migrate-and-seed:prod
 ```
@@ -168,7 +168,7 @@ Use the same `env_file` as in your `docker-compose.yml` so the backend sees `DAT
 ## Step 11: Start the full stack
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 docker compose up -d
 ```
 
@@ -191,10 +191,10 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
    sudo apt-get install -y nginx
    ```
 
-2. Create a server block for silmaril.cc. Example (adjust ports if your frontend/backend use different ones):
+2. Create a server block for nexis.example.com. Example (adjust ports if your frontend/backend use different ones):
 
    ```bash
-   sudo nano /etc/nginx/sites-available/silmaril
+   sudo nano /etc/nginx/sites-available/nexis
    ```
 
    Paste (replace `4173` with the port your frontend container uses):
@@ -202,7 +202,7 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
    ```nginx
    server {
        listen 80 default_server;
-       server_name silmaril.cc www.silmaril.cc 34.69.63.224;
+       server_name nexis.example.com www.nexis.example.com 34.69.63.224;
        client_max_body_size 100M;
        location / {
            proxy_pass http://127.0.0.1:4173;
@@ -228,7 +228,7 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
    Enable the site and reload Nginx:
 
    ```bash
-   sudo ln -sf /etc/nginx/sites-available/silmaril /etc/nginx/sites-enabled/
+   sudo ln -sf /etc/nginx/sites-available/nexis /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
    ```
 
@@ -238,15 +238,15 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
 
 ## Step 13: Point DNS (client) and get SSL
 
-1. Send the **static IP** from Step 3 to the client. Attach or link [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) and ask them to add an **A record** for `@` (silmaril.cc) pointing to that IP. Optional: CNAME `www` to `silmaril.cc`.
+1. Send the **static IP** from Step 3 to the client. Attach or link [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) and ask them to add an **A record** for `@` (nexis.example.com) pointing to that IP. Optional: CNAME `www` to `nexis.example.com`.
 
-2. Wait for DNS to propagate (from a few minutes up to 24–48 hours). Check with: `dig silmaril.cc +short` or any DNS lookup tool; it should return your VM’s IP.
+2. Wait for DNS to propagate (from a few minutes up to 24–48 hours). Check with: `dig nexis.example.com +short` or any DNS lookup tool; it should return your VM’s IP.
 
 3. On the VM, install Certbot and obtain a certificate:
 
    ```bash
    sudo apt-get install -y certbot python3-certbot-nginx
-   sudo certbot --nginx -d silmaril.cc -d www.silmaril.cc
+   sudo certbot --nginx -d nexis.example.com -d www.nexis.example.com
    ```
 
    Follow the prompts (email, agree to terms). Certbot will configure HTTPS and auto-renewal.
@@ -255,7 +255,7 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
 
 ## Step 14: Verify
 
-1. Open **https://silmaril.cc** in a browser. You should see the Silmaril login page.
+1. Open **https://nexis.example.com** in a browser. You should see the Nexis login page.
 2. Try signing in (e.g. with a test account). Confirm the API and MLend-backed features work.
 3. If anything fails, see **Troubleshooting** below.
 
@@ -266,7 +266,7 @@ You should see `db`, `backend`, `mlend`, and `frontend` (or similar names) with 
 When you push changes to the repo and want to deploy them on the VM, run these commands **on the VM**:
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 git fetch origin
 git pull origin <BRANCH_NAME>
 ```
@@ -276,7 +276,7 @@ Replace `<BRANCH_NAME>` with your branch (e.g. `main`, `investor_flow`). To see 
 Then rebuild and restart the stack (so new code is used):
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 sudo docker compose build --no-cache backend mlend frontend
 sudo docker compose up -d
 ```
@@ -284,7 +284,7 @@ sudo docker compose up -d
 To update **only** one service (e.g. after a backend-only change):
 
 ```bash
-cd /opt/silmaril
+cd /opt/nexis
 sudo docker compose build --no-cache backend
 sudo docker compose up -d backend
 ```
@@ -292,20 +292,20 @@ sudo docker compose up -d backend
 **Quick reference – full pull and redeploy:**
 
 ```bash
-cd /opt/silmaril && git pull origin $(git branch --show-current) && sudo docker compose build --no-cache && sudo docker compose up -d
+cd /opt/nexis && git pull origin $(git branch --show-current) && sudo docker compose build --no-cache && sudo docker compose up -d
 ```
 
 ---
 
 ## Troubleshooting
 
-- **SSH fails:** Ensure the VM is running and you use the correct zone and project. From Cloud Shell or a machine with gcloud: `gcloud compute ssh silmaril-vm --zone=us-central1-a --project=silmaril-prod`.
+- **SSH fails:** Ensure the VM is running and you use the correct zone and project. From Cloud Shell or a machine with gcloud: `gcloud compute ssh nexis-vm --zone=us-central1-a --project=nexis-prod`.
 - **502 Bad Gateway after Nginx:** Backend or frontend container may not be running or not listening on the port Nginx uses. Run `docker compose ps` and `curl -I http://127.0.0.1:8000/api` (or the frontend port). Fix `proxy_pass` in Nginx to match the container ports.
-- **SSL (Certbot) fails:** Ensure DNS for silmaril.cc and www.silmaril.cc points to this VM’s static IP. Run `dig silmaril.cc +short` and confirm the result is your VM IP.
+- **SSL (Certbot) fails:** Ensure DNS for nexis.example.com and www.nexis.example.com points to this VM’s static IP. Run `dig nexis.example.com +short` and confirm the result is your VM IP.
 - **Database connection errors:** Check `DATABASE_URL` in `prod.env` and that the `db` container is up. From the backend container, the hostname for Postgres must be `db` (the service name in docker-compose).
 - **Pitch deck upload returns 500 (Internal Server Error):** The backend uses Google Cloud Storage when `BUCKET_NAME` is set. On the VM you usually have no GCS credentials in the container. In `prod.env` set `BUCKET_NAME=` (empty). The app will then use local file storage and uploads will work. Restart the backend after changing: `docker compose up -d backend`.
-- **413 Request Entity Too Large on upload:** Nginx limits request body size (default 1 MB). Add `client_max_body_size 100M;` inside the `server { ... }` block (and optionally in the `location /api { ... }` block) in `/etc/nginx/sites-available/silmaril`, then run `sudo nginx -t && sudo systemctl reload nginx`.
-- **"0 Decks" on Deals Pending Verification (but DB has pitch_decks):** The Unverified page only shows decks that have **both** `status IN ('pending','unverified')` and **`parsed_data_json IS NOT NULL`**. If ML callbacks never reached the backend (wrong `API_PUBLIC_URL`, `ML_CALLBACK_SECRET` mismatch, or network), `parsed_data_json` stays null. Ensure `prod.env` has `API_PUBLIC_URL` set to the backend base URL including `/api` (e.g. `http://34.69.63.224/api` or `https://silmaril.cc/api`; no trailing slash). Ensure `ML_CALLBACK_SECRET` matches in both backend and mlend. After fixing, new uploads will populate correctly. The app now also sends parsed data in the final **progress** POST so the backend gets it even if the callback POST fails; pull latest and redeploy backend + mlend.
+- **413 Request Entity Too Large on upload:** Nginx limits request body size (default 1 MB). Add `client_max_body_size 100M;` inside the `server { ... }` block (and optionally in the `location /api { ... }` block) in `/etc/nginx/sites-available/nexis`, then run `sudo nginx -t && sudo systemctl reload nginx`.
+- **"0 Decks" on Deals Pending Verification (but DB has pitch_decks):** The Unverified page only shows decks that have **both** `status IN ('pending','unverified')` and **`parsed_data_json IS NOT NULL`**. If ML callbacks never reached the backend (wrong `API_PUBLIC_URL`, `ML_CALLBACK_SECRET` mismatch, or network), `parsed_data_json` stays null. Ensure `prod.env` has `API_PUBLIC_URL` set to the backend base URL including `/api` (e.g. `http://34.69.63.224/api` or `https://nexis.example.com/api`; no trailing slash). Ensure `ML_CALLBACK_SECRET` matches in both backend and mlend. After fixing, new uploads will populate correctly. The app now also sends parsed data in the final **progress** POST so the backend gets it even if the callback POST fails; pull latest and redeploy backend + mlend.
 - **Progress bar stuck at 0% / "Uploading file..." forever:** The frontend polls `GET /api/pitch-deck/:id` for `processing_state.percent`. If mlend never reaches the backend (progress URL wrong or secret mismatch), percent stays 0. Check backend logs for `ml-progress` or `Invalid ML secret`; check mlend logs for `[progress] HTTP 4xx`. Fix `API_PUBLIC_URL` and `ML_CALLBACK_SECRET` as above, then redeploy. If using the VM IP directly, ensure Nginx has that IP in `server_name` and uses `listen 80 default_server` so the correct block handles the request.
 
 ---
@@ -314,6 +314,6 @@ cd /opt/silmaril && git pull origin $(git branch --show-current) && sudo docker 
 
 - [VM-MIGRATION-GUIDE-WITH-WHY.md](VM-MIGRATION-GUIDE-WITH-WHY.md) – Same steps with **why** we do each one and **common first-time errors**.
 - [PREREQUISITES-VM-MIGRATION.md](PREREQUISITES-VM-MIGRATION.md) – What to prepare before starting (project, APIs, credentials).
-- [GCP-VM-SETUP-FOR-SILMARIL.md](GCP-VM-SETUP-FOR-SILMARIL.md) – More detail on VM creation, firewall, Docker install, and SSL.
+- [GCP-VM-SETUP-FOR-NEXIS.md](GCP-VM-SETUP-FOR-NEXIS.md) – More detail on VM creation, firewall, Docker install, and SSL.
 - [MIGRATION-SERVERLESS-TO-VM-DOCKER.md](MIGRATION-SERVERLESS-TO-VM-DOCKER.md) – How deployment changes from Cloud Run to VM; sample production env; **section 4.3** explains how to change/rotate secrets later.
-- [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) – Send this to the client with the VM IP so they can point silmaril.cc to your server.
+- [GODADDY-DNS-SETUP-FOR-CLIENT.txt](GODADDY-DNS-SETUP-FOR-CLIENT.txt) – Send this to the client with the VM IP so they can point nexis.example.com to your server.

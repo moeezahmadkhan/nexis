@@ -1,4 +1,4 @@
-# Docker Compose example for running Silmaril on a GCP VM.
+# Docker Compose example for running Nexis on a GCP VM.
 # Copy to the repo root as docker-compose.yml and adjust paths/env as needed.
 #
 # Prerequisites:
@@ -57,7 +57,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: https://silmaril.cc/api
+        VITE_API_URL: https://nexis.example.com/api
         VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
     environment:
       PORT: "4173"

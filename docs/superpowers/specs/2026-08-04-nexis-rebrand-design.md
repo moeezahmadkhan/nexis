@@ -1,11 +1,11 @@
-# Silmaril → Nexis: Rebrand, Redesign, and Infrastructure Rename
+# LegacyBrand → Nexis: Rebrand, Redesign, and Infrastructure Rename
 
 **Date:** 2026-08-04
 **Status:** Approved design, ready for implementation planning
 
 ## Goal
 
-Rename the product from Silmaril to Nexis, replace the visual design with a new
+Rename the product from LegacyBrand to Nexis, replace the visual design with a new
 light-and-dark design language, and rename infrastructure identifiers — while
 preserving every existing behavior. No feature is added, removed, or altered.
 
@@ -28,7 +28,7 @@ Three services in one repository:
 - `frontend/` — React 18 + Vite + TypeScript + Tailwind + shadcn/ui, port 8080
 - `mlend/` — Python FastAPI ML service, port 5000
 
-Deployed to Google Cloud Run under GCP project `silmaril-prod`. Production
+Deployed to Google Cloud Run under GCP project `legacybrand-prod`. Production
 currently holds test data only.
 
 Frontend size: 22 routes, 28 pages, ~30 feature components, 49 shadcn `ui/`
@@ -36,7 +36,7 @@ primitives, 25,684 lines across pages and components.
 
 ### Brand Surface
 
-132 occurrences of "Silmaril" across 32 files, plus a separate `DEALX_`/`dealx`
+132 occurrences of "LegacyBrand" across 32 files, plus a separate `DEALX_`/`dealx`
 identifier family inherited from an earlier name. These fall into three tiers.
 
 **Tier 1 — user-visible text and assets. No functional coupling.**
@@ -44,7 +44,7 @@ identifier family inherited from an earlier name. These fall into three tiers.
 - `frontend/index.html` — `<title>`, description, author, Open Graph tags
 - `frontend/src/components/AppSidebar.tsx:241,245,259` — logo `title`, `alt`, wordmark
 - `frontend/public/` — `logo.png`, `logo1.png`, `logo2.png`,
-  `silmaril_logo_wo_text.png`, `dealx.svg`, `og-image.png`, `favicon.ico`,
+  `legacybrand_logo_wo_text.png`, `dealx.svg`, `og-image.png`, `favicon.ico`,
   `favicon-16x16.png`, `favicon-32x32.png`
 - 13 further frontend files with brand text in copy: `Landing.tsx` (6),
   `Signup.tsx` (3), `HelpDocs.tsx` (3), `DataroomPanel.tsx` (3),
@@ -56,30 +56,30 @@ identifier family inherited from an earlier name. These fall into three tiers.
   email templates. Each template repeats a `from:` display name, an `<img alt>`,
   a footer link label, and its own hardcoded light palette
   (`#F9F9F3`, `#0E301C`, `#16A34A`, `#98A2B3`, `#344054`, `#667085`)
-- `backend/src/main.ts:47` — Swagger `setTitle('Silmaril API')`
+- `backend/src/main.ts:47` — Swagger `setTitle('LegacyBrand API')`
 - `README.md`, `docs/`, `scripts/start.sh`, `scripts/stop.sh` — comments and echo lines
 
 **Tier 2 — coupled to live external state.**
 
 - `backend/src/stats/stats.service.ts:604,606,685,689,853,854` — a Google Sheet
-  tab named `'Silmaril Dump'`, and generated `VLOOKUP` formulas that reference
-  `'Silmaril Dump'!$A:$ZZ`. Renaming the tab orphans every generated formula in
+  tab named `'LegacyBrand Dump'`, and generated `VLOOKUP` formulas that reference
+  `'LegacyBrand Dump'!$A:$ZZ`. Renaming the tab orphans every generated formula in
   the AngelSchool sheet.
 - `backend/src/main.ts:25` and `backend/cors.json` — CORS allowlist entry
-  `https://silmaril.cc`
+  `https://legacybrand.cc`
 - `backend/src/pitch-deck/pitch-deck.service.ts:1338` — support address
-  `info@silmaril.cc` in a user-facing error message
+  `info@legacybrand.cc` in a user-facing error message
 - `frontend/src/pages/NewDeal.tsx:1756`,
   `frontend/src/components/analytics/AnalyticsComingSoon.tsx:33` — the same
   address in `mailto:` links
 
 **Tier 3 — infrastructure identifiers.**
 
-- GCP: project `silmaril-prod`, Artifact Registry `silmaril-repo`, Cloud Run
-  services `silmaril-backend` / `silmaril-frontend` / `silmaril-mlend`,
-  Cloud SQL instance `silmaril-db`, bucket `silmaril-prod-uploads`,
-  service account `silmaril-prod-sa@silmaril-prod.iam.gserviceaccount.com`
-- Database: `dealx_user`, `dealx_db`, `dealx_prod`, `silmaril_user`
+- GCP: project `legacybrand-prod`, Artifact Registry `legacybrand-repo`, Cloud Run
+  services `legacybrand-backend` / `legacybrand-frontend` / `legacybrand-mlend`,
+  Cloud SQL instance `legacybrand-db`, bucket `legacybrand-prod-uploads`,
+  service account `legacybrand-prod-sa@legacybrand-prod.iam.gserviceaccount.com`
+- Database: `dealx_user`, `dealx_db`, `dealx_prod`, `legacybrand_user`
 - Environment variables and matching GCP Secret Manager names:
   `DEALX_SHARED_DRIVE_ID`, `DEALX_DROOMS_ROOT_FOLDER_ID`,
   `DEALX_BACKUP_SHARED_DRIVE_ID`, `DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID`.
@@ -127,7 +127,7 @@ export const BRAND = {
   name: 'Nexis',
   nameFull: 'Nexis AI',
   tagline: '...',
-  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL ?? 'info@silmaril.cc',
+  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL ?? 'info@legacybrand.cc',
   websiteUrl: import.meta.env.VITE_WEBSITE_URL ?? '',
   logoMark: '/brand/nexis-mark.svg',
   logoWordmark: '/brand/nexis-wordmark.svg',
@@ -199,7 +199,7 @@ Each phase leaves the application working and is independently shippable.
 ### P0 — Repository cutover
 
 Create `moeezahmadkhan/nexis` (private), add it as a second remote, push `main`.
-The existing `QuidsAI/silmaril-ai` remote is retained as `origin` so the old
+The existing `QuidsAI/legacybrand-ai` remote is retained as `origin` so the old
 repository stays intact as a fallback. All subsequent work targets the new remote.
 
 ### P1 — Brand text
@@ -211,7 +211,7 @@ and script echo lines. Strings only — no visual or functional change.
 ### P2 — Brand assets
 
 Replace logo, favicon, and Open Graph assets. Remove the orphaned
-`dealx.svg`, `logo2.png`, and `silmaril_logo_wo_text.png`. Note that
+`dealx.svg`, `logo2.png`, and `legacybrand_logo_wo_text.png`. Note that
 `AppSidebar.tsx:244` is the only component reference to a logo file, and
 `index.html:21` the only reference to `og-image.png`.
 
@@ -250,20 +250,20 @@ Contract-first, one page at a time, in this order:
 
 | Current | Nexis |
 |---|---|
-| GCP project `silmaril-prod` | `nexis-prod` |
-| Artifact Registry `silmaril-repo` | `nexis-repo` |
-| Cloud Run `silmaril-backend` | `nexis-core` |
-| Cloud Run `silmaril-mlend` | `nexis-ml-service` |
-| Cloud Run `silmaril-frontend` | `nexis-web` |
-| Cloud SQL `silmaril-db` | `nexis-db` |
-| Bucket `silmaril-prod-uploads` | `nexis-storage` |
-| Service account `silmaril-prod-sa@…` | `nexis-prod-sa@nexis-prod.iam…` |
+| GCP project `legacybrand-prod` | `nexis-prod` |
+| Artifact Registry `legacybrand-repo` | `nexis-repo` |
+| Cloud Run `legacybrand-backend` | `nexis-core` |
+| Cloud Run `legacybrand-mlend` | `nexis-ml-service` |
+| Cloud Run `legacybrand-frontend` | `nexis-web` |
+| Cloud SQL `legacybrand-db` | `nexis-db` |
+| Bucket `legacybrand-prod-uploads` | `nexis-storage` |
+| Service account `legacybrand-prod-sa@…` | `nexis-prod-sa@nexis-prod.iam…` |
 | DB `dealx_db` / `dealx_user` | `nexis_db_dev` / `nexis_user` |
 | `DEALX_SHARED_DRIVE_ID` | `NEXIS_SHARED_DRIVE_ID` |
 | `DEALX_DROOMS_ROOT_FOLDER_ID` | `NEXIS_DROOMS_ROOT_FOLDER_ID` |
 | `DEALX_BACKUP_SHARED_DRIVE_ID` | `NEXIS_BACKUP_SHARED_DRIVE_ID` |
 | `DEALX_BACKUP_DROOMS_ROOT_FOLDER_ID` | `NEXIS_BACKUP_DROOMS_ROOT_FOLDER_ID` |
-| Sheet tab `'Silmaril Dump'` | `'Nexis Dump'` |
+| Sheet tab `'LegacyBrand Dump'` | `'Nexis Dump'` |
 
 Environment variables are read with a fallback during the transition —
 `process.env.NEXIS_SHARED_DRIVE_ID ?? process.env.DEALX_SHARED_DRIVE_ID` — so a
@@ -286,7 +286,7 @@ authored formulas in the sheet must be repointed by hand.
 No automated test suite currently covers the frontend. Verification is therefore
 explicit per phase:
 
-- **P1, P2** — grep for the string `Silmaril` (case-insensitive) returns hits
+- **P1, P2** — grep for the string `LegacyBrand` (case-insensitive) returns hits
   only in Tier 2 and Tier 3 locations; application builds and starts; a visual
   pass over the sidebar, login, landing, and one transactional email.
 - **P3** — dark mode renders identically to the pre-change baseline (screenshot
@@ -301,8 +301,8 @@ explicit per phase:
 
 ## Deferred Decisions
 
-**Domain.** No domain is owned yet. `silmaril.cc` remains the live value in
-`backend/src/main.ts:25`, `backend/cors.json`, and the `info@silmaril.cc`
+**Domain.** No domain is owned yet. `legacybrand.cc` remains the live value in
+`backend/src/main.ts:25`, `backend/cors.json`, and the `info@legacybrand.cc`
 addresses. These are parameterized through `ALLOWED_ORIGINS`, `FRONTEND_URL`,
 and `SUPPORT_EMAIL` — all already read from the environment in
 `mailer.service.ts:62-64` and `main.ts:22-25` — so switching to a Nexis domain
