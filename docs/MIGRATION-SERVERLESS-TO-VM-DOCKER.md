@@ -322,7 +322,7 @@ BUCKET_NAME=
 FILE_STORAGE_PREFIX=pitch-decks
 
 # If using GCS (e.g. later with a mounted key):
-# BUCKET_NAME=nexis-prod-uploads
+# BUCKET_NAME=YOUR_BUCKET_NAME
 # FILE_STORAGE_PREFIX=uploads
 ```
 

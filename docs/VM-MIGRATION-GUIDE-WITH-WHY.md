@@ -63,7 +63,7 @@ We are moving Nexis from **serverless (Cloud Run)** to a **single GCP VM** that 
 
 ### Step 5: SSH into the VM
 
-**What we do:** Open a shell on the VM via the **SSH** button in the console or `gcloud compute ssh nexis-vm --zone=... --project=nexis-prod`.
+**What we do:** Open a shell on the VM via the **SSH** button in the console or `gcloud compute ssh nexis-vm --zone=... --project=YOUR_PROJECT_ID`.
 
 **Why:** All setup (Docker, code, env, Nginx) is done **on the VM**. SSH is how we run those commands.
 

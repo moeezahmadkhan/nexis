@@ -4,7 +4,7 @@ Follow these steps **in order** to run Nexis on a GCP VM and serve it at **https
 
 **Assumptions**
 
-- GCP project **Nexis Prod** (ID: `nexis-prod`) is selected in the console.
+- GCP project **Nexis Prod** (ID: `YOUR_PROJECT_ID`) is selected in the console.
 - **Compute Engine API** is enabled for that project.
 - Domain **nexis.example.com** is owned (e.g. on GoDaddy). The client will add the A record once you send the VM’s static IP.
 - You have gathered credentials (see [PREREQUISITES-VM-MIGRATION.md](PREREQUISITES-VM-MIGRATION.md)).
@@ -61,7 +61,7 @@ If you did check HTTP/HTTPS in Step 2, skip this step.
 2. Or from your laptop (with [gcloud CLI](https://cloud.google.com/sdk/docs/install) installed):
 
    ```bash
-   gcloud compute ssh nexis-vm --zone=us-central1-a --project=nexis-prod
+   gcloud compute ssh nexis-vm --zone=us-central1-a --project=YOUR_PROJECT_ID
    ```
 
 You should see a shell prompt on the VM (e.g. `username@nexis-vm:~$`).
@@ -299,7 +299,7 @@ cd /opt/nexis && git pull origin $(git branch --show-current) && sudo docker com
 
 ## Troubleshooting
 
-- **SSH fails:** Ensure the VM is running and you use the correct zone and project. From Cloud Shell or a machine with gcloud: `gcloud compute ssh nexis-vm --zone=us-central1-a --project=nexis-prod`.
+- **SSH fails:** Ensure the VM is running and you use the correct zone and project. From Cloud Shell or a machine with gcloud: `gcloud compute ssh nexis-vm --zone=us-central1-a --project=YOUR_PROJECT_ID`.
 - **502 Bad Gateway after Nginx:** Backend or frontend container may not be running or not listening on the port Nginx uses. Run `docker compose ps` and `curl -I http://127.0.0.1:8000/api` (or the frontend port). Fix `proxy_pass` in Nginx to match the container ports.
 - **SSL (Certbot) fails:** Ensure DNS for nexis.example.com and www.nexis.example.com points to this VM’s static IP. Run `dig nexis.example.com +short` and confirm the result is your VM IP.
 - **Database connection errors:** Check `DATABASE_URL` in `prod.env` and that the `db` container is up. From the backend container, the hostname for Postgres must be `db` (the service name in docker-compose).

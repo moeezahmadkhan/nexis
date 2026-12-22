@@ -19,7 +19,7 @@ Nexis AI is deployed using a scalable, serverless microservices architecture on 
 | **Backend**   | NestJS (Node.js) | Cloud Run (2nd Gen) | `https://nexis-backend-*.run.app` |
 | **ML Engine** | Python (FastAPI) | Cloud Run (2nd Gen) | `https://nexis-mlend-*.run.app`   |
 | **Database**  | PostgreSQL 14    | Cloud SQL           | `nexis-db-instance`               |
-| **Storage**   | Object Storage   | Cloud Storage       | `nexis-storage`                   |
+| **Storage**   | Object Storage   | Cloud Storage       | YOUR_BUCKET_NAME                   |
 
 ---
 

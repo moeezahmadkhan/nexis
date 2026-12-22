@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # --- General ---
-export PROJECT_ID="nexis-prod"
+export PROJECT_ID="REPLACE_WITH_PROJECT_ID"
 export REGION="us-central1"
 export REPO_NAME="nexis-repo"
 
@@ -33,10 +33,10 @@ export PROD_MAIN_GOOGLE_SHEET_ID="..."
 export PROD_BACKUP_GOOGLE_SHEET_ID="..."
 
 # --- Other ---
-export BUCKET_NAME="nexis-prod-uploads"
+export BUCKET_NAME="REPLACE_WITH_BUCKET_NAME"
 export FILE_STORAGE_PREFIX="uploads"
 export CRON_SHARED_KEY="change_me_to_something_secure"
-export GOOGLE_SA_CLIENT_EMAIL="nexis-prod-sa@nexis-prod.iam.gserviceaccount.com"
+export GOOGLE_SA_CLIENT_EMAIL="REPLACE_WITH_SERVICE_ACCOUNT_EMAIL"
 export SECRET_STRATEGY="keep"
 
 echo "✅ Environment variables exported."

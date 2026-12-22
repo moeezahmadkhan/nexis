@@ -2,13 +2,13 @@
 set -e
 cd "$(dirname "$0")/.."
 
-# Configuration
-export PROJECT_ID="nexis-prod"
+# Configuration: no defaults, so builds never go to a project you do not own
+export PROJECT_ID="${PROJECT_ID:?set PROJECT_ID to a GCP project you own}"
 export REGION="us-central1"
-export REPO="us-central1-docker.pkg.dev/nexis-prod/nexis-repo"
+export REPO="us-central1-docker.pkg.dev/$PROJECT_ID/nexis-repo"
 
 # Production Variables
-export BACKEND_URL="https://nexis-backend-711505121487.us-central1.run.app"
+export BACKEND_URL="${BACKEND_URL:?set BACKEND_URL to the deployed backend URL}"
 export GOOGLE_CLIENT_ID="711505121487-2jm24dfttpvqdfett9ub70bggg6g6l1o.apps.googleusercontent.com"
 
 echo "🚀 Starting Quick Update Deployment for Nexis..."
