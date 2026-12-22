@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: dealx_db
+      POSTGRES_USER: dealx_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealx_user -d dealx_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - prod.env
+    environment:
+      NODE_ENV: production
+      PORT: "8000"
+      ML_API_URL: http://mlend:5000
+      API_INTERNAL_URL: http://backend:8000
+      DATABASE_URL: "postgresql://dealx_user:dealx_password@db:5432/dealx_db"
+      GOOGLE_APPLICATION_CREDENTIALS: /app/secrets/gcs-key.json
+    volumes:
+      - ./pitch-decks:/app/uploads/pitch-decks
+      - ./assets:/app/uploads/assets
+      - ./storage:/storage
+      - ./secrets:/app/secrets:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mlend:
+    build:
+      context: ./mlend
+      dockerfile: Dockerfile
+    env_file:
+      - prod.env
+    environment:
+      PORT: "5000"
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - ./pitch-decks:/app/uploads/pitch-decks:ro
+      - ./assets:/app/uploads/assets:ro
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL}
+        - VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+    environment:
+      - PORT=4173
+    ports:
+      - "4173:4173"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

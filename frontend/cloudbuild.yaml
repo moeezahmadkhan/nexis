@@ -1,0 +1,23 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - build
+      - "-t"
+      - "${_REPO}/frontend:${_TAG}"
+      - "--build-arg"
+      - "VITE_API_URL=${_API_URL}"
+      - "--build-arg"
+      - "VITE_GOOGLE_CLIENT_ID=${_GOOGLE_CLIENT_ID}"
+      - "--build-arg"
+      - "VITE_ENVIRONMENT=${_ENV}"
+      - "."
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - push
+      - "${_REPO}/frontend:${_TAG}"
+substitutions:
+  _REPO: ""                # filled in at submit-time
+  _TAG: ""                 # e.g. "latest"
+  _API_URL: ""        # your backend URL
+  _GOOGLE_CLIENT_ID: ""    # from backend.env or secrets
+  _ENV: ""                 # e.g. "production"

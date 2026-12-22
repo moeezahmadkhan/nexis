@@ -1,0 +1,319 @@
+filename,mode,sector_model,value_model,data_model,sector,sub_sector,confidence,matched_keywords,sector_reasoning,sub_sector_reasoning,website,website_conf,country,country_conf,country_reason,region,region_conf,one_liner,one_liner_conf,startup_stage,startup_stage_conf,startup_stage_reason,revenue_information_amount,revenue_information_amount_conf,revenue_information_currency,revenue_information_currency_conf,revenue_information_formatted_bucket,revenue_information_formatted_bucket_conf,is_pre_product_or_revenue,is_pre_product_or_revenue_conf,fundraising_amount,fundraising_amount_conf,currency,currency_conf,instrument,instrument_conf,instrument_reason,instrument_type,instrument_type_conf,valuation_or_cap,valuation_or_cap_conf,discount_percent,discount_percent_conf,pre_seed_fundraising_amount,pre_seed_fundraising_amount_conf,pre_seed_currency,pre_seed_currency_conf,pre_seed_instrument,pre_seed_instrument_conf,pre_seed_instrument_type,pre_seed_instrument_type_conf,founders,employees,total_pages,total_cost_usd,cost_per_page_usd,total_time_sec,time_per_page_sec
+ZTL_Pitchdeck.pptx.pdf,text_extract,gpt-4o-mini,gpt-4o-mini,,FinTech,Payments & Money Movement,0.9,"[""B2B payment service"", ""payment platform"", ""KYC Onboarding"", ""transaction fees"", ""domestic payments"", ""international payments"", ""salary payments""]","The startup ZTL is positioned within the financial technology space, specifically focusing on payment solutions, which is characteristic of the FinTech sector.","ZTL provides an embedded payment platform that offers various payment services including domestic and international payments, which aligns perfectly with the Payments & Money Movement sub-sector.",https://ztlpay.io,0.95,NO,0.95,"The slide mentions 'HQ in Oslo, Norway'",N America,0,ZTL provides an embedded payment platform for ERP system providers.,0.9,Seed,0,Stage not explicitly mentioned,,0,,0,,0,False,0.9,1000000,0.9,EUR,0.9,Convertible Financing,0,Instrument not explicitly mentioned,,0,10900000,0.9,,0,,0,,0,,0,,0,"Founder #1:
+first_name: Andreas (0.95)
+last_name: Bjerke (0.95)
+role: Co-founder (0.95)
+reason: Slide mentions 'CEO and Co-founder'
+founder_tags: []
+
+Founder #2:
+first_name: Stein (0.95)
+last_name: Gulbrandsen (0.95)
+role: Co-founder (0.95)
+reason: Slide mentions 'Co-founder and SVP'
+founder_tags: []","Employee #1:
+first_name: Pål (0.9)
+last_name: Myren (0.9)
+role: CTO/COO (0.9)
+reason: Slide mentions title
+
+Employee #2:
+first_name: Vegard (0.9)
+last_name: Aven (0.9)
+role: Delivery Director (0.9)
+reason: Slide mentions title",14,0.002299,0.000164,47.499,3.393
+ZTL_Pitchdeck.pptx.pdf,ocr_extract,gpt-4o-mini,gpt-4o-mini,,FinTech,Payments & Money Movement,0.9,"[""embedded payment platform"", ""B2B payment service"", ""KYC Onboarding"", ""domestic and international payments"", ""payment services"", ""transactional banking"", ""payment processing"", ""transaction fees""]","The pitch deck focuses on a payment platform that provides services for corporate end-users, which is a clear indication of the financial technology sector. The mention of 'embedded payment platform' and 'B2B payment service' aligns with the core activities of FinTech companies that improve financial transactions and banking services.","The sub-sector 'Payments & Money Movement' is appropriate because the company offers a comprehensive payment service, including KYC processes and various payment functionalities. The emphasis on transaction processing and providing payment services for businesses fits well within this sub-sector.",https://ztlpay.io,0.95,NO,0.95,"The company is headquartered in Oslo, Norway.",N America,0,Region not explicitly mentioned or mappable.,ZTL provides an embedded payment platform for corporate end-users.,0.9,Seed,0,Startup stage not explicitly mentioned in the content.,,0,,0,,0,False,0.9,1000000,0.9,EUR,0.9,Convertible Financing,0,Instrument not explicitly mentioned in the content.,,0,10900000,0.9,,0,,0,,0,,0,,0,"Founder #1:
+first_name: Andreas (0.95)
+last_name: Bjerke (0.95)
+role: Co-founder (0.95)
+reason: Listed as CEO and Co-founder in the management slide.
+founder_tags: []
+
+Founder #2:
+first_name: Stein (0.95)
+last_name: Gulbrandsen (0.95)
+role: Co-founder (0.95)
+reason: Listed as Co-founder and SVP in the management slide.
+founder_tags: []
+
+Founder #3:
+first_name: Pål (0.95)
+last_name: Myren (0.95)
+role: CTO/COO (0.95)
+reason: Listed as CTO/COO in the management slide.
+founder_tags: []
+
+Founder #4:
+first_name: Vegard (0.95)
+last_name: Aven (0.95)
+role: Delivery Director (0.95)
+reason: Listed as Delivery Director in the management slide.
+founder_tags: []
+
+Founder #5:
+first_name: Sabine (0.9)
+last_name: Merky (0.9)
+role: CFO (0.9)
+reason: Listed as CFO in the management slide.
+founder_tags: []","Employee #1:
+first_name: None (0)
+last_name: None (0)
+role: None (0)",14,0.002158,0.000154,51.864,3.705
+ZTL_Pitchdeck.pptx.pdf,llama_extract,gpt-4o-mini,gpt-4o-mini,,FinTech,Payments & Money Movement,0.95,"[""Embedded Banking"", ""Digital Payments"", ""Payment Processing"", ""KYC Onboarding"", ""International Payments"", ""Transactional Banking"", ""Domestic Payments"", ""Salary Payments"", ""API"", ""Cost-effective"", ""Real-time Data""]",The startup's primary focus on providing payment solutions and services that directly compete with traditional banks clearly positions it within the FinTech sector. The emphasis on transactional services and integration with ERP systems highlights its core function as a financial technology provider.,"The specifics of the services offered, such as embedded payments, KYC onboarding, and international payment processing, align closely with the Payments & Money Movement sub-sector. The platform aims to facilitate and streamline payment processes, which is a key characteristic of this sub-sector.",https://ztlpay.io,0.95,NO,0.95,"The slide mentions 'HQ in Oslo, Norway'",N America,0,,"ZTL provides an embedded payment platform, making it easy for ERP system providers and API platforms to build better payment services for corporate end-users.",0.95,,0,,,,0,,0,1000000,0.9,EUR,0.9,Convertible Financing,0.5,The slide mentions 'bridge-financing',,0,10900000,0.9,,0,,,,0,,0,"Founder #1:
+first_name: Andreas (0.95)
+last_name: Bjerke (0.95)
+role: CEO and Co-founder (0.95)
+reason: The slide states 'Andreas Bjerke, CEO and Co-founder'
+founder_tags: []
+
+Founder #2:
+first_name: Stein (0.95)
+last_name: Gulbrandsen (0.95)
+role: Co-founder and SVP (0.95)
+reason: The slide states 'Stein Gulbrandsen, Co-founder and SVP'
+founder_tags: []
+
+Founder #3:
+first_name: Sabine (0.95)
+last_name: Merky (0.95)
+role: CFO (0.95)
+reason: The slide states 'Sabine Merky, CFO'
+founder_tags: []
+
+Founder #4:
+first_name: Pål (0.95)
+last_name: Myren (0.95)
+role: CTO/COO (0.95)
+reason: The slide states 'Pål Myren, CTO/COO'
+founder_tags: []
+
+Founder #5:
+first_name: Vegard (0.95)
+last_name: Aven (0.95)
+role: Delivery Director (0.95)
+reason: The slide states 'Vegard Aven, Delivery Director'
+founder_tags: []",[],18,0.95,The slide mentions '18+ FTEs',14,0.003105,0.000222,210.189,15.013
+ZTL_Pitchdeck.pptx.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,FinTech,Payments & Money Movement,0.95,"[""embedded payment platform"", ""B2B payment service"", ""KYC Onboarding"", ""transactional banking"", ""payment processing"", ""domestic and international payments"", ""bank-independent payment services""]","The pitch deck focuses on ZTL's payment services that target underserved SMEs, highlighting its embedded payment platform and B2B payment solutions, which are core components of the FinTech sector.","The emphasis on payment processing, including features like KYC onboarding and both domestic and international payment services, strongly aligns with the Payments & Money Movement sub-sector within FinTech.",ztlpay.io,0.95,NO,0.95,"The slide mentions 'HQ in Oslo, Norway'",Western & Central Europe,0.9,Country is Norway which maps to Western & Central Europe,ZTL is a challenger to the banks' Transactional Services.,0.95,Seed,0.5,"No explicit mention of stage, but they are raising funding and have been operational since 2018.",,0,,0,,0,False,0.9,1000000,0.9,EUR,0.9,Convertible Financing,0.5,Mentioned bridge financing but no specific instrument type detailed.,,0,10900000,0.9,,0,,0,,0,,0,,0,"Founder #1:
+first_name: Andreas (0.95)
+last_name: Bjerke (0.95)
+role: Co-founder (0.95)
+reason: Slide states he is the CEO and Co-founder.
+founder_tags: []
+
+Founder #2:
+first_name: Stein (0.95)
+last_name: Gulbrandsen (0.95)
+role: Co-founder (0.95)
+reason: Slide states he is the Co-founder and SVP.
+founder_tags: []
+
+Founder #3:
+first_name: Sabine (0.95)
+last_name: Merky (0.95)
+role: CFO (0.95)
+reason: Slide explicitly mentions her role.
+founder_tags: []
+
+Founder #4:
+first_name: Pål (0.95)
+last_name: Myren (0.95)
+role: CTO/COO (0.95)
+reason: Slide explicitly mentions his role.
+founder_tags: []
+
+Founder #5:
+first_name: Vegard (0.95)
+last_name: Aven (0.95)
+role: Delivery Director (0.95)
+reason: Slide explicitly mentions his role.
+founder_tags: []",[],2018,0.95,18,0.9,Slide mentions '18+ FTEs'.,12000,0.95,"Slide mentions 'more than 12,000 corporate clients'.",20,0.95,Slide mentions '20+ ERP partner agreements'.,14,0.002983,0.000213,159.077,11.363
+Cuvama Pitch Deck [Copy].pptx,text_extract,gpt-4o-mini,gpt-4o-mini,,Enterprise Software,Core Business,0.9,"[""B2B SaaS"", ""Customer Value Management"", ""sales"", ""customer success"", ""value conversation"", ""analytics"", ""customer relationships""]","The content of the pitch deck focuses on a B2B software platform that enhances customer relationships and drives value management within organizations, which aligns well with the characteristics of the Enterprise Software sector.",The emphasis on Customer Value Management (CVM) and its role in B2B sales processes indicates that the solution is a Core Business application designed to improve business outcomes through better customer engagement and analytics.,,US,0,,,0,Cuvama is a Customer Value Management (CVM) platform driving 130%+ NRR.,0.95,Seed,0.9,Slide 14 mentions 'Raising $2.6M seed round',550000,0.9,USD,0.9,USD 250 – 1 MN,0.9,False,0.9,2600000,0.9,USD,0.9,Convertible Financing,0.9,Slide 14 states they are raising a seed round.,,0,,0,,0,1450000,0.9,USD,0.9,Equity,0.9,Slide 10 mentions '$1.45M pre-seed'.,,0,"Founder #1:
+first_name: Mrinal (0.95)
+last_name: Gurbaxani (0.95)
+role: Co-founder (0.95)
+reason: Slide 13 lists him as 'Co-Founder & CEO'.
+founder_tags: []
+
+Founder #2:
+first_name: Alex (0.95)
+last_name: Smith (0.95)
+role: Co-founder (0.95)
+reason: Slide 13 lists him as 'Co-Founder'.
+founder_tags: []",[],1,0.002266,0.002266,209.354,209.354
+Cuvama Pitch Deck [Copy].pptx,ocr_extract,gpt-4o-mini,gpt-4o-mini,,Enterprise Software,Core Business,0.95,"[""B2B SaaS"", ""Customer Value Management"", ""sales"", ""software"", ""customer success"", ""value management""]","The startup focuses on a B2B SaaS platform that enhances customer relationships and value management, indicating a clear alignment with the Enterprise Software sector, which encompasses software solutions designed for business applications.","The emphasis on Customer Value Management within the pitch deck directly correlates with the Core Business sub-sector, as it deals with fundamental business processes like sales, customer success, and value delivery, which are integral to enterprise operations.",,US,0,,,0,The Customer Value Management (CVM) platform driving 130%+ NRR,0.95,Seed,0.9,Raising $2.6M seed round to unlock product-driven GTM potential,550000,0.9,USD,0.9,USD 250 – 1 MN,0.9,False,0.9,2600000,0.9,USD,0.9,Convertible Financing,0.9,Raising $2.6M seed round,,0,,0,,0,1450000,0.9,USD,0.9,Equity,0.9,Mentioned in context of funding history,,0,"Founder #1:
+first_name: Mrinal (0.95)
+last_name: Gurbaxani (0.95)
+role: Co-founder & CEO (0.95)
+reason: Slide mentions 'Co-Founder & CEO'
+founder_tags: []
+
+Founder #2:
+first_name: Alex (0.95)
+last_name: Smith (0.95)
+role: Co-founder (0.95)
+reason: Slide mentions 'Co-Founder'
+founder_tags: []",[],1,0.001502,0.001502,186.687,186.687
+Cuvama Pitch Deck [Copy].pptx,llama_extract,gpt-4o-mini,gpt-4o-mini,,Enterprise Software,Core Business,0.95,"[""B2B SaaS"", ""Customer Value Management"", ""Sales"", ""Customer Success"", ""Marketing""]","The startup focuses on B2B relationships and provides a software platform aimed at enhancing customer value management, which is a core characteristic of enterprise software solutions.","The sub-sector 'Core Business' is appropriate because the pitch emphasizes the platform's role in improving essential business processes like sales, customer success, and marketing through B2B SaaS.",,0,US,0.9,The slide mentions the startup's operations and customer base includes PE/VC backed customers in US & Europe.,N America,0.9,Country is US which maps to N America,The Customer Value Management (CVM) platform driving 130%+ NRR,0.95,Seed,0.9,Slide mentions 'Raising $2.6M seed round',2000000,0.9,USD,0.9,USD 1 – 2 MN,0.9,False,0.9,2600000,0.9,USD,0.9,Convertible Financing,0.9,Slide mentions '£260k to close seed round',,0,,0,,0,1450000,0.9,USD,0.9,Equity,0.9,Slide mentions '$1.45M priced round led by NY-based VC m]x[v ventures',,0,"Founder #1:
+first_name: Mrinal (0.95)
+last_name: Gurbaxani (0.95)
+role: Co-Founder (0.95)
+reason: Slide label says 'Co-Founder & CEO'
+founder_tag: None (0) reason: 
+
+Founder #2:
+first_name: Alex (0.95)
+last_name: Smith (0.95)
+role: Co-Founder (0.95)
+reason: Slide mentions him as a co-founder
+founder_tag: None (0) reason:","Employee #1:
+first_name: Leyre (0.9)
+last_name: Iniguez (0.9)
+role: Customer Journey Lead (0.9)
+reason: Listed in the team section with a specific role
+
+Employee #2:
+first_name: Saagar (0.9)
+last_name: Sinha (0.9)
+role: Customer Success Lead (0.9)
+reason: Listed in the team section with a specific role
+
+Employee #3:
+first_name: David (0.9)
+last_name: Beriev (0.9)
+role: Solutions Engineer (0.9)
+reason: Listed in the team section with a specific role",1,0.003134,0.003134,92.739,92.739
+Cuvama Pitch Deck [Copy].pptx,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,Enterprise Software,Core Business,0.9,"[""B2B SaaS"", ""Customer Value Management"", ""CVM"", ""Sales"", ""Customer Success"", ""Marketing""]","The startup focuses on a Customer Value Management platform that enhances B2B software interactions, which is a clear indication of enterprise software solutions aimed at improving business processes.","The pitch deck emphasizes improving customer relationships and value management, aligning closely with core business functionalities, particularly in B2B environments.",https://cuvama.com,0.95,US,0.9,Cuvama operates within the US market and has a focus on US-based customers.,N America,0.9,Country is US which maps to N America.,The Customer Value Management (CVM) platform driving 130%+ NRR,0.95,Seed,0.9,The pitch mentions 'Raising $2.6M seed round...' which indicates the current stage.,550000,0.9,USD,0.9,USD 500 – 1 MN,0.9,False,0.9,2600000,0.9,USD,0.9,Convertible Financing,0.9,The pitch states 'Raising $2.6M seed round to unlock product-driven GTM potential...',Post-money SAFE,0.85,"Typically seed rounds are raised on SAFE notes, and the context suggests this.",,0,,0,1450000,0.9,USD,0.9,Equity,0.9,The pitch mentions '$1.45M priced round led by NY-based VC m]x[v ventures.',,0,"Founder #1:
+first_name: Mrinal (0.95)
+last_name: Gurbaxani (0.95)
+role: Co-founder (0.95)
+reason: Explicitly stated as 'Co-Founder & CEO'.
+founder_tag: Male (0.95) reason: Name and context identify founder as male.
+
+Founder #2:
+first_name: Alex (0.95)
+last_name: Smith (0.95)
+role: Co-founder (0.95)
+reason: Explicitly stated as 'Co-Founder'.
+founder_tag: Male (0.95) reason: Name and context identify founder as male.
+
+Founder #3:
+first_name: Alessandre (0.95)
+last_name: Naro (0.95)
+role: Non-Executive Director (0.95)
+reason: Explicitly stated as 'Non-Exec. Director'.
+founder_tag: Male (0.95) reason: Name and context identify founder as male.
+
+Founder #4:
+first_name: Edgar (0.95)
+last_name: Ngwenya (0.95)
+role: Lead Engineer (0.95)
+reason: Explicitly stated as 'Lead Engineer'.
+founder_tag: Male (0.95) reason: Name and context identify founder as male.",[],1,0.115628,0.115628,222.359,222.359
+Datamind Audio Pitch Deck.pdf,text_extract,gpt-4o-mini,gpt-4o-mini,,AI & Machine Learning,Applications,0.95,"[""Artificial Intelligence"", ""AI Tools"", ""AI audio"", ""Generative AI"", ""AI models"", ""AI capabilities"", ""AI music"", ""AI integration""]","The pitch deck extensively discusses the use of artificial intelligence in audio production, highlighting how AI is reshaping traditional industry practices. This indicates a strong alignment with the AI & Machine Learning sector.",The focus on developing AI tools specifically for audio professionals and creators places the startup firmly within the Applications sub-sector of AI & Machine Learning. It emphasizes the practical applications of AI in enhancing creativity and productivity in audio production.,,,0,,0,"Empowering human creativity in the AI era through sound, community, and commerce",0.95,Seed,0.9,Slide indicates 'Seed Raise: $2.5M (£1.9M)',,,,,0,2500000,0.9,GBP,0.9,Convertible Financing,0.9,Instrument mentioned is SAFE with 20% discount,Post-money SAFE,0.85,Slide specifically states 'Instrument: SAFE (20% Discount)',,0,20,0.85,,,,0,,0,2500000,0.9,GBP,0.9,Convertible Financing,0.9,Instrument mentioned is SAFE with 20% discount,Post-money SAFE,0.85,Slide specifically states 'Instrument: SAFE (20% Discount)',"Founder #1:
+first_name: Catherine (0.95)
+last_name: Stewart (0.95)
+role: Co-founder (0.95)
+reason: Slide mentions 'Catherine Stewart, CEO, Cofounder of MEND'
+founder_tags: []
+
+Founder #2:
+first_name: Ben (0.95)
+last_name: Cantil (0.95)
+role: CTO (0.95)
+reason: Slide mentions 'Ben Cantil, CTO'
+founder_tags: []
+
+Founder #3:
+first_name: Chris (0.95)
+last_name: Calitz (0.95)
+role: COO (0.95)
+reason: Slide mentions 'Chris Calitz, COO'
+founder_tags: []
+
+Founder #4:
+first_name: Chris (0.95)
+last_name: Woods (0.95)
+role: CMO (0.95)
+reason: Slide mentions 'Chris Woods, CMO'
+founder_tags: []",[],20,0.002281,0.000114,28.924,1.446
+Datamind Audio Pitch Deck.pdf,ocr_extract,gpt-4o-mini,gpt-4o-mini,,AI & Machine Learning,Applications,0.95,"[""AI"", ""music production"", ""sound production"", ""audio tools"", ""AI capabilities"", ""AI music tools"", ""AI audio tool users"", ""AI-powered analytics"", ""creative"", ""productivity"", ""audio engineering""]","The startup is heavily focused on integrating AI technologies into the audio industry, which is a clear indicator of its alignment with the AI & Machine Learning sector. The pitch highlights how AI is disrupting traditional audio production and enhancing creativity, which falls under the broad umbrella of AI applications.","The emphasis on AI applications for audio production tools, such as plugins and SaaS products tailored for music producers and sound designers, indicates a strong fit with the 'Applications' sub-sector. The solutions presented demonstrate the use of AI to enhance workflows and creative processes in the audio industry.",,0,US,0.9,The startup is based in the United States as inferred from the context.,N America,0.9,Country is US which maps to N America.,"Empowering human creativity in the AI era through sound, community, and commerce",0.95,Seed,0.9,Slide mentions 'Seed Raise: $2.5M' indicating the startup is at the seed stage.,,0,,0,,0,,0,2500000,0.9,USD,0.9,Convertible Financing,0.9,Instrument is a SAFE as mentioned in the slides.,Post-money SAFE,0.85,The slide specifies 'Instrument: SAFE (20% Discount)'.,,0,20,0.85,,0,,0,,0,,0,"Founder #1:
+first_name: Catherine (0.95)
+last_name: Stewart (0.95)
+role: Co-founder (0.95)
+reason: Slide states she is a Co-founder and CEO.
+founder_tags: []
+
+Founder #2:
+first_name: Chris (0.95)
+last_name: Calitz (0.95)
+role: Co-founder (0.95)
+reason: Slide states he is a Co-founder and COO.
+founder_tags: []
+
+Founder #3:
+first_name: Ben (0.95)
+last_name: Cantil (0.95)
+role: CTO (0.95)
+reason: Slide explicitly states his role as CTO.
+founder_tags: []
+
+Founder #4:
+first_name: Chris (0.95)
+last_name: Woods (0.95)
+role: CMO (0.95)
+reason: Slide explicitly states his role as CMO.
+founder_tags: []",[],20,0.00168,8.4e-05,26.29,1.315
+Datamind Audio Pitch Deck.pdf,llama_extract,gpt-4o-mini,gpt-4o-mini,,AI & Machine Learning,Applications,0.95,"[""Artificial Intelligence"", ""AI Tools"", ""AI Audio Platform"", ""AI music tools"", ""AI capabilities"", ""Generative AI"", ""AI model training"", ""AI SaaS Tool""]","The pitch deck focuses heavily on the use of AI technology to enhance audio production, indicating a clear connection to the AI & Machine Learning sector.","The solutions offered revolve around applications of AI in audio production, making 'Applications' the most fitting sub-sector as it directly relates to practical implementations of AI technologies.",,,0,,0,"Empowering human creativity in the AI era through sound, community, and commerce",0.95,Seed,0.9,The slide states 'Seed Raise: $2.5M' which indicates the startup is in the seed stage.,,,0,,0,,0,2500000,0.9,USD,0.9,Convertible Financing,0.9,The slide states 'Instrument: SAFE (20% Discount)' which indicates convertible financing.,Post-money SAFE,0.9,Mention of SAFE note implies a post-money structure.,,0,20,0.9,,,0,,0,,0,"Founder #1:
+first_name: Catherine (0.95)
+last_name: Stewart (0.95)
+role: CEO (0.95)
+reason: Slide states 'Catherine Stewart, CEO'
+founder_tag: None (0) reason: 
+
+Founder #2:
+first_name: Chris (0.95)
+last_name: Calitz (0.95)
+role: COO (0.95)
+reason: Slide states 'Chris Calitz, COO'
+founder_tag: None (0) reason: 
+
+Founder #3:
+first_name: Ben (0.95)
+last_name: Cantil (0.95)
+role: CTO (0.95)
+reason: Slide states 'Ben Cantil, CTO'
+founder_tag: None (0) reason: 
+
+Founder #4:
+first_name: Chris (0.95)
+last_name: Woods (0.95)
+role: CMO (0.95)
+reason: Slide states 'Chris Woods, CMO'
+founder_tag: None (0) reason:",[],20,0.002925,0.000146,108.171,5.409
+Datamind Audio Pitch Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,AI & Machine Learning,Applications,0.9,"[""AI"", ""audio"", ""music production"", ""sound design"", ""AI tools"", ""creativity"", ""creator community"", ""workflow inefficiencies"", ""modular architecture"", ""monetize"", ""game development""]","The pitch deck emphasizes how AI is reshaping the audio industry, particularly focusing on tools that enhance creativity and productivity for audio professionals. The use of AI technologies is a central theme throughout the document, showcasing the application of AI in sound production and audio tools.","The sub-sector 'Applications' is chosen because the startup's tools directly apply AI technologies to solve specific problems in music and sound production. The deck discusses AI tools that empower creators, enhance workflows, and enable monetization, which fits well within the Applications category of AI & Machine Learning.",,0,,0,,0,"Empowering human creativity in the AI era through sound, community, and commerce.",0.95,Seed,0.9,Slide mentions 'Seed Raise: $2.5M' and discusses funding details.,,,,0,,0,2500000,0.9,USD,0.9,Convertible Financing,0.9,Slide mentions 'SAFE (20% Discount)',Post-money SAFE,0.85,Implied by the mention of SAFE.,,0,20,0.85,218000,0.9,USD,0.9,Equity,0.9,Mentioned in the funding section.,,0,"Founder #1:
+first_name: Catherine (0.95)
+last_name: Stewart (0.95)
+role: Co-founder (0.95)
+reason: Slide states 'Catherine Stewart, CEO' indicating co-founder status.
+founder_tags: []
+
+Founder #2:
+first_name: Chris (0.95)
+last_name: Calitz (0.95)
+role: Co-founder (0.95)
+reason: Slide states 'Chris Calitz, COO' indicating co-founder status.
+founder_tags: []
+
+Founder #3:
+first_name: Ben (0.95)
+last_name: Cantil (0.95)
+role: Co-founder (0.95)
+reason: Slide states 'Ben Cantil, CTO' indicating co-founder status.
+founder_tags: []
+
+Founder #4:
+first_name: Chris (0.95)
+last_name: Woods (0.95)
+role: Co-founder (0.95)
+reason: Slide states 'Chris Woods, CMO' indicating co-founder status.
+founder_tags: []",[],20,0.116079,0.005804,201.116,10.056

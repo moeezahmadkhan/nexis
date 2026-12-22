@@ -1,0 +1,20 @@
+[
+  {
+    "origin": [
+      "https://silmaril.cc",
+      "http://localhost:8000",
+      "http://localhost:8080"
+    ],
+    "method": ["GET", "HEAD", "PUT", "POST", "DELETE"],
+    "responseHeader": [
+      "Content-Type",
+      "Content-Range",
+      "Authorization",
+      "x-goog-resumable",
+      "x-upload-content-type",
+      "x-upload-content-length",
+      "Range"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]

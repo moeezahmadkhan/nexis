@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background:              213 30%  6%;
+    --foreground:                0  0% 100%;
+
+    --card:                    213 20% 13%;
+    --card-foreground:           0  0% 100%;
+
+    --popover:                 213 20% 13%;
+    --popover-foreground:        0  0% 100%;
+
+    --primary:                 157 39% 22%;  /* #234F3E — forest green fill */
+    --primary-foreground:        0  0% 100%; /* white text on dark green */
+
+    --secondary:               213 20% 13%;
+    --secondary-foreground:    220  9% 60%;
+
+    --muted:                   213 21%  9%;
+    --muted-foreground:        220  9% 60%;
+
+    --accent:                  157 39% 22%;
+    --accent-foreground:         0  0% 100%;
+
+    --border:                  213 20% 16%;  /* #1E2530 — ghost border */
+    --input:                   213 21%  9%;
+    --ring:                    154 43% 51%;  /* #4DB88A — lighter for visible focus rings */
+
+    --destructive:               0 84% 60%;
+    --destructive-foreground:    0  0% 100%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background:      213 30%  6%;
+    --sidebar-foreground:        0  0% 100%;
+    --sidebar-primary:         157 39% 22%;
+    --sidebar-primary-foreground: 0  0% 100%;
+    --sidebar-accent-foreground: 154 43% 51%;  /* #4DB88A — text accent */
+    --sidebar-border:          213 20% 16%;
+    --sidebar-ring:            154 43% 51%;
+
+    --success:                 142 71% 45%;
+    --success-foreground:        0  0% 100%;
+    --warning:                  38 92% 50%;
+    --warning-foreground:        0  0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .soft-card {
+    @apply rounded-2xl border bg-card/40 shadow-sm;
+  }
+  .soft-sticky-thead {
+    /* keep under sidebar while still above rows */
+    @apply sticky top-0 z-[5] bg-muted/40 backdrop-blur supports-[backdrop-filter]:bg-muted/30;
+  }
+  .soft-input {
+    @apply bg-muted/20 border border-border rounded-xl text-foreground placeholder:text-muted-foreground
+           focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40
+           transition-colors;
+  }
+}
+

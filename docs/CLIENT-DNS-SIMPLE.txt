@@ -1,0 +1,47 @@
+================================================================================
+  SILMARIL.CC — WHAT YOU NEED TO DO IN GODADDY (simple version)
+================================================================================
+
+Hi,
+
+We’ve moved the Silmaril website to a new server. So that silmaril.cc opens
+correctly, you need to update one setting in your GoDaddy account.
+
+--------------------------------------------------------------------------------
+WHAT TO ENTER
+--------------------------------------------------------------------------------
+
+  In GoDaddy DNS for silmaril.cc, set the main address to this number:
+
+      34.69.63.224
+
+  (Copy it exactly: no spaces, no "www", no "http" — just that number.)
+
+--------------------------------------------------------------------------------
+HOW TO DO IT (3 steps)
+--------------------------------------------------------------------------------
+
+  1. Go to https://www.godaddy.com and sign in.
+
+  2. Open your domain "silmaril.cc" and go to "DNS" or "Manage DNS"
+     (where you see the list of records for the domain).
+
+  3. Find the "A" record for "@" (or the main silmaril.cc row).
+     - If it’s there: click Edit and change the "Value" to: 34.69.63.224
+     - If it’s not there: Add a new record → Type: A, Name: @, Value: 34.69.63.224
+     Then click Save.
+
+--------------------------------------------------------------------------------
+THAT’S IT
+--------------------------------------------------------------------------------
+
+  After you save, the change can take from a few minutes up to a couple of
+  hours to apply. You don’t need to do anything else. We’ll turn on the
+  secure padlock (https) on our side once the update is live.
+
+  If you get stuck, send us a screenshot of your GoDaddy DNS page and we’ll
+  guide you.
+
+  Thanks!
+
+================================================================================

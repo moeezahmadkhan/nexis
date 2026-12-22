@@ -1,0 +1,591 @@
+filename,mode,sector_model,company_model,parse_model,total_pages,total_cost_usd,cost_per_page_usd,total_time_sec,time_per_page_sec,parsing_cost_usd,sector_cost_usd,value_cost_usd,total_credits,credits_per_page,startup_name,website,country,region,one_liner,startup_stage,annual_revenue,pre_product/pre_revenue,founder_tags,founders,sector,sub-sector,matched_keywords,TOR fundraising amount,TOR instrument,TOR instrument type,TOR valuation,pre-seed fundraising amount,pre-seed instrument,pre-seed instrument type,pre-seed valuation,pre-seed discount,seed fundraising amount,seed instrument,seed instrument type,seed valuation,seed discount,series-a fundraising amount,series-a instrument,series-a instrument type,series-a valuation,series-a discount,series-b fundraising amount,series-b instrument,series-b instrument type,series-b valuation,series-b discount,series-c fundraising amount,series-c instrument,series-c instrument type,series-c valuation,series-c discount,series-d fundraising amount,series-d instrument,series-d instrument type,series-d valuation,series-d discount,series-e fundraising amount,series-e instrument,series-e instrument type,series-e valuation,series-e discount
+DealCode Docsend Deck.pdf,text_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,20,0.002395,0.00012,322.823,16.141,0.0,0.001004,0.001391,N/A,N/A,"dealcode
+conf: 0.95",,"DE
+conf: 0.9
+reason: Slide: 'Dealcode GmbH Berlin'","Western & Central Europe
+conf: 0.9
+reason: Country DE maps to Western & Central Europe","Sales automation reinvented to free sales reps from tools with AI
+conf: 0.95","Series A
+conf: 0.95
+reason: Slide: 'SZM in Series A funding'","1400000
+conf: 0.9","False
+conf: 0.95
+reason: Slide: 'dealcode's ARR grew from $400k to $1.4M in 12 months'",,"Alexander Weltzsch
+CEO & Co-Founder
+conf: 0.95
+reason: Slide label: 'Alexander Weltzsch CEO & Co-Founder'","AI & Machine Learning
+conf: 0.9
+reason: The pitch deck focuses heavily on the application of AI technologies to automate and enhance sales processes. This fits directly into the AI & Machine Learning sector, which encompasses the use of artificial intelligence for various applications.","Applications
+conf: 0.9
+reason: The sub-sector 'Applications' is chosen because the deck specifically discusses AI agents that automate sales functions, which is a clear application of AI technology in a business context. The emphasis on generative AI and sales intelligence further solidifies this categorization.",AI; Sales automation; AI agents; Generative AI; Sales intelligence; Marketing automation,"2000000
+conf: 0.95","Convertible Financing
+conf: 0.95
+reason: Slide: 'dealcode Al is seeking $2M in Series A funding'",,,,,,,,,,,,,"2000000
+conf: 0.95","Convertible Financing
+conf: 0.95
+reason: Slide: 'dealcode Al is seeking $2M in Series A funding'",,,,,,,,,,,,,,,,,,,,,,,
+DealCode Docsend Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,20,0.114694,0.005735,232.424,11.621,0.112203,0.000952,0.001539,N/A,N/A,"dealcode
+conf: 0.98",,"DE
+conf: 0.9
+reason: Slide: 'Locations: Berlin | Hamburg | Valencia | Yerevan'","Western & Central Europe
+conf: 0.9
+reason: Country DE maps to Western & Central Europe","Sales automation reinvented to free sales reps from tools with AI.
+conf: 0.95","Series A
+conf: 0.9
+reason: Slide: 'Seeking $7M in Series A funding'","1400000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: 'dealcode's ARR grew from $400k to $1.4M in 12 months.'",,"Alexander Weltzsch
+CEO & Co-Founder
+conf: 0.95
+reason: Slide label: 'Alexander Weltzsch | CEO & Co-Founder'","Enterprise Software
+conf: 0.9
+reason: The pitch deck focuses on a software solution that automates and enhances sales processes, which aligns closely with the Enterprise Software sector that includes tools aimed at improving business operations.","Core Business
+conf: 0.9
+reason: The emphasis on sales automation, the use of AI agents, and the overall goal to improve sales efficiency directly correlates with the Core Business sub-sector, which is centered on B2B SaaS solutions designed to optimize business functions.",B2B SaaS; Sales Automation; AI Agents; Sales Intelligence; Marketing Automation; Generative AI,"7000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Seeking $7M in Series A funding'",,,"800000
+conf: 0.9","Equity
+conf: 0.8
+reason: Slide: '2022: $0.8M Pre-Seed'",,,,,,,,,"7000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Seeking $7M in Series A funding'",,,,,,,,,,,,,,,,,,,,,,,
+Coinroll Final Pitch Deck 5_Aug_2022.pdf,text_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,12,0.002602,0.000217,51.831,4.319,0.0,0.000979,0.001623,N/A,N/A,"Coinroll
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'Coinroll is focused on...all US regulations'","N America
+conf: 0.95
+reason: Country US maps to N America","Secure and compliant digital investment solutions for institutional investors
+conf: 0.95","Pre-seed
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round'",,,LGBTQ,"Jeffry Waye
+Founder & CEO
+conf: 0.95
+reason: Slide label: 'Founder | CEO'
+tags: LGBTQ
+---
+Jay Bugg
+Co-Founder & COO
+conf: 0.95
+reason: Slide label: 'Co-Founder | COO'
+---
+Justin Taylor
+Co-Founder & CTO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CTO'
+---
+Rob Uy
+Co-Founder & CLO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CLO'","FinTech
+conf: 0.9
+reason: The pitch deck revolves around a platform that facilitates digital investments specifically in cryptocurrencies, which falls squarely within the financial technology sector.","Crypto & Digital Assets
+conf: 0.9
+reason: The focus on cryptocurrency investments, compliance with regulations, and tools for managing crypto portfolios clearly align with the 'Crypto & Digital Assets' sub-sector, which specializes in digital currencies and related services.",digital investment; crypto; institutional investors; compliance; cryptocurrency; crypto portfolio; crypto staking; tax tracking; secure platform,"15000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.8
+reason: Slide: 'closed $500k SAFE with Good People Ventures'",,"500000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.8
+reason: Slide: 'closed $500k SAFE with Good People Ventures'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Coinroll Final Pitch Deck 5_Aug_2022.pdf,ocr_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,12,0.001785,0.000149,36.609,3.051,0.0,0.000548,0.001237,N/A,N/A,"Coinroll
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'Coinroll is focused on building trust and being fully compliant with all US regulations'","N America
+conf: 0.95
+reason: Country US maps to N America","Secure and compliant digital investment solutions for institutional investors
+conf: 0.95","Pre-seed
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'",,,LGBTQ,"Jeffry Waye
+Founder & CEO
+conf: 0.95
+reason: Slide label: 'Founder | CEO'
+tags: LGBTQ
+---
+Jay Bugg
+Co-Founder & COO
+conf: 0.95
+reason: Slide label: 'Co-Founder | COO'
+---
+Justin Taylor
+Co-Founder & CTO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CTO'
+---
+Rob Uy
+Co-Founder & CLO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CLO'","FinTech
+conf: 0.95
+reason: The pitch deck is focused on providing a financial technology solution for institutional investors looking to engage with cryptocurrency, which clearly aligns with the FinTech sector.","Crypto & Digital Assets
+conf: 0.95
+reason: The sub-sector 'Crypto & Digital Assets' is chosen due to the deck's emphasis on cryptocurrency investment solutions, compliance with regulations, and features specifically designed for managing digital assets, indicating a primary focus on the cryptocurrency market.",digital investment; institutional investors; crypto; compliance; cryptocurrency; portfolio tracking; crypto staking; digital assets,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'We are in the process of coming out of stealth and opening our Seed Venture Round of $15m'",,,"500000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.85
+reason: Slide: 'via SAFE'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Coinroll Final Pitch Deck 5_Aug_2022.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,12,0.029055,0.002421,110.458,9.205,0.027102,0.000708,0.001245,N/A,N/A,"Coinroll
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'Coinroll specializes in improving US customer crypto engagement'","N America
+conf: 0.95
+reason: Country US maps to N America","Secure and compliant digital investment solutions for institutional investors
+conf: 0.95","Seed
+conf: 0.9
+reason: Slide: 'We are in the process of coming out of stealth and opening our Seed Venture Round'",,,LGBTQ,"Jeffry Waye
+Founder | CEO
+conf: 0.95
+reason: Slide label: 'Founder | CEO: Jeffry Waye ""Mando""'
+tags: LGBTQ
+---
+Jay Bugg
+Co-Founder | COO
+conf: 0.95
+reason: Slide label: 'Co-Founder | COO: Jay Bugg'
+---
+Justin Taylor
+Co-Founder | CTO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CTO: Justin Taylor'
+---
+Rob Uy
+Co-Founder | CLO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CLO: Rob Uy'","FinTech
+conf: 0.9
+reason: The pitch deck focuses on providing financial technology solutions tailored for institutional investors within the cryptocurrency market, which directly aligns with the FinTech sector.","Crypto & Digital Assets
+conf: 0.9
+reason: The emphasis on digital investment solutions, compliance with regulations, and specific services related to cryptocurrencies clearly indicates that the company's primary offerings are centered around crypto assets, categorizing it within the Crypto & Digital Assets sub-sector.",Digital investment; institutional investors; crypto engagement; compliance; cryptocurrency; crypto portfolio; crypto staking; cryptocurrency hedge funds,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.85
+reason: Slide: 'We closed $500k SAFE with Good People Ventures'",,"500000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'We closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.85
+reason: Slide: 'We closed $500k SAFE with Good People Ventures'",,,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'opening our Seed Venture Round of $15m'",,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Coinroll Final Pitch Deck 5_Aug_2022.pdf,llama_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,12,0.542956,0.045246,85.246,7.104,0.54,0.001374,0.001582,540,45,"Coinroll
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide mentions 'US customer crypto engagement'","N America
+conf: 0.95
+reason: Country US maps to N America","Secure and compliant digital investment solutions for institutional investors
+conf: 0.95","Seed
+conf: 0.9
+reason: Slide states 'opening our Seed Venture Round of $15m'",,"False
+conf: 0.9
+reason: Slide mentions 'current revenue streams identified'",LGBTQ,"Jeffry Waye
+Founder & CEO
+conf: 0.95
+reason: Slide label: 'Founder | CEO'
+tags: LGBTQ
+---
+Jay Bugg
+Co-Founder & COO
+conf: 0.95
+reason: Slide label: 'Co-Founder | COO'
+---
+Justin Taylor
+Co-Founder & CTO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CTO'
+---
+Rob Uy
+Co-Founder & CLO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CLO'","FinTech
+conf: 0.95
+reason: The pitch deck focuses on providing a secure platform for digital investments, specifically targeting institutional investors, which aligns with the FinTech sector.","Investment & Trading
+conf: 0.95
+reason: The emphasis on investment solutions, portfolio tracking, and crypto staking directly correlates with the Investment & Trading sub-sector of FinTech, highlighting the focus on enabling investments in cryptocurrency.",Digital Banking; Investment Platform; Cryptocurrency; Crypto Exchange; Tax Reporting; Portfolio Tracking; Crypto Staking; Institutional Investors,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide states 'closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Pre-money SAFE
+conf: 0.8
+reason: SAFE typically implies Pre-money unless otherwise stated",,"500000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide states 'closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Pre-money SAFE
+conf: 0.8
+reason: SAFE typically implies Pre-money unless otherwise stated",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,text_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,19,0.002843,0.00015,251.299,13.226,0.0,0.001157,0.001686,N/A,N/A,"Taxfyle
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'AIl our Pros are US based'","N America
+conf: 0.95
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.9","Seed
+conf: 0.6
+reason: Slide: 'VC-Backed'",,,,"Richard Lavina
+CEO & Co-founder
+conf: 0.95
+reason: Slide label: 'CEO & Co-founder'
+---
+Michael 
+Co-founder
+conf: 0.95
+reason: Slide label: 'Co-founder'
+---
+Steven de Ia Fe
+CFO
+conf: 0.95
+reason: Slide label: 'CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.95
+reason: Slide label: 'CTO'","FinTech
+conf: 0.9
+reason: The pitch deck focuses on a technology platform that enhances tax preparation services, which is a key aspect of financial technology. The integration of AI into tax services highlights its innovative approach in the financial sector.","Digital Banking & Neobanks
+conf: 0.9
+reason: The emphasis on providing tax services through a digital platform, connecting users with CPAs and automating parts of the tax process, aligns closely with the Digital Banking & Neobanks sub-sector. This sub-sector includes services that streamline financial processes, similar to how Taxfyle operates.",tax; AI; tax preparation; CPA; IRS; professional assistance; tax filings; fintech; embedded; automation,"8000000
+conf: 0.9","Convertible Financing
+conf: 0.85
+reason: Slide: 'Paying down our remaining debt to provide Convertible Note investors senior liquidity preference'","Convertible Note
+conf: 0.9
+reason: Slide: 'Convertible Note'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,19,0.109887,0.005784,237.761,12.514,0.107261,0.001102,0.001524,N/A,N/A,"Taxfyle
+conf: 0.95",,"US
+conf: 0.9
+reason: Slide: 'All our Pros are US based'","N America
+conf: 0.9
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.95","Seed
+conf: 0","40000000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: '250,000+ filings performed'",,"Richard Laviña
+Co-founder & CEO
+conf: 0.6
+reason: Slide: 'Richard Laviña, CEO & Co-founder'
+---
+Michael Maurizio
+Co-founder
+conf: 0.6
+reason: Slide: 'Michael Maurizio, Co-founder'
+---
+Steven de la Fe
+CFO
+conf: 0.6
+reason: Slide: 'Steven de la Fe, CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.6
+reason: Slide: 'Phillip Ingelmo, CTO'","FinTech
+conf: 0.9
+reason: The startup operates in the financial technology space, specifically related to tax services and automation, aligning well with the FinTech sector.","Digital Banking & Neobanks
+conf: 0.9
+reason: The emphasis on tax filing, compliance, and integration with financial platforms positions Taxfyle within the Digital Banking & Neobanks sub-sector, as it provides a financial service that enhances the operational capabilities of both individual professionals and larger financial entities.",AI Tax Platform; tax preparation; tax filing assistance; tax services; tax compliance; embedded B2B2C distribution; fintech companies,"8000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'Total round size $8M'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,llama_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,19,0.857861,0.045151,147.137,7.744,0.855,0.001131,0.00173,855,45,"Taxfyle
+conf: 0.95",,"US
+conf: 0.95
+reason: Headquarters in Miami, FL","N America
+conf: 0.95
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.9","Seed
+conf: 0.0","14000000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: '250,000+ Filings Performed'",,"Richard Laviña
+CEO & Co-founder
+conf: 0.95
+reason: Slide label: 'CEO & Co-founder'
+---
+Michael 
+Co-founder
+conf: 0.95
+reason: Slide label: 'Co-founder'
+---
+Steven de la Fe
+CFO
+conf: 0.95
+reason: Slide label: 'CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.95
+reason: Slide label: 'CTO'","FinTech
+conf: 0.9
+reason: The content of the pitch deck focuses on a platform that provides tax-related services, which fits squarely within the FinTech sector, as it involves financial technology solutions that optimize the tax preparation process.","Tax & Compliance
+conf: 0.9
+reason: The sub-sector 'Tax & Compliance' is appropriate because the startup specifically addresses tax preparation and compliance issues through its AI-powered platform, directly indicating its involvement in the tax services domain.",tax preparation; tax filing; CPA; IRS; AI tax; tax compliance; on-demand communication tools; automating tax returns,"4000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Total round size $8M'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DealCode Docsend Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,20,0.091065,0.004553,141.753,7.088,0.088648,0.001041,0.001376,N/A,N/A,"Dealcode
+conf: 0.95",,"DE
+conf: 0.9
+reason: Slide: 'Dealcode GmbH Locations: Berlin, Hamburg, Valencia, Yerevan'","Western & Central Europe
+conf: 0.9
+reason: Country DE maps to Western & Central Europe","Sales automation reinvented to free sales reps from tools with AI
+conf: 0.95","Series A
+conf: 0.9
+reason: Slide: 'Series A Financing Round'","1400000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: 'Dealcode’s ARR grew from $400k to $1.4M in 12 months'",,"Alexander Weltzsch
+CEO & Co-Founder
+conf: 0.95
+reason: Slide label: 'Alexander Weltzsch | CEO & Co-Founder'","Enterprise Software
+conf: 0.9
+reason: The startup focuses on providing sales automation solutions, which falls under the broader category of Enterprise Software as it targets businesses looking to optimize their sales processes.","Core Business
+conf: 0.9
+reason: The content heavily emphasizes B2B sales automation, AI integration in sales processes, and efficient sales tools, aligning strongly with the Core Business sub-sector of Enterprise Software.",B2B SaaS; Sales automation; AI; Sales intelligence; Marketing automation; Sales Data; Revenue Intelligence,"7000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Dealcode AI is seeking $7M in Series A funding'",,,,,,,,"350000
+conf: 0.9","Equity
+conf: 0.8
+reason: Slide: '2023 | Seed | $350k ARR'",,,,"7000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Dealcode AI is seeking $7M in Series A funding'",,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,19,0.095855,0.005045,169.884,8.941,0.092995,0.001166,0.001694,N/A,N/A,"Taxfyle
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'All our Pros are US based'","N America
+conf: 0.95
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.9",,"14000000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: '250,000+ Filings Performed'",,"Richard Laviña
+CEO & Co-founder
+conf: 0.95
+reason: Slide label: 'Richard Laviña - CEO & Co-founder'
+---
+Michael Mouriz
+Co-founder
+conf: 0.95
+reason: Slide label: 'Michael Mouriz - Co-founder'
+---
+Steven de la Fe
+CFO
+conf: 0.95
+reason: Slide label: 'Steven de la Fe - CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.95
+reason: Slide label: 'Phillip Ingelmo - CTO'","FinTech
+conf: 0.9
+reason: The pitch deck primarily revolves around a platform that utilizes AI to streamline tax-related services, which falls under financial technology. The focus on tax preparation and compliance services highlights the financial aspect of the business, aligning it closely with the FinTech sector.","Digital Banking & Neobanks
+conf: 0.9
+reason: The business model emphasizes providing tax services through a technology platform, connecting consumers with tax professionals, similar to how digital banking platforms connect users with banking services. The mention of partnerships with fintech companies and the integration of tax services into existing financial workflows further supports the classification in the Digital Banking & Neobanks sub-sector.",AI Tax Platform; Tax Professionals; tax filing; tax preparation; tax services; embedded; fintech companies,"8000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'Total round size: $8M'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Coinroll Final Pitch Deck 5_Aug_2022.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,12,0.039952,0.003329,100.741,8.395,0.03801,0.000723,0.001219,N/A,N/A,"Coinroll
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'Coinroll is focused on building trust and being fully compliant with all US regulations'","N America
+conf: 0.95
+reason: Country US maps to N America","Secure and compliant digital investment solutions for institutional investors
+conf: 0.95","Seed
+conf: 0.9
+reason: Slide: 'opening our Seed Venture Round of $15m'",,,LGBTQ,"Jeffry Waye
+Founder | CEO
+conf: 0.95
+reason: Slide label: 'Founder | CEO: Jeffry Waye “Mando”'
+tags: LGBTQ
+---
+Jay Bugg
+Co-Founder | COO
+conf: 0.95
+reason: Slide label: 'Co-Founder | COO: Jay Bugg'
+---
+Justin Taylor
+Co-Founder | CTO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CTO: Justin Taylor'
+---
+Rob Uy
+Co-Founder | CLO
+conf: 0.95
+reason: Slide label: 'Co-Founder | CLO: Rob Uy'","FinTech
+conf: 0.95
+reason: The content of the pitch deck emphasizes providing financial technology solutions specifically catered towards cryptocurrency investments and institutional investors. Therefore, FinTech is the appropriate sector.","Investment & Trading
+conf: 0.95
+reason: The sub-sector Investment & Trading is chosen because the pitch revolves around facilitating digital asset management, trading, and investment strategies for institutional investors, highlighting features like portfolio tracking and crypto staking.",crypto; cryptocurrency; digital investment; institutional investors; portfolio tracking; crypto exchange; crypto staking; digital assets; investment; liquidity,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.85
+reason: Slide: 'closed $500k SAFE'",,"500000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'closed $500k Pre-Seed Friends-and-Family Funding Round via SAFE'","Post-money SAFE
+conf: 0.85
+reason: Slide: 'closed $500k SAFE'",,,"15000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'opening our Seed Venture Round of $15m'",,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ZTL_Pitchdeck.pptx.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,14,0.094898,0.006778,185.437,13.246,0.092028,0.001095,0.001775,N/A,N/A,"ZTL Payment Solution AS
+conf: 0.95","ztlpay.io
+conf: 0.95","NO
+conf: 0.95
+reason: Slide: 'HQ in: Oslo, Norway'","Western & Central Europe
+conf: 0.95
+reason: Country NO maps to Western & Central Europe","Embedded payment platform for ERP systems
+conf: 0.9","Seed
+conf: 0.6
+reason: Stage not explicitly stated, but presence of clients and operations suggests growth",,"False
+conf: 0.8
+reason: Slide states: 'Currently live in Norway, Sweden, and Denmark'",,"Andreas Bjerke
+CEO and Co-founder
+conf: 0.95
+reason: Slide label: 'CEO and Co-founder'
+---
+Stein Gulbrandsen
+Co-founder and SVP
+conf: 0.95
+reason: Slide label: 'Co-founder and SVP'
+---
+Sabine Merky
+CFO
+conf: 0.95
+reason: Slide label: 'CFO'
+---
+Pål Myren
+CTO/COO
+conf: 0.95
+reason: Slide label: 'CTO/COO'
+---
+Vegard Aven
+Delivery Director
+conf: 0.95
+reason: Slide label: 'Delivery Director'","FinTech
+conf: 0.95
+reason: The startup focuses on providing payment services and solutions which directly align with the FinTech sector, particularly in offering innovative financial technologies to enhance banking and payment processes.","Payments & Money Movement
+conf: 0.95
+reason: The emphasis on embedded payment solutions, B2B payment services, and transaction processing clearly positions the startup within the Payments & Money Movement sub-sector of FinTech, as it addresses payment processing and banking services for corporate clients.",embedded payment platform; B2B payment service; KYC Onboarding; domestic and international payments; transactional banking; cost-efficiency; FX rates,"1000000
+conf: 0.9","Convertible Financing
+conf: 0.6
+reason: Slide states: 'bridge-financing'",,"10900000
+conf: 0.9",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Cuvama Pitch Deck [Copy].pptx,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,20,0.100696,0.005035,182.849,9.142,0.098457,0.000934,0.001305,N/A,N/A,"Cuvama
+conf: 0.95",,,,"Customer Value Management (CVM) platform
+conf: 0.9","Seed
+conf: 0.9
+reason: Slide: 'Raising $2.6M seed round'","550000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: '15 paying customers on 12-24 month SaaS agreements; >$550k ARR by EOY'",,"Mrinal Gurbaxani
+Co-Founder & CEO
+conf: 0.95
+reason: Slide label: 'MG Gurbaxani: Co-Founder & CEO'
+---
+Alex Smith
+Co-Founder
+conf: 0.95
+reason: Slide label: 'Alex Smith: Co-Founder'
+---
+Edgar Ngwenya
+Lead Engineer
+conf: 0.95
+reason: Slide label: 'Edgar Ngwenya: Lead Engineer'
+---
+Alessandre Naro
+Non-Exec. Director
+conf: 0.95
+reason: Slide label: 'Alessandre Naro: Non-Exec. Director'","Enterprise Software
+conf: 0.95
+reason: The pitch deck focuses on a B2B SaaS platform aimed at enhancing customer relationships and value management, which directly aligns with the 'Enterprise Software' sector that encompasses software solutions designed for businesses.","Core Business
+conf: 0.95
+reason: The specific focus on Customer Value Management (CVM) and its importance in driving sales and customer success indicates a strong alignment with the 'Core Business' sub-sector, which emphasizes business processes and tools critical to operational and strategic performance.",B2B SaaS; Customer Value Management; Sales; Customer Success; Marketing; Value Management; User Adoption,"2600000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Raising $2.6M seed round'",,,"1450000
+conf: 0.9","Equity
+conf: 0.9
+reason: Slide: '$1.45M pre-seed led by mxv capital'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o-mini,19,0.110172,0.005799,200.778,10.567,0.107371,0.001148,0.001653,N/A,N/A,"Taxfyle
+conf: 0.95",,"US
+conf: 0.9
+reason: Headquarters in Miami, FL","N America
+conf: 0.9
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.95","Seed
+conf: 0",,,,"Richard Laviña
+CEO & Co-founder
+conf: 0.95
+reason: Slide label: 'CEO & Co-founder'
+---
+Michael Maurizo
+Co-founder
+conf: 0.95
+reason: Slide label: 'Co-founder'
+---
+Steven de la Fe
+CFO
+conf: 0.95
+reason: Slide label: 'CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.95
+reason: Slide label: 'CTO'","FinTech
+conf: 0.9
+reason: The pitch deck clearly revolves around a financial technology solution aimed at improving tax preparation and filing processes. It addresses issues related to tax services, which is a core aspect of the FinTech sector.","Tax Technology
+conf: 0.9
+reason: The focus on tax technology, including automation of tax filing and the use of AI to connect tax professionals with clients, fits strongly within the Tax Technology sub-sector. The keywords indicate a specialized approach to the tax process, utilizing technology to enhance efficiency.",AI Tax Platform; Tax Professionals; Tax Preparation; Tax Filing; CPA; IRS; On-demand; Automation; Embedded Tax Services,"8000000
+conf: 0.9","Convertible Financing
+conf: 0.9
+reason: Slide: 'Total round size $8M'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Taxfyle Pitch Deck.pdf,llm_extract,gpt-4o-mini,gpt-4o-mini,gpt-4o,19,0.09613,0.005059,183.014,9.632,0.093295,0.001133,0.001702,N/A,N/A,"Taxfyle
+conf: 0.95",,"US
+conf: 0.95
+reason: Slide: 'All our Pros are US based'","N America
+conf: 0.95
+reason: Country US maps to N America","Embeddable AI Tax Platform
+conf: 0.95","Seed
+conf: 0","14000000
+conf: 0.9","False
+conf: 0.9
+reason: Slide: '250,000+ Filings Performed'",,"Richard Laviña
+CEO & Co-founder
+conf: 0.95
+reason: Slide label: 'CEO & Co-founder'
+---
+Michael Mouriz
+Co-founder
+conf: 0.95
+reason: Slide label: 'Co-founder'
+---
+Steven de la Fe
+CFO
+conf: 0.95
+reason: Slide label: 'CFO'
+---
+Phillip Ingelmo
+CTO
+conf: 0.95
+reason: Slide label: 'CTO'","FinTech
+conf: 0.9
+reason: The pitch deck focuses on a platform that automates tax preparation and connects consumers with tax professionals, which aligns closely with financial technology services that facilitate transactions and financial processes.","Tax Technology
+conf: 0.9
+reason: The specific mention of AI-powered tax services, tax compliance, and consultation indicates a strong focus on providing technology solutions tailored specifically for tax-related services, thus fitting well into the Tax Technology sub-sector.",AI Tax Platform; tax preparation; tax filings; CPA; IRS; embedded tax services; tax compliance; tax consultation; on-demand tax prep; tax services,"8000000
+conf: 0.95","Convertible Financing
+conf: 0.9
+reason: Slide: 'Total round size $8M'","Convertible Note
+conf: 0.9
+reason: Slide: 'Convertible Note investors'",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

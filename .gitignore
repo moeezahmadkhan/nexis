@@ -1,0 +1,90 @@
+# ====================
+# GLOBAL IGNORES
+# ====================
+/backend/*.logs
+/frontend/*.logs
+/mlend/*.logs
+
+data/
+docs/
+
+*.env
+*.env.*
+!.env.example
+!.env.vm.template
+.DS_Store
+node_modules/
+dist/
+build/
+.cache/
+.vscode/
+.idea/
+*.log
+*.tsbuildinfo
+*.bak
+*.tmp
+*.swp
+*.swo
+crash
+secrets/
+
+
+# ====================
+# DEV OPS & DATABASE (New)
+# ====================
+# Ignore all SQL backups/dumps
+*.sql
+# Ignore local docker overrides (keep your local config here)
+docker-compose.override.yml
+# Ignore accidental 'ls' typo files or temp state
+ls
+*.pid
+server-stopped
+
+# ====================
+# BACKEND (NestJS / TypeScript)
+# ====================
+backend/node_modules/
+backend/dist/
+backend/*.tsbuildinfo
+backend/coverage/
+
+# ====================
+# FRONTEND (Vite / React / Next.js)
+# ====================
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+
+# ====================
+# MLEND (Python)
+# ====================
+mlend/__pycache__/
+mlend/.venv/
+mlend/venv/
+mlend/env/
+mlend/.pytest_cache/
+mlend/.mypy_cache/
+mlend/logs/
+mlend/*.pyc
+mlend/*.pyo
+mlend/*.pyd
+
+# ====================
+# OS-SPECIFIC
+# ====================
+Thumbs.db
+ehthumbs.db
+
+# ====================
+# LARGE BINARY FILES
+# ====================
+*.pdf
+*.PDF
+
+# ====================
+# CLAUDE CODE / IDE TOOLS
+# ====================
+.superpowers/
+.claude/

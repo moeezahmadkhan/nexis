@@ -1,0 +1,13 @@
+fastapi
+requests
+uvicorn[standard]
+python-dotenv
+tiktoken
+pymupdf
+python-multipart
+colorlog
+pillow
+llama-cloud-services
+pandas
+python-pptx
+openai
